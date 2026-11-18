@@ -6,20 +6,20 @@
  * turns accent-coloured.
  */
 
-body:not(.is-mobile) .workspace-leaf-resize-handle,
-body:not(.is-mobile) .workspace-leaf-resize-handle:hover,
-body:not(.is-mobile) .workspace-leaf-resize-handle.is-active {
+body:not(.is-mobile) .workspace .workspace-leaf-resize-handle,
+body:not(.is-mobile) .workspace .workspace-leaf-resize-handle:hover,
+body:not(.is-mobile) .workspace .workspace-leaf-resize-handle.is-active {
 	border: none;
 	background-color: transparent;
 	background-repeat: no-repeat;
 	background-position: center;
 }
 
-body:not(.is-mobile) .workspace-leaf-resize-handle:hover {
+body:not(.is-mobile) .workspace .workspace-leaf-resize-handle:hover {
 	background-image: linear-gradient(var(--bento-handle), var(--bento-handle));
 }
 
-body:not(.is-mobile) .workspace-leaf-resize-handle.is-active {
+body:not(.is-mobile) .workspace .workspace-leaf-resize-handle.is-active {
 	background-image: linear-gradient(var(--color-accent), var(--color-accent));
 }
 

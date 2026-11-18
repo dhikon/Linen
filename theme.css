@@ -33,9 +33,9 @@ body {
 	--bento-card-shadow: 0 1px 2px rgb(16 24 40 / 5%), 0 2px 6px -2px rgb(16 24 40 / 6%);
 
 	/* Inactive tab pills sit between canvas and card */
-	--bento-pill-bg: rgb(255 255 255 / 45%);
+	--bento-pill-bg: rgb(255 255 255 / 62%);
 	--bento-pill-bg-hover: rgb(255 255 255 / 80%);
-	--bento-pill-border: rgb(16 24 40 / 5%);
+	--bento-pill-border: rgb(16 24 40 / 7%);
 
 	/* States */
 	--bento-selected-bg: color-mix(in srgb, var(--color-accent) 13%, transparent);
@@ -59,9 +59,9 @@ body {
 	--bento-card-shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 2px 8px -2px rgb(0 0 0 / 35%);
 
 	/* Inactive tab pills sit between canvas and card */
-	--bento-pill-bg: rgb(255 255 255 / 3%);
+	--bento-pill-bg: rgb(255 255 255 / 4.5%);
 	--bento-pill-bg-hover: rgb(255 255 255 / 7%);
-	--bento-pill-border: rgb(255 255 255 / 4%);
+	--bento-pill-border: rgb(255 255 255 / 6%);
 
 	/* States */
 	--bento-selected-bg: color-mix(in srgb, var(--color-accent) 20%, transparent);
@@ -386,20 +386,20 @@ body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vaul
  * turns accent-coloured.
  */
 
-body:not(.is-mobile) .workspace-leaf-resize-handle,
-body:not(.is-mobile) .workspace-leaf-resize-handle:hover,
-body:not(.is-mobile) .workspace-leaf-resize-handle.is-active {
+body:not(.is-mobile) .workspace .workspace-leaf-resize-handle,
+body:not(.is-mobile) .workspace .workspace-leaf-resize-handle:hover,
+body:not(.is-mobile) .workspace .workspace-leaf-resize-handle.is-active {
 	border: none;
 	background-color: transparent;
 	background-repeat: no-repeat;
 	background-position: center;
 }
 
-body:not(.is-mobile) .workspace-leaf-resize-handle:hover {
+body:not(.is-mobile) .workspace .workspace-leaf-resize-handle:hover {
 	background-image: linear-gradient(var(--bento-handle), var(--bento-handle));
 }
 
-body:not(.is-mobile) .workspace-leaf-resize-handle.is-active {
+body:not(.is-mobile) .workspace .workspace-leaf-resize-handle.is-active {
 	background-image: linear-gradient(var(--color-accent), var(--color-accent));
 }
 
