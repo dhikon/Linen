@@ -1,0 +1,63 @@
+/*
+ * Sidebars
+ * ---------------------------------------------------------------------------
+ * Two cards per sidebar:
+ *   1. a compact strip card in the header row holding the view icons
+ *      (Files, Search, Bookmarks …)
+ *   2. the body card holding the active view; in the left sidebar the
+ *      vault switcher forms the footer of this card
+ */
+
+/* 1. View-icon strip */
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container-inner {
+	flex: 0 0 auto;
+	align-self: center;
+	margin: 0;
+	padding: 3px;
+	gap: 2px;
+	border-radius: var(--bento-radius-s);
+}
+
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container .workspace-tab-header {
+	border-radius: var(--bento-radius-xs);
+}
+
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container .workspace-tab-header.is-active,
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container .workspace-tab-header.is-active:hover {
+	background-color: var(--bento-selected-bg);
+}
+
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container .workspace-tab-header.is-active .workspace-tab-header-inner-icon {
+	color: var(--bento-selected-fg);
+}
+
+/*
+ * 2. Vault switcher as the footer of the left sidebar card.
+ * It always renders below the last view group (Obsidian gives it order: 1),
+ * so it slides up under that card's rounded bottom corners and covers them,
+ * turning the two into one continuous card.
+ */
+body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile {
+	position: relative;
+	z-index: 1;
+	margin-top: calc(var(--bento-radius) * -1);
+	padding: calc(var(--bento-radius) + var(--size-4-1)) var(--size-4-2) var(--size-4-2);
+	border-top: none;
+	border-start-start-radius: 0;
+	border-start-end-radius: 0;
+
+	/* Clip the shadow at the top edge so it can't smudge the card above.
+	   inset() clip paths are fully supported; the "partial" flag is about url() sources. */
+	/* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+	clip-path: inset(0 -16px -16px);
+}
+
+/* Hairline divider at the seam */
+body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile::before {
+	content: "";
+	position: absolute;
+	inset-inline: var(--size-4-3);
+	top: var(--bento-radius);
+	height: var(--bento-border-width);
+	background-color: var(--bento-card-divider);
+}

@@ -1,0 +1,62 @@
+/*
+ * Resize handles
+ * ---------------------------------------------------------------------------
+ * Handles live inside the gaps between cards. They are invisible until
+ * hovered, then show a short rounded grip line; while dragging, the line
+ * turns accent-coloured.
+ */
+
+body:not(.is-mobile) .workspace-leaf-resize-handle,
+body:not(.is-mobile) .workspace-leaf-resize-handle:hover,
+body:not(.is-mobile) .workspace-leaf-resize-handle.is-active {
+	border: none;
+	background-color: transparent;
+	background-repeat: no-repeat;
+	background-position: center;
+}
+
+body:not(.is-mobile) .workspace-leaf-resize-handle:hover {
+	background-image: linear-gradient(var(--bento-handle), var(--bento-handle));
+}
+
+body:not(.is-mobile) .workspace-leaf-resize-handle.is-active {
+	background-image: linear-gradient(var(--color-accent), var(--color-accent));
+}
+
+/* Sidebars: the handle fills the gap next to the sidebar card */
+body:not(.is-mobile) .workspace-split.mod-primary-split > .workspace-leaf-resize-handle,
+body:not(.is-mobile) .workspace-split.mod-secondary-split > .workspace-leaf-resize-handle {
+	width: var(--bento-gap);
+	height: calc(100% - var(--header-height));
+}
+
+body:not(.is-mobile) .workspace-split.mod-primary-split > .workspace-leaf-resize-handle {
+	inset-inline-end: calc(var(--bento-gap) * -1);
+}
+
+body:not(.is-mobile) .workspace-split.mod-secondary-split > .workspace-leaf-resize-handle {
+	inset-inline-start: calc(var(--bento-gap) * -1);
+}
+
+/* Panes side by side: handle sits in the gap to the right of each pane */
+body:not(.is-mobile) .workspace-split.mod-vertical > * > .workspace-leaf-resize-handle {
+	inset-inline-end: calc(var(--bento-gap) * -1);
+	width: var(--bento-gap);
+}
+
+/* Stacked panes: handle sits in the gap below each pane */
+body:not(.is-mobile) .workspace-split.mod-horizontal > * > .workspace-leaf-resize-handle {
+	bottom: calc(var(--bento-gap) * -1);
+	height: var(--bento-gap);
+}
+
+/* Grip line — vertical handles */
+body:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle,
+body:not(.is-mobile) .workspace-split.mod-vertical > * > .workspace-leaf-resize-handle {
+	background-size: 2px calc(100% - var(--bento-radius) * 4);
+}
+
+/* Grip line — horizontal handles */
+body:not(.is-mobile) .workspace-split.mod-horizontal > * > .workspace-leaf-resize-handle {
+	background-size: calc(100% - var(--bento-radius) * 4) 2px;
+}

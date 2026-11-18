@@ -1,0 +1,94 @@
+/*
+ * Design tokens
+ * ---------------------------------------------------------------------------
+ * Every panel is a card sitting on a "canvas". All panel styling reads from
+ * these tokens, so light and dark mode differ only in this file.
+ */
+
+body {
+	/* Geometry — shared by both modes */
+	--bento-gap: 6px;
+	--bento-radius: 10px;
+	--bento-radius-s: 8px;
+	--bento-radius-xs: 6px;
+	--bento-border-width: 1px;
+	--bento-pill-height: 28px;
+	--bento-motion: 120ms ease;
+}
+
+.theme-light {
+	/* Surfaces */
+	--bento-canvas: #eceef2;
+	--bento-card: #fff;
+	--bento-card-raised: #fff;
+	--bento-card-border: rgb(16 24 40 / 9%);
+	--bento-card-divider: rgb(16 24 40 / 7%);
+	--bento-card-shadow: 0 1px 2px rgb(16 24 40 / 5%), 0 2px 6px -2px rgb(16 24 40 / 6%);
+
+	/* Inactive tab pills sit between canvas and card */
+	--bento-pill-bg: rgb(255 255 255 / 45%);
+	--bento-pill-bg-hover: rgb(255 255 255 / 80%);
+	--bento-pill-border: rgb(16 24 40 / 5%);
+
+	/* States */
+	--bento-selected-bg: color-mix(in srgb, var(--color-accent) 13%, transparent);
+	--bento-selected-fg: var(--color-accent);
+	--bento-handle: rgb(16 24 40 / 22%);
+
+	/* Map onto Obsidian's semantic surfaces */
+	--background-primary: var(--bento-card);
+	--background-primary-alt: #f7f8fa;
+	--background-secondary: #f4f5f7;
+	--background-secondary-alt: #eef0f3;
+}
+
+.theme-dark {
+	/* Surfaces */
+	--bento-canvas: #0c0d10;
+	--bento-card: #17181c;
+	--bento-card-raised: #1e2025;
+	--bento-card-border: rgb(255 255 255 / 7%);
+	--bento-card-divider: rgb(255 255 255 / 6%);
+	--bento-card-shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 2px 8px -2px rgb(0 0 0 / 35%);
+
+	/* Inactive tab pills sit between canvas and card */
+	--bento-pill-bg: rgb(255 255 255 / 3%);
+	--bento-pill-bg-hover: rgb(255 255 255 / 7%);
+	--bento-pill-border: rgb(255 255 255 / 4%);
+
+	/* States */
+	--bento-selected-bg: color-mix(in srgb, var(--color-accent) 20%, transparent);
+	--bento-selected-fg: color-mix(in srgb, var(--color-accent) 70%, #fff);
+	--bento-handle: rgb(255 255 255 / 24%);
+
+	/* Map onto Obsidian's semantic surfaces */
+	--background-primary: var(--bento-card);
+	--background-primary-alt: #1c1d22;
+	--background-secondary: #131417;
+	--background-secondary-alt: #202227;
+}
+
+/*
+ * Desktop chrome: everything that used to paint the window frame becomes
+ * transparent so the canvas shows through between cards.
+ */
+body:not(.is-mobile) {
+	--ribbon-width: calc(40px + var(--bento-gap) * 2);
+	--ribbon-background: transparent;
+	--ribbon-background-collapsed: transparent;
+	--titlebar-background: transparent;
+	--titlebar-background-focused: transparent;
+	--tab-container-background: transparent;
+	--sidebar-tab-container-background: transparent;
+	--tab-container-padding-start: 0;
+	--tab-outline-color: transparent;
+	--tab-outline-color-hover: transparent;
+	--tab-radius: var(--bento-radius-xs);
+	--file-header-background: var(--bento-card);
+	--file-header-background-focused: var(--bento-card);
+	--status-bar-background: var(--bento-card-raised);
+	--status-bar-border-color: var(--bento-card-border);
+	--status-bar-border-width: var(--bento-border-width);
+	--status-bar-radius: var(--bento-radius-s);
+	--workspace-background-translucent: color-mix(in srgb, var(--bento-canvas) 72%, transparent);
+}

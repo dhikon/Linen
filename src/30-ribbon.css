@@ -1,0 +1,29 @@
+/*
+ * Ribbon
+ * ---------------------------------------------------------------------------
+ * The ribbon column is transparent; its action group is a card that hugs
+ * its icons and lines up with the top of the sidebar card.
+ */
+
+body:not(.is-mobile) .workspace-ribbon.mod-primary {
+	padding: 0 var(--bento-gap) var(--bento-gap);
+	gap: var(--bento-gap);
+	border-inline-end: none;
+	background-color: transparent;
+}
+
+/* The strip above the ribbon (behind the traffic lights) */
+body:not(.is-mobile) .workspace-ribbon.mod-primary::before {
+	background-color: transparent;
+	border-bottom: none;
+}
+
+body:not(.is-mobile) .workspace-ribbon.mod-primary .side-dock-actions,
+body:not(.is-mobile) .workspace-ribbon.mod-primary .side-dock-settings {
+	padding: var(--size-4-1) 0;
+	gap: var(--size-2-1);
+}
+
+body:not(.is-mobile) .workspace-ribbon .side-dock-ribbon-action {
+	border-radius: var(--bento-radius-xs);
+}
