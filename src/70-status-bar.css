@@ -1,0 +1,22 @@
+/*
+ * Status bar
+ * ---------------------------------------------------------------------------
+ * A small floating card tucked into the bottom-right corner of the window,
+ * one gap inside the editor card's corner. Colours, border and radius come
+ * from the --status-bar-* variables set in 00-tokens.css.
+ */
+
+body:not(.is-mobile) .status-bar {
+	bottom: calc(var(--bento-gap) * 2);
+	inset-inline-end: calc(var(--bento-gap) * 2);
+	padding: 2px var(--size-2-2);
+	box-shadow: var(--bento-card-shadow);
+}
+
+body:not(.is-mobile, .is-fullscreen) .status-bar {
+	padding-inline-end: var(--size-2-2);
+}
+
+body:not(.is-mobile) .status-bar-item {
+	border-radius: var(--bento-radius-xs);
+}

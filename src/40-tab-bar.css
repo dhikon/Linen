@@ -1,0 +1,71 @@
+/*
+ * Editor tab bar
+ * ---------------------------------------------------------------------------
+ * Each tab is its own small card (a "pill"). Inactive pills are a quiet
+ * half-step between canvas and card; the active pill is a full card, the
+ * same surface as the editor below it.
+ */
+
+body:not(.is-mobile) .workspace-tab-header-container {
+	border-bottom: none;
+}
+
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container .workspace-tab-header-container-inner {
+	margin: 0;
+	padding: 0;
+	gap: var(--size-4-1);
+	align-items: center;
+}
+
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container .workspace-tab-header {
+	align-self: center;
+	height: var(--bento-pill-height);
+	padding: 0;
+	border-radius: var(--bento-radius-s);
+	background-color: transparent;
+	box-shadow: none;
+}
+
+/* Remove Obsidian's curved "browser tab" feet */
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container .workspace-tab-header::before,
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container .workspace-tab-header::after {
+	display: none;
+}
+
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container .workspace-tab-header-inner {
+	height: 100%;
+	padding-inline: var(--size-4-3) var(--size-4-1);
+	border: var(--bento-border-width) solid var(--bento-pill-border);
+	border-radius: var(--bento-radius-s);
+	background-color: var(--bento-pill-bg);
+	transition:
+		background-color var(--bento-motion),
+		border-color var(--bento-motion),
+		box-shadow var(--bento-motion);
+}
+
+/* The thin divider Obsidian draws between tabs */
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container .workspace-tab-header-inner::after {
+	display: none;
+}
+
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container .workspace-tab-header:hover .workspace-tab-header-inner {
+	background-color: var(--bento-pill-bg-hover);
+}
+
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container .workspace-tab-header.is-active .workspace-tab-header-inner {
+	border-color: var(--bento-card-border);
+	background-color: var(--bento-card);
+	box-shadow: var(--bento-card-shadow);
+}
+
+/* New-tab (+), tab list (⌄) and sidebar toggles: plain icons on the canvas */
+body:not(.is-mobile) .workspace-tab-header-new-tab,
+body:not(.is-mobile) .workspace-tab-header-tab-list,
+body:not(.is-mobile) .sidebar-toggle-button {
+	background-color: transparent;
+}
+
+body:not(.is-mobile) .workspace-tab-header-new-tab {
+	margin-inline-start: var(--size-4-1);
+}

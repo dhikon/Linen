@@ -1,0 +1,32 @@
+/*
+ * The card surface
+ * ---------------------------------------------------------------------------
+ * One definition, used by every panel: ribbon, sidebar tab strips, sidebar
+ * bodies, the editor, and (in 70-status-bar.css) the status bar.
+ */
+
+body:not(.is-mobile) .workspace .workspace-tab-container,
+body:not(.is-mobile) .workspace-ribbon.mod-primary .side-dock-actions,
+body:not(.is-mobile) .workspace-ribbon.mod-primary .side-dock-settings:not(:empty),
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container-inner,
+body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile {
+	background-color: var(--bento-card);
+	border: var(--bento-border-width) solid var(--bento-card-border);
+	border-radius: var(--bento-radius);
+	box-shadow: var(--bento-card-shadow);
+}
+
+/* Panel bodies clip their content to the rounded corners */
+body:not(.is-mobile) .workspace .workspace-tab-container {
+	overflow: hidden;
+}
+
+/* Everything inside a card uses the card colour */
+body:not(.is-mobile) .mod-sidedock {
+	--background-secondary: var(--bento-card);
+}
+
+body:not(.is-mobile) .workspace-tabs .workspace-leaf,
+body:not(.is-mobile) .mod-root .workspace-tabs .workspace-leaf {
+	background-color: var(--bento-card);
+}
