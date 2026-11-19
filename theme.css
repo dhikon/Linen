@@ -19,7 +19,13 @@ body {
 	--bento-radius-s: 8px;
 	--bento-radius-xs: 6px;
 	--bento-border-width: 1px;
-	--bento-pill-height: 28px;
+	--bento-ribbon-gap: 10px;
+	--bento-tab-indicator-width: 3px;
+	--bento-icon-button: 30px;
+
+	/* Sidebar frame: the band around the sidebar's grey panel */
+	--bento-frame-width: 6px;
+	--bento-frame-radius: 16px;
 	--bento-motion: 120ms ease;
 }
 
@@ -32,10 +38,19 @@ body {
 	--bento-card-divider: rgb(16 24 40 / 7%);
 	--bento-card-shadow: 0 1px 2px rgb(16 24 40 / 5%), 0 2px 6px -2px rgb(16 24 40 / 6%);
 
-	/* Inactive tab pills sit between canvas and card */
-	--bento-pill-bg: rgb(255 255 255 / 62%);
-	--bento-pill-bg-hover: rgb(255 255 255 / 80%);
-	--bento-pill-border: rgb(16 24 40 / 7%);
+	/* Sidebars: a soft grey card; the selected row is a white card on top */
+	--bento-sidebar: #f0f1f4;
+	--bento-frame: #fff;
+	--bento-row-hover: rgb(16 24 40 / 4.5%);
+	--bento-row-selected: #fff;
+	--bento-row-selected-border: rgb(16 24 40 / 8%);
+	--bento-row-selected-shadow: 0 1px 2px rgb(16 24 40 / 6%), 0 1px 4px -1px rgb(16 24 40 / 5%);
+
+	/* Tables */
+	--bento-table-header: #f2f3f5;
+
+	/* Active editor tab: coloured line across its top */
+	--bento-tab-indicator: #3d6ef5;
 
 	/* States */
 	--bento-selected-bg: color-mix(in srgb, var(--color-accent) 13%, transparent);
@@ -58,10 +73,19 @@ body {
 	--bento-card-divider: rgb(255 255 255 / 6%);
 	--bento-card-shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 2px 8px -2px rgb(0 0 0 / 35%);
 
-	/* Inactive tab pills sit between canvas and card */
-	--bento-pill-bg: rgb(255 255 255 / 4.5%);
-	--bento-pill-bg-hover: rgb(255 255 255 / 7%);
-	--bento-pill-border: rgb(255 255 255 / 6%);
+	/* Sidebars: a slightly deeper card; the selected row is a raised card on top */
+	--bento-sidebar: #131418;
+	--bento-frame: #1d1e23;
+	--bento-row-hover: rgb(255 255 255 / 4%);
+	--bento-row-selected: #212329;
+	--bento-row-selected-border: rgb(255 255 255 / 8%);
+	--bento-row-selected-shadow: 0 1px 2px rgb(0 0 0 / 45%);
+
+	/* Tables */
+	--bento-table-header: #202227;
+
+	/* Active editor tab: coloured line across its top */
+	--bento-tab-indicator: #5b85ff;
 
 	/* States */
 	--bento-selected-bg: color-mix(in srgb, var(--color-accent) 20%, transparent);
@@ -87,7 +111,6 @@ body:not(.is-mobile) {
 	--titlebar-background-focused: transparent;
 	--tab-container-background: transparent;
 	--sidebar-tab-container-background: transparent;
-	--tab-container-padding-start: 0;
 	--tab-outline-color: transparent;
 	--tab-outline-color-hover: transparent;
 	--tab-radius: var(--bento-radius-xs);
@@ -174,16 +197,23 @@ body:not(.is-mobile) .workspace-split.mod-horizontal > :is(.workspace-tabs, .wor
 /*
  * The card surface
  * ---------------------------------------------------------------------------
- * One definition, used by every panel: ribbon, sidebar tab strips, sidebar
- * bodies, the editor, and (in 70-status-bar.css) the status bar.
+ * One definition, used by every panel: ribbon, sidebar bodies, the editor,
+ * and (in 70-status-bar.css) the status bar.
+ *
+ * --bento-surface lets a region pick its card colour: the editor is white
+ * (--bento-card), the sidebars and ribbon use the softer --bento-sidebar.
  */
+
+body:not(.is-mobile) .mod-sidedock,
+body:not(.is-mobile) .workspace-ribbon.mod-primary {
+	--bento-surface: var(--bento-sidebar);
+}
 
 body:not(.is-mobile) .workspace .workspace-tab-container,
 body:not(.is-mobile) .workspace-ribbon.mod-primary .side-dock-actions,
 body:not(.is-mobile) .workspace-ribbon.mod-primary .side-dock-settings:not(:empty),
-body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container-inner,
 body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile {
-	background-color: var(--bento-card);
+	background-color: var(--bento-surface, var(--bento-card));
 	border: var(--bento-border-width) solid var(--bento-card-border);
 	border-radius: var(--bento-radius);
 	box-shadow: var(--bento-card-shadow);
@@ -196,12 +226,12 @@ body:not(.is-mobile) .workspace .workspace-tab-container {
 
 /* Everything inside a card uses the card colour */
 body:not(.is-mobile) .mod-sidedock {
-	--background-secondary: var(--bento-card);
+	--background-secondary: var(--bento-sidebar);
 }
 
 body:not(.is-mobile) .workspace-tabs .workspace-leaf,
 body:not(.is-mobile) .mod-root .workspace-tabs .workspace-leaf {
-	background-color: var(--bento-card);
+	background-color: var(--bento-surface, var(--bento-card));
 }
 
 /* ── src/30-ribbon.css ── */
@@ -228,12 +258,17 @@ body:not(.is-mobile) .workspace-ribbon.mod-primary::before {
 
 body:not(.is-mobile) .workspace-ribbon.mod-primary .side-dock-actions,
 body:not(.is-mobile) .workspace-ribbon.mod-primary .side-dock-settings {
-	padding: var(--size-4-1) 0;
-	gap: var(--size-2-1);
+	padding: var(--bento-ribbon-gap) 0;
+	gap: var(--bento-ribbon-gap);
 }
 
+/* Same square button as the sidebar view buttons and toggles */
 body:not(.is-mobile) .workspace-ribbon .side-dock-ribbon-action {
-	border-radius: var(--bento-radius-xs);
+	justify-content: center;
+	width: var(--bento-icon-button);
+	height: var(--bento-icon-button);
+	padding: 0;
+	border-radius: var(--bento-radius-s);
 }
 
 /* ── src/40-tab-bar.css ── */
@@ -241,62 +276,58 @@ body:not(.is-mobile) .workspace-ribbon .side-dock-ribbon-action {
 /*
  * Editor tab bar
  * ---------------------------------------------------------------------------
- * Each tab is its own small card (a "pill"). Inactive pills are a quiet
- * half-step between canvas and card; the active pill is a full card, the
- * same surface as the editor below it.
+ * Obsidian's own tabs (the active tab joins the editor below it, with curved
+ * feet), with two changes:
+ *   - tab outlines use the card border colour, so the active tab joins the
+ *     editor card without a seam
+ *   - the active tab has a coloured line across its top, following its
+ *     rounded corners
  */
 
 body:not(.is-mobile) .workspace-tab-header-container {
 	border-bottom: none;
 }
 
-body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container .workspace-tab-header-container-inner {
-	margin: 0;
-	padding: 0;
-	gap: var(--size-4-1);
-	align-items: center;
+body:not(.is-mobile) .mod-root {
+	--tab-outline-color: var(--bento-card-border);
+	--tab-outline-width: var(--bento-border-width);
 }
 
-body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container .workspace-tab-header {
-	align-self: center;
-	height: var(--bento-pill-height);
-	padding: 0;
-	border-radius: var(--bento-radius-s);
-	background-color: transparent;
+/*
+ * Keep the first tab's curved foot (--tab-curve wide) off the editor card's
+ * rounded top-left corner (--bento-radius wide): start the tabs past both.
+ * The second rule restores the traffic-light space Obsidian reserves when
+ * the editor is the top-left pane (left sidebar closed); that space is
+ * already wider than the corner.
+ */
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container {
+	padding-inline-start: calc(var(--bento-radius) + var(--tab-curve));
+}
+
+body:not(.is-mobile).is-hidden-frameless:not(.is-fullscreen) .mod-root .workspace-tabs.mod-top-left-space:not(.mod-stacked) > .workspace-tab-header-container {
+	padding-inline-start: max(calc(var(--bento-radius) + var(--tab-curve)), calc(var(--size-4-2) + var(--frame-left-space)));
+}
+
+/*
+ * With split panes, only the focused pane's tab gets the colour; the others get
+ * a quiet grey line. This only applies while one of the editor panes has focus:
+ * when focus is in a sidebar, every editor pane keeps its colour.
+ * (:has() is scoped to the editor area and only re-evaluates on focus changes.)
+ */
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list */
+body:not(.is-mobile) .mod-root:has(.workspace-tabs.mod-active) .workspace-tabs:not(.mod-active) {
+	--bento-tab-indicator: var(--text-faint);
+}
+
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container .workspace-tab-header.is-active {
+	box-shadow:
+		inset 0 var(--bento-tab-indicator-width) 0 0 var(--bento-tab-indicator),
+		0 0 0 var(--tab-outline-width) var(--tab-outline-color);
+}
+
+/* Hovered inactive tabs: keep Obsidian's soft fill but drop its hairline underline, which floats above the card */
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container .workspace-tab-header:not(.is-active):hover {
 	box-shadow: none;
-}
-
-/* Remove Obsidian's curved "browser tab" feet */
-body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container .workspace-tab-header::before,
-body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container .workspace-tab-header::after {
-	display: none;
-}
-
-body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container .workspace-tab-header-inner {
-	height: 100%;
-	padding-inline: var(--size-4-3) var(--size-4-1);
-	border: var(--bento-border-width) solid var(--bento-pill-border);
-	border-radius: var(--bento-radius-s);
-	background-color: var(--bento-pill-bg);
-	transition:
-		background-color var(--bento-motion),
-		border-color var(--bento-motion),
-		box-shadow var(--bento-motion);
-}
-
-/* The thin divider Obsidian draws between tabs */
-body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container .workspace-tab-header-inner::after {
-	display: none;
-}
-
-body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container .workspace-tab-header:hover .workspace-tab-header-inner {
-	background-color: var(--bento-pill-bg-hover);
-}
-
-body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container .workspace-tab-header.is-active .workspace-tab-header-inner {
-	border-color: var(--bento-card-border);
-	background-color: var(--bento-card);
-	box-shadow: var(--bento-card-shadow);
 }
 
 /* New-tab (+), tab list (⌄) and sidebar toggles: plain icons on the canvas */
@@ -306,19 +337,14 @@ body:not(.is-mobile) .sidebar-toggle-button {
 	background-color: transparent;
 }
 
-body:not(.is-mobile) .workspace-tab-header-new-tab {
-	margin-inline-start: var(--size-4-1);
-}
-
 /* ── src/50-sidebars.css ── */
 
 /*
  * Sidebars
  * ---------------------------------------------------------------------------
- * Two cards per sidebar:
- *   1. a compact strip card in the header row holding the view icons
- *      (Files, Search, Bookmarks …)
- *   2. the body card holding the active view; in the left sidebar the
+ *   1. the view icons (Files, Search, Bookmarks …) sit directly on the
+ *      canvas in the header row, with no card behind them
+ *   2. the body card holds the active view; in the left sidebar the
  *      vault switcher forms the footer of this card
  */
 
@@ -327,13 +353,37 @@ body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container-inner {
 	flex: 0 0 auto;
 	align-self: center;
 	margin: 0;
-	padding: 3px;
-	gap: 2px;
+	padding: 0;
+	gap: var(--size-2-1);
+}
+
+/*
+ * View buttons and the sidebar open/close toggles share one square button
+ * shape, so the selected view's highlight matches the toggle's highlight.
+ */
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container .workspace-tab-header {
+	flex: 0 0 var(--bento-icon-button);
+	width: var(--bento-icon-button);
+	height: var(--bento-icon-button);
 	border-radius: var(--bento-radius-s);
 }
 
-body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container .workspace-tab-header {
-	border-radius: var(--bento-radius-xs);
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container .workspace-tab-header-inner {
+	justify-content: center;
+	padding: 0;
+}
+
+body:not(.is-mobile) .sidebar-toggle-button {
+	align-items: center;
+	padding-block: 0;
+}
+
+body:not(.is-mobile) .sidebar-toggle-button .clickable-icon {
+	justify-content: center;
+	width: var(--bento-icon-button);
+	height: var(--bento-icon-button);
+	padding: 0;
+	border-radius: var(--bento-radius-s);
 }
 
 body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container .workspace-tab-header.is-active,
@@ -346,21 +396,39 @@ body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container .workspace-ta
 }
 
 /*
- * 2. Vault switcher as the footer of the left sidebar card.
+ * 2. Sidebar body cards get a frame: a band of --bento-frame colour around the
+ * grey panel, like a mat around a picture. The band is the card's own border,
+ * so it sits inside the card and the gaps between panels stay the same. A
+ * hairline ring plus the usual shadow outline the frame's outer edge.
+ */
+body:not(.is-mobile) .mod-sidedock .workspace-tab-container,
+body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile {
+	border: var(--bento-frame-width) solid var(--bento-frame);
+	border-radius: var(--bento-frame-radius);
+	box-shadow:
+		0 0 0 var(--bento-border-width) var(--bento-card-border),
+		var(--bento-card-shadow);
+}
+
+/*
+ * 3. Vault switcher as the footer of the left sidebar card.
  * It always renders below the last view group (Obsidian gives it order: 1),
  * so it slides up under that card's rounded bottom corners and covers them,
- * turning the two into one continuous card.
+ * turning the two into one continuous framed card.
  */
 body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile {
 	position: relative;
 	z-index: 1;
-	margin-top: calc(var(--bento-radius) * -1);
-	padding: calc(var(--bento-radius) + var(--size-4-1)) var(--size-4-2) var(--size-4-2);
+	margin-top: calc(var(--bento-frame-radius) * -1);
+	padding: calc(var(--bento-frame-radius) + var(--size-4-1)) var(--size-4-2) var(--size-4-2);
 	border-top: none;
+
+	/* With translucency on, Obsidian forces background-color: transparent !important here; paint the card colour as an image instead */
+	background-image: linear-gradient(var(--bento-sidebar), var(--bento-sidebar));
 	border-start-start-radius: 0;
 	border-start-end-radius: 0;
 
-	/* Clip the shadow at the top edge so it can't smudge the card above.
+	/* Clip the frame ring and shadow at the top edge so they can't smudge the card above.
 	   inset() clip paths are fully supported; the "partial" flag is about url() sources. */
 	/* stylelint-disable-next-line plugin/no-unsupported-browser-features */
 	clip-path: inset(0 -16px -16px);
@@ -371,9 +439,290 @@ body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vaul
 	content: "";
 	position: absolute;
 	inset-inline: var(--size-4-3);
-	top: var(--bento-radius);
+	top: var(--bento-frame-radius);
 	height: var(--bento-border-width);
 	background-color: var(--bento-card-divider);
+}
+
+/* ── src/55-file-explorer.css ── */
+
+/*
+ * Sidebar rows & file explorer
+ * ---------------------------------------------------------------------------
+ * Rows are quiet grey text on the sidebar card. Hover adds a faint wash;
+ * the open file becomes a small raised card (white in light mode).
+ * Folders show a folder icon (open / closed) instead of a disclosure arrow.
+ */
+
+/* Row colours and shape, for every list in the sidebars */
+body:not(.is-mobile) .mod-sidedock {
+	--nav-item-radius: var(--bento-radius-s);
+	--nav-item-color: var(--text-muted);
+	--nav-item-color-hover: var(--text-normal);
+	--nav-item-color-active: var(--text-normal);
+	--nav-item-background-hover: var(--bento-row-hover);
+	--nav-item-background-active: var(--bento-row-selected);
+}
+
+/* (The file explorer draws its own highlight — see the end of this file.) */
+body:not(.is-mobile) .mod-sidedock .tree-item-self.is-active:not(.nav-file-title, .nav-folder-title),
+body:not(.is-mobile, .is-grabbing) .mod-sidedock .tree-item-self.is-active:not(.nav-file-title, .nav-folder-title):hover {
+	box-shadow:
+		0 0 0 var(--bento-border-width) var(--bento-row-selected-border),
+		var(--bento-row-selected-shadow);
+}
+
+/*
+ * File explorer: roomier rows with an icon gutter on the left.
+ *
+ * Obsidian writes each row's left padding and margin as inline !important
+ * styles to build the indentation, so the left padding can't be widened from
+ * CSS. Instead every label is shifted right by --bento-tree-shift, and the
+ * folder icon sits in the gap that opens up, --bento-tree-icon-gap from the label.
+ */
+body:not(.is-mobile) .nav-files-container {
+	--nav-item-padding: 6px var(--size-4-2) 6px var(--size-4-6);
+
+	/* Obsidian resolves this on <body>, so it must be re-pointed here or folders keep the old padding */
+	--nav-item-parent-padding: var(--nav-item-padding);
+	--nav-item-margin-bottom: 2px;
+
+	/*
+	 * Indent per level = children margin (12px) + this padding + the 1px guide border.
+	 * Obsidian reads it back to build each row's indentation. 11px gives a 24px step,
+	 * leaving a clear gap between a folder's guide line and its children's highlights.
+	 */
+	--nav-item-children-padding-start: 11px;
+
+	/* One step smaller than Obsidian's sidebar text (13px), so rows and the selected card stay compact */
+	--nav-item-size: calc(var(--font-ui-small) - 1px);
+	--bento-tree-icon: 15px;
+	--bento-tree-icon-gap: 10px;
+	--bento-tree-shift: 12px;
+
+	padding-inline: var(--size-4-2);
+}
+
+body:not(.is-mobile) .nav-files-container .tree-item-self {
+	align-items: center;
+}
+
+body:not(.is-mobile) .nav-files-container .tree-item-inner {
+	margin-inline-start: var(--bento-tree-shift);
+}
+
+/*
+ * Indentation guides: one continuous line per folder with curved branches.
+ *
+ * Obsidian draws one straight line as the children's left border. That border
+ * stays (invisible) for Obsidian's indent maths. Instead each child row draws:
+ *   - ::after, the straight line beside the row: the full row height for every
+ *     child except the last, and only down to the start of its curve for the
+ *     last, so the line ends by turning into the last branch
+ *   - ::before, a quarter-curve that starts on that line, then a short
+ *     horizontal into the row
+ * Every piece is a border (so all snap to the same thickness) in an OPAQUE
+ * colour (Obsidian's 12% guide tint pre-mixed with the sidebar colour), and
+ * each straight segment overlaps its neighbours by 1px. Overlaps are then
+ * invisible and rounding can never open a gap: the result is one seamless line.
+ * The line hangs from the centre of the parent folder's icon. The tree's
+ * invisible top-level folder (.mod-root) is excluded: top-level items have no
+ * parent line.
+ */
+body:not(.is-mobile) .nav-files-container .nav-folder:not(.mod-root) > .tree-item-children {
+	--bento-guide-color: color-mix(in oklch, var(--mono-100) 12%, var(--bento-sidebar));
+	--bento-guide-overlap: 1px;
+
+	border-inline-start-color: transparent;
+}
+
+body:not(.is-mobile) .nav-files-container .nav-folder:not(.mod-root) > .tree-item-children > .tree-item {
+	/*
+	 * Parent icon centre, measured from this child's left edge (rounded to a whole pixel):
+	 *   row padding (24px) + shifted icon centre (shift − gap − icon/2)
+	 *   − the children block's margin, guide border and padding.
+	 * Each level indents by the same amount, so one offset fits every depth.
+	 */
+	--bento-guide-x: round(down, calc(
+		var(--size-4-6)
+		+ var(--bento-tree-shift) - var(--bento-tree-icon-gap) - var(--bento-tree-icon) / 2
+		- var(--nav-item-children-margin-start)
+		- var(--nav-indentation-guide-width)
+		- var(--nav-item-children-padding-start)
+	), 1px);
+
+	/* Where the branch stops: 3px before this row's highlight begins */
+	--bento-branch-end: calc(var(--size-4-6) + var(--bento-tree-shift) - var(--bento-row-lead) - 3px);
+
+	/* The row's vertical middle, where the branch meets it */
+	--bento-branch-mid: 14px;
+	--bento-branch-radius: 6px;
+
+	position: relative;
+}
+
+body:not(.is-mobile) .nav-files-container .nav-folder:not(.mod-root) > .tree-item-children > .tree-item::before,
+body:not(.is-mobile) .nav-files-container .nav-folder:not(.mod-root) > .tree-item-children > .tree-item::after {
+	content: "";
+	position: absolute;
+	inset-inline-start: var(--bento-guide-x);
+	border: 0 solid var(--bento-guide-color);
+	border-inline-start-width: var(--nav-indentation-guide-width);
+	pointer-events: none;
+}
+
+/* Straight line beside the row, overlapping the rows above and below by 1px */
+body:not(.is-mobile) .nav-files-container .nav-folder:not(.mod-root) > .tree-item-children > .tree-item::after {
+	top: calc(var(--bento-guide-overlap) * -1);
+	bottom: calc(var(--bento-guide-overlap) * -1);
+}
+
+body:not(.is-mobile) .nav-files-container .nav-folder:not(.mod-root) > .tree-item-children > .tree-item:last-child::after {
+	bottom: auto;
+
+	/* Down to where the last curve starts, overlapping it by 1px */
+	height: calc(var(--bento-branch-mid) - var(--bento-branch-radius) + var(--bento-guide-overlap) * 2);
+}
+
+/* Branch: a quarter-curve off the line, then a short horizontal into the row */
+body:not(.is-mobile) .nav-files-container .nav-folder:not(.mod-root) > .tree-item-children > .tree-item::before {
+	top: calc(var(--bento-branch-mid) - var(--bento-branch-radius));
+	width: calc(var(--bento-branch-end) - var(--bento-guide-x));
+	height: var(--bento-branch-radius);
+	border-block-end-width: var(--nav-indentation-guide-width);
+	border-end-start-radius: var(--bento-branch-radius);
+}
+
+/* Folder icon replaces the disclosure arrow, in the gap left of the label */
+body:not(.is-mobile) .nav-files-container .nav-folder-title .collapse-icon {
+	margin-inline-start: calc(var(--bento-tree-shift) - var(--bento-tree-icon) - var(--bento-tree-icon-gap));
+	width: var(--bento-tree-icon);
+	opacity: 1;
+	color: var(--text-faint);
+}
+
+body:not(.is-mobile) .nav-files-container .nav-folder-title:hover .collapse-icon,
+body:not(.is-mobile) .nav-files-container .nav-folder-title.is-active .collapse-icon {
+	color: var(--text-muted);
+}
+
+body:not(.is-mobile) .nav-files-container .nav-folder-title .collapse-icon svg.svg-icon {
+	display: none;
+}
+
+/* Lucide "folder-open" (expanded) and "folder" (collapsed), drawn as masks so they take currentColor */
+body:not(.is-mobile) .nav-files-container .nav-folder-title .collapse-icon::after {
+	content: "";
+	width: var(--bento-tree-icon);
+	height: var(--bento-tree-icon);
+	background-color: currentcolor;
+
+	/* stylelint-disable-next-line plugin/no-unsupported-browser-features -- mask-image is unprefixed in Chromium 120+ */
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+body:not(.is-mobile) .nav-files-container .nav-folder-title .collapse-icon.is-collapsed::after {
+	/* stylelint-disable-next-line plugin/no-unsupported-browser-features -- mask-image is unprefixed in Chromium 120+ */
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z'/%3E%3C/svg%3E");
+}
+
+/*
+ * Row highlight (hover, open file, multi-select)
+ * ---------------------------------------------------------------------------
+ * Obsidian stretches every row to the full width of the tree, so its own
+ * highlight always starts at the same left edge. Instead the highlight is
+ * drawn as the row's ::before, and CSS anchor positioning starts it at the
+ * row's own label, minus a lead-in: it begins at the item's indentation and
+ * runs to the right edge.
+ * The lead-in covers the row's icon plus a little breathing room.
+ */
+body:not(.is-mobile) .nav-files-container {
+	--nav-item-background-hover: transparent;
+	--nav-item-background-active: transparent;
+	--nav-item-background-selected: transparent;
+	--bento-row-lead: calc(var(--bento-tree-icon-gap) + var(--bento-tree-icon) + 6px);
+}
+
+body:not(.is-mobile) .nav-files-container .tree-item-self {
+	position: relative;
+	isolation: isolate;
+	anchor-scope: --bento-row-label;
+}
+
+body:not(.is-mobile) .nav-files-container .tree-item-inner {
+	anchor-name: --bento-row-label;
+}
+
+body:not(.is-mobile) .nav-files-container .tree-item-self::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset-block: 0;
+	inset-inline: calc(anchor(--bento-row-label start) - var(--bento-row-lead)) 0;
+	border-radius: var(--nav-item-radius);
+	transition:
+		background-color var(--bento-motion),
+		box-shadow var(--bento-motion);
+}
+
+body:not(.is-mobile, .is-grabbing) .nav-files-container .tree-item-self.is-clickable:hover::before {
+	background-color: var(--bento-row-hover);
+}
+
+body:not(.is-mobile) .nav-files-container .tree-item-self.is-selected::before {
+	background-color: color-mix(in srgb, var(--color-accent) 15%, transparent);
+}
+
+body:not(.is-mobile) .nav-files-container .tree-item-self.is-active::before,
+body:not(.is-mobile, .is-grabbing) .nav-files-container .tree-item-self.is-active:hover::before {
+	background-color: var(--bento-row-selected);
+
+	/* The same coloured line as the active editor tab, down the left edge (an inset shadow, so it follows the rounded corners) */
+	box-shadow:
+		inset var(--bento-tab-indicator-width) 0 0 0 var(--bento-tab-indicator),
+		0 0 0 var(--bento-border-width) var(--bento-row-selected-border),
+		var(--bento-row-selected-shadow);
+}
+
+/*
+ * File icons
+ * ---------------------------------------------------------------------------
+ * Every file gets an icon in the same gutter as the folder icons: a picture
+ * for image files, a page for everything else. The icon is the row's ::after,
+ * anchored to the label like the highlight above.
+ */
+body:not(.is-mobile) .nav-files-container .nav-file-title::after {
+	content: "";
+	position: absolute;
+	inset-block: 0;
+	inset-inline-start: calc(anchor(--bento-row-label start) - var(--bento-tree-icon-gap) - var(--bento-tree-icon));
+	width: var(--bento-tree-icon);
+	color: var(--text-faint);
+	background-color: currentcolor;
+	transition: color var(--bento-motion);
+
+	/* Lucide "file-text": a page with a folded corner and text lines */
+	/* stylelint-disable-next-line plugin/no-unsupported-browser-features -- mask-image is unprefixed in Chromium 120+ */
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M10 9H8'/%3E%3Cpath d='M16 13H8'/%3E%3Cpath d='M16 17H8'/%3E%3C/svg%3E") center / var(--bento-tree-icon) no-repeat;
+}
+
+body:not(.is-mobile) .nav-files-container .nav-file-title:is(
+	[data-path$=".png" i],
+	[data-path$=".jpg" i],
+	[data-path$=".jpeg" i],
+	[data-path$=".gif" i],
+	[data-path$=".webp" i],
+	[data-path$=".svg" i],
+	[data-path$=".bmp" i],
+	[data-path$=".avif" i]
+)::after {
+	/* Lucide "image" */
+	/* stylelint-disable-next-line plugin/no-unsupported-browser-features -- mask-image is unprefixed in Chromium 120+ */
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='3' rx='2' ry='2'/%3E%3Ccircle cx='9' cy='9' r='2'/%3E%3Cpath d='m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21'/%3E%3C/svg%3E");
+}
+
+body:not(.is-mobile) .nav-files-container .nav-file-title:is(:hover, .is-active)::after {
+	color: var(--text-muted);
 }
 
 /* ── src/60-dividers.css ── */
@@ -464,4 +813,121 @@ body:not(.is-mobile, .is-fullscreen) .status-bar {
 
 body:not(.is-mobile) .status-bar-item {
 	border-radius: var(--bento-radius-xs);
+}
+
+/* ── src/80-tables.css ── */
+
+/*
+ * Tables (reading view, live preview and HTML tables)
+ * ---------------------------------------------------------------------------
+ * Rounded on all four corners with a grey header row.
+ *
+ * Obsidian collapses table borders, and collapsed borders can't be rounded.
+ * Tables switch to separate borders instead: the table draws the outer
+ * frame, and each cell draws only its end and bottom edge, so every inner
+ * line stays a single 1px line. The four corner cells carry the radius so
+ * their backgrounds follow the curve.
+ */
+
+body {
+	--bento-table-radius: var(--bento-radius-s);
+	--bento-table-radius-inner: calc(var(--bento-table-radius) - var(--table-border-width));
+
+	/* Outer edges come from the table's own border */
+	--table-header-border-width: 0;
+	--table-column-first-border-width: 0;
+	--table-column-last-border-width: 0;
+	--table-row-last-border-width: 0;
+
+	/* The header colour is painted on the cells (below), not the row, so it follows the rounded corners */
+	--table-header-background: transparent;
+	--table-header-background-hover: transparent;
+}
+
+body :is(.markdown-rendered, .cm-html-embed, .cm-table-widget) table {
+	border-collapse: separate;
+	border-spacing: 0;
+	border: var(--table-border-width) solid var(--table-border-color);
+	border-radius: var(--bento-table-radius);
+}
+
+body :is(.markdown-rendered, .cm-html-embed, .cm-table-widget) :is(th, td) {
+	border-top-width: 0;
+	border-inline-start-width: 0;
+}
+
+/* :nth-child(n) matches every cell; it only lifts specificity above Obsidian's alternating-column rule */
+body :is(.markdown-rendered, .cm-html-embed, .cm-table-widget) thead tr > th:nth-child(n) {
+	background-color: var(--bento-table-header);
+}
+
+/* Corner cells */
+body :is(.markdown-rendered, .cm-html-embed, .cm-table-widget) thead tr:first-child > th:first-child {
+	border-start-start-radius: var(--bento-table-radius-inner);
+}
+
+body :is(.markdown-rendered, .cm-html-embed, .cm-table-widget) thead tr:first-child > th:last-child {
+	border-start-end-radius: var(--bento-table-radius-inner);
+}
+
+body :is(.markdown-rendered, .cm-html-embed, .cm-table-widget) tbody tr:last-child > td:first-child {
+	border-end-start-radius: var(--bento-table-radius-inner);
+}
+
+body :is(.markdown-rendered, .cm-html-embed, .cm-table-widget) tbody tr:last-child > td:last-child {
+	border-end-end-radius: var(--bento-table-radius-inner);
+}
+
+/* ── src/85-headings.css ── */
+
+/*
+ * Headings
+ * ---------------------------------------------------------------------------
+ * Every heading level (H1–H6) shares one size, weight, line height and letter
+ * spacing, everywhere Obsidian draws them: reading view, live preview and
+ * source mode. The note's inline title keeps its own, larger size so it still
+ * reads as the page title.
+ */
+
+body {
+	--bento-heading-size: 1.25em;
+	--bento-heading-weight: 700;
+	--bento-heading-line-height: 1.3;
+	--bento-heading-letter-spacing: -0.01em;
+
+	/* Size */
+	--h1-size: var(--bento-heading-size);
+	--h2-size: var(--bento-heading-size);
+	--h3-size: var(--bento-heading-size);
+	--h4-size: var(--bento-heading-size);
+	--h5-size: var(--bento-heading-size);
+	--h6-size: var(--bento-heading-size);
+
+	/* Weight */
+	--h1-weight: var(--bento-heading-weight);
+	--h2-weight: var(--bento-heading-weight);
+	--h3-weight: var(--bento-heading-weight);
+	--h4-weight: var(--bento-heading-weight);
+	--h5-weight: var(--bento-heading-weight);
+	--h6-weight: var(--bento-heading-weight);
+
+	/* Line height */
+	--h1-line-height: var(--bento-heading-line-height);
+	--h2-line-height: var(--bento-heading-line-height);
+	--h3-line-height: var(--bento-heading-line-height);
+	--h4-line-height: var(--bento-heading-line-height);
+	--h5-line-height: var(--bento-heading-line-height);
+	--h6-line-height: var(--bento-heading-line-height);
+
+	/* Letter spacing */
+	--h1-letter-spacing: var(--bento-heading-letter-spacing);
+	--h2-letter-spacing: var(--bento-heading-letter-spacing);
+	--h3-letter-spacing: var(--bento-heading-letter-spacing);
+	--h4-letter-spacing: var(--bento-heading-letter-spacing);
+	--h5-letter-spacing: var(--bento-heading-letter-spacing);
+	--h6-letter-spacing: var(--bento-heading-letter-spacing);
+
+	/* The inline title normally follows H1; pin it to Obsidian's default title size and line height */
+	--inline-title-size: 1.618em;
+	--inline-title-line-height: 1.2;
 }

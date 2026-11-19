@@ -1,62 +1,58 @@
 /*
  * Editor tab bar
  * ---------------------------------------------------------------------------
- * Each tab is its own small card (a "pill"). Inactive pills are a quiet
- * half-step between canvas and card; the active pill is a full card, the
- * same surface as the editor below it.
+ * Obsidian's own tabs (the active tab joins the editor below it, with curved
+ * feet), with two changes:
+ *   - tab outlines use the card border colour, so the active tab joins the
+ *     editor card without a seam
+ *   - the active tab has a coloured line across its top, following its
+ *     rounded corners
  */
 
 body:not(.is-mobile) .workspace-tab-header-container {
 	border-bottom: none;
 }
 
-body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container .workspace-tab-header-container-inner {
-	margin: 0;
-	padding: 0;
-	gap: var(--size-4-1);
-	align-items: center;
+body:not(.is-mobile) .mod-root {
+	--tab-outline-color: var(--bento-card-border);
+	--tab-outline-width: var(--bento-border-width);
 }
 
-body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container .workspace-tab-header {
-	align-self: center;
-	height: var(--bento-pill-height);
-	padding: 0;
-	border-radius: var(--bento-radius-s);
-	background-color: transparent;
+/*
+ * Keep the first tab's curved foot (--tab-curve wide) off the editor card's
+ * rounded top-left corner (--bento-radius wide): start the tabs past both.
+ * The second rule restores the traffic-light space Obsidian reserves when
+ * the editor is the top-left pane (left sidebar closed); that space is
+ * already wider than the corner.
+ */
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container {
+	padding-inline-start: calc(var(--bento-radius) + var(--tab-curve));
+}
+
+body:not(.is-mobile).is-hidden-frameless:not(.is-fullscreen) .mod-root .workspace-tabs.mod-top-left-space:not(.mod-stacked) > .workspace-tab-header-container {
+	padding-inline-start: max(calc(var(--bento-radius) + var(--tab-curve)), calc(var(--size-4-2) + var(--frame-left-space)));
+}
+
+/*
+ * With split panes, only the focused pane's tab gets the colour; the others get
+ * a quiet grey line. This only applies while one of the editor panes has focus:
+ * when focus is in a sidebar, every editor pane keeps its colour.
+ * (:has() is scoped to the editor area and only re-evaluates on focus changes.)
+ */
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list */
+body:not(.is-mobile) .mod-root:has(.workspace-tabs.mod-active) .workspace-tabs:not(.mod-active) {
+	--bento-tab-indicator: var(--text-faint);
+}
+
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container .workspace-tab-header.is-active {
+	box-shadow:
+		inset 0 var(--bento-tab-indicator-width) 0 0 var(--bento-tab-indicator),
+		0 0 0 var(--tab-outline-width) var(--tab-outline-color);
+}
+
+/* Hovered inactive tabs: keep Obsidian's soft fill but drop its hairline underline, which floats above the card */
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container .workspace-tab-header:not(.is-active):hover {
 	box-shadow: none;
-}
-
-/* Remove Obsidian's curved "browser tab" feet */
-body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container .workspace-tab-header::before,
-body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container .workspace-tab-header::after {
-	display: none;
-}
-
-body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container .workspace-tab-header-inner {
-	height: 100%;
-	padding-inline: var(--size-4-3) var(--size-4-1);
-	border: var(--bento-border-width) solid var(--bento-pill-border);
-	border-radius: var(--bento-radius-s);
-	background-color: var(--bento-pill-bg);
-	transition:
-		background-color var(--bento-motion),
-		border-color var(--bento-motion),
-		box-shadow var(--bento-motion);
-}
-
-/* The thin divider Obsidian draws between tabs */
-body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container .workspace-tab-header-inner::after {
-	display: none;
-}
-
-body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container .workspace-tab-header:hover .workspace-tab-header-inner {
-	background-color: var(--bento-pill-bg-hover);
-}
-
-body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container .workspace-tab-header.is-active .workspace-tab-header-inner {
-	border-color: var(--bento-card-border);
-	background-color: var(--bento-card);
-	box-shadow: var(--bento-card-shadow);
 }
 
 /* New-tab (+), tab list (⌄) and sidebar toggles: plain icons on the canvas */
@@ -64,8 +60,4 @@ body:not(.is-mobile) .workspace-tab-header-new-tab,
 body:not(.is-mobile) .workspace-tab-header-tab-list,
 body:not(.is-mobile) .sidebar-toggle-button {
 	background-color: transparent;
-}
-
-body:not(.is-mobile) .workspace-tab-header-new-tab {
-	margin-inline-start: var(--size-4-1);
 }

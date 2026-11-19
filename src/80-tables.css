@@ -1,0 +1,60 @@
+/*
+ * Tables (reading view, live preview and HTML tables)
+ * ---------------------------------------------------------------------------
+ * Rounded on all four corners with a grey header row.
+ *
+ * Obsidian collapses table borders, and collapsed borders can't be rounded.
+ * Tables switch to separate borders instead: the table draws the outer
+ * frame, and each cell draws only its end and bottom edge, so every inner
+ * line stays a single 1px line. The four corner cells carry the radius so
+ * their backgrounds follow the curve.
+ */
+
+body {
+	--bento-table-radius: var(--bento-radius-s);
+	--bento-table-radius-inner: calc(var(--bento-table-radius) - var(--table-border-width));
+
+	/* Outer edges come from the table's own border */
+	--table-header-border-width: 0;
+	--table-column-first-border-width: 0;
+	--table-column-last-border-width: 0;
+	--table-row-last-border-width: 0;
+
+	/* The header colour is painted on the cells (below), not the row, so it follows the rounded corners */
+	--table-header-background: transparent;
+	--table-header-background-hover: transparent;
+}
+
+body :is(.markdown-rendered, .cm-html-embed, .cm-table-widget) table {
+	border-collapse: separate;
+	border-spacing: 0;
+	border: var(--table-border-width) solid var(--table-border-color);
+	border-radius: var(--bento-table-radius);
+}
+
+body :is(.markdown-rendered, .cm-html-embed, .cm-table-widget) :is(th, td) {
+	border-top-width: 0;
+	border-inline-start-width: 0;
+}
+
+/* :nth-child(n) matches every cell; it only lifts specificity above Obsidian's alternating-column rule */
+body :is(.markdown-rendered, .cm-html-embed, .cm-table-widget) thead tr > th:nth-child(n) {
+	background-color: var(--bento-table-header);
+}
+
+/* Corner cells */
+body :is(.markdown-rendered, .cm-html-embed, .cm-table-widget) thead tr:first-child > th:first-child {
+	border-start-start-radius: var(--bento-table-radius-inner);
+}
+
+body :is(.markdown-rendered, .cm-html-embed, .cm-table-widget) thead tr:first-child > th:last-child {
+	border-start-end-radius: var(--bento-table-radius-inner);
+}
+
+body :is(.markdown-rendered, .cm-html-embed, .cm-table-widget) tbody tr:last-child > td:first-child {
+	border-end-start-radius: var(--bento-table-radius-inner);
+}
+
+body :is(.markdown-rendered, .cm-html-embed, .cm-table-widget) tbody tr:last-child > td:last-child {
+	border-end-end-radius: var(--bento-table-radius-inner);
+}

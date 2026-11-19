@@ -20,10 +20,15 @@ body:not(.is-mobile) .workspace-ribbon.mod-primary::before {
 
 body:not(.is-mobile) .workspace-ribbon.mod-primary .side-dock-actions,
 body:not(.is-mobile) .workspace-ribbon.mod-primary .side-dock-settings {
-	padding: var(--size-4-1) 0;
-	gap: var(--size-2-1);
+	padding: var(--bento-ribbon-gap) 0;
+	gap: var(--bento-ribbon-gap);
 }
 
+/* Same square button as the sidebar view buttons and toggles */
 body:not(.is-mobile) .workspace-ribbon .side-dock-ribbon-action {
-	border-radius: var(--bento-radius-xs);
+	justify-content: center;
+	width: var(--bento-icon-button);
+	height: var(--bento-icon-button);
+	padding: 0;
+	border-radius: var(--bento-radius-s);
 }
