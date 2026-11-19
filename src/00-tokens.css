@@ -12,7 +12,13 @@ body {
 	--bento-radius-s: 8px;
 	--bento-radius-xs: 6px;
 	--bento-border-width: 1px;
-	--bento-pill-height: 28px;
+	--bento-ribbon-gap: 10px;
+	--bento-tab-indicator-width: 3px;
+	--bento-icon-button: 30px;
+
+	/* Sidebar frame: the band around the sidebar's grey panel */
+	--bento-frame-width: 6px;
+	--bento-frame-radius: 16px;
 	--bento-motion: 120ms ease;
 }
 
@@ -25,10 +31,19 @@ body {
 	--bento-card-divider: rgb(16 24 40 / 7%);
 	--bento-card-shadow: 0 1px 2px rgb(16 24 40 / 5%), 0 2px 6px -2px rgb(16 24 40 / 6%);
 
-	/* Inactive tab pills sit between canvas and card */
-	--bento-pill-bg: rgb(255 255 255 / 62%);
-	--bento-pill-bg-hover: rgb(255 255 255 / 80%);
-	--bento-pill-border: rgb(16 24 40 / 7%);
+	/* Sidebars: a soft grey card; the selected row is a white card on top */
+	--bento-sidebar: #f0f1f4;
+	--bento-frame: #fff;
+	--bento-row-hover: rgb(16 24 40 / 4.5%);
+	--bento-row-selected: #fff;
+	--bento-row-selected-border: rgb(16 24 40 / 8%);
+	--bento-row-selected-shadow: 0 1px 2px rgb(16 24 40 / 6%), 0 1px 4px -1px rgb(16 24 40 / 5%);
+
+	/* Tables */
+	--bento-table-header: #f2f3f5;
+
+	/* Active editor tab: coloured line across its top */
+	--bento-tab-indicator: #3d6ef5;
 
 	/* States */
 	--bento-selected-bg: color-mix(in srgb, var(--color-accent) 13%, transparent);
@@ -51,10 +66,19 @@ body {
 	--bento-card-divider: rgb(255 255 255 / 6%);
 	--bento-card-shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 2px 8px -2px rgb(0 0 0 / 35%);
 
-	/* Inactive tab pills sit between canvas and card */
-	--bento-pill-bg: rgb(255 255 255 / 4.5%);
-	--bento-pill-bg-hover: rgb(255 255 255 / 7%);
-	--bento-pill-border: rgb(255 255 255 / 6%);
+	/* Sidebars: a slightly deeper card; the selected row is a raised card on top */
+	--bento-sidebar: #131418;
+	--bento-frame: #1d1e23;
+	--bento-row-hover: rgb(255 255 255 / 4%);
+	--bento-row-selected: #212329;
+	--bento-row-selected-border: rgb(255 255 255 / 8%);
+	--bento-row-selected-shadow: 0 1px 2px rgb(0 0 0 / 45%);
+
+	/* Tables */
+	--bento-table-header: #202227;
+
+	/* Active editor tab: coloured line across its top */
+	--bento-tab-indicator: #5b85ff;
 
 	/* States */
 	--bento-selected-bg: color-mix(in srgb, var(--color-accent) 20%, transparent);
@@ -80,7 +104,6 @@ body:not(.is-mobile) {
 	--titlebar-background-focused: transparent;
 	--tab-container-background: transparent;
 	--sidebar-tab-container-background: transparent;
-	--tab-container-padding-start: 0;
 	--tab-outline-color: transparent;
 	--tab-outline-color-hover: transparent;
 	--tab-radius: var(--bento-radius-xs);
