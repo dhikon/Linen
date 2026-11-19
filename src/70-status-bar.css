@@ -10,6 +10,9 @@ body:not(.is-mobile) .status-bar {
 	bottom: calc(var(--bento-gap) * 2);
 	inset-inline-end: calc(var(--bento-gap) * 2);
 	padding: 2px var(--size-2-2);
+
+	/* Same border treatment as the panel cards (see 20-cards.css) */
+	background-clip: padding-box;
 	box-shadow: var(--bento-card-shadow);
 }
 
