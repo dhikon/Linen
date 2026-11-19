@@ -200,12 +200,11 @@ body:not(.is-mobile) .workspace-split.mod-horizontal > :is(.workspace-tabs, .wor
  * One definition, used by every panel: ribbon, sidebar bodies, the editor,
  * and (in 70-status-bar.css) the status bar.
  *
- * --bento-surface lets a region pick its card colour: the editor is white
- * (--bento-card), the sidebars and ribbon use the softer --bento-sidebar.
+ * --bento-surface lets a region pick its card colour: the editor and ribbon
+ * are white (--bento-card), the sidebars use the softer --bento-sidebar.
  */
 
-body:not(.is-mobile) .mod-sidedock,
-body:not(.is-mobile) .workspace-ribbon.mod-primary {
+body:not(.is-mobile) .mod-sidedock {
 	--bento-surface: var(--bento-sidebar);
 }
 
@@ -214,6 +213,10 @@ body:not(.is-mobile) .workspace-ribbon.mod-primary .side-dock-actions,
 body:not(.is-mobile) .workspace-ribbon.mod-primary .side-dock-settings:not(:empty),
 body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile {
 	background-color: var(--bento-surface, var(--bento-card));
+
+	/* Keep the fill inside the border, so the semi-transparent border tints the
+	   canvas behind it, exactly like the framed sidebars' outer ring */
+	background-clip: padding-box;
 	border: var(--bento-border-width) solid var(--bento-card-border);
 	border-radius: var(--bento-radius);
 	box-shadow: var(--bento-card-shadow);
@@ -278,8 +281,7 @@ body:not(.is-mobile) .workspace-ribbon .side-dock-ribbon-action {
  * ---------------------------------------------------------------------------
  * Obsidian's own tabs (the active tab joins the editor below it, with curved
  * feet), with two changes:
- *   - tab outlines use the card border colour, so the active tab joins the
- *     editor card without a seam
+ *   - no outline around the active tab, so it joins the editor card cleanly
  *   - the active tab has a coloured line across its top, following its
  *     rounded corners
  */
@@ -288,9 +290,13 @@ body:not(.is-mobile) .workspace-tab-header-container {
 	border-bottom: none;
 }
 
+/*
+ * No outline around the active tab (Obsidian draws one, including along the
+ * curved feet): the tab is the same colour as the editor card and covers the
+ * card's top border where they meet, so they join without a line.
+ */
 body:not(.is-mobile) .mod-root {
-	--tab-outline-color: var(--bento-card-border);
-	--tab-outline-width: var(--bento-border-width);
+	--tab-outline-color: transparent;
 }
 
 /*
@@ -320,9 +326,7 @@ body:not(.is-mobile) .mod-root:has(.workspace-tabs.mod-active) .workspace-tabs:n
 }
 
 body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container .workspace-tab-header.is-active {
-	box-shadow:
-		inset 0 var(--bento-tab-indicator-width) 0 0 var(--bento-tab-indicator),
-		0 0 0 var(--tab-outline-width) var(--tab-outline-color);
+	box-shadow: inset 0 var(--bento-tab-indicator-width) 0 0 var(--bento-tab-indicator);
 }
 
 /* Hovered inactive tabs: keep Obsidian's soft fill but drop its hairline underline, which floats above the card */
@@ -804,6 +808,9 @@ body:not(.is-mobile) .status-bar {
 	bottom: calc(var(--bento-gap) * 2);
 	inset-inline-end: calc(var(--bento-gap) * 2);
 	padding: 2px var(--size-2-2);
+
+	/* Same border treatment as the panel cards (see 20-cards.css) */
+	background-clip: padding-box;
 	box-shadow: var(--bento-card-shadow);
 }
 

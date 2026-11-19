@@ -3,8 +3,7 @@
  * ---------------------------------------------------------------------------
  * Obsidian's own tabs (the active tab joins the editor below it, with curved
  * feet), with two changes:
- *   - tab outlines use the card border colour, so the active tab joins the
- *     editor card without a seam
+ *   - no outline around the active tab, so it joins the editor card cleanly
  *   - the active tab has a coloured line across its top, following its
  *     rounded corners
  */
@@ -13,9 +12,13 @@ body:not(.is-mobile) .workspace-tab-header-container {
 	border-bottom: none;
 }
 
+/*
+ * No outline around the active tab (Obsidian draws one, including along the
+ * curved feet): the tab is the same colour as the editor card and covers the
+ * card's top border where they meet, so they join without a line.
+ */
 body:not(.is-mobile) .mod-root {
-	--tab-outline-color: var(--bento-card-border);
-	--tab-outline-width: var(--bento-border-width);
+	--tab-outline-color: transparent;
 }
 
 /*
@@ -45,9 +48,7 @@ body:not(.is-mobile) .mod-root:has(.workspace-tabs.mod-active) .workspace-tabs:n
 }
 
 body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container .workspace-tab-header.is-active {
-	box-shadow:
-		inset 0 var(--bento-tab-indicator-width) 0 0 var(--bento-tab-indicator),
-		0 0 0 var(--tab-outline-width) var(--tab-outline-color);
+	box-shadow: inset 0 var(--bento-tab-indicator-width) 0 0 var(--bento-tab-indicator);
 }
 
 /* Hovered inactive tabs: keep Obsidian's soft fill but drop its hairline underline, which floats above the card */

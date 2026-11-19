@@ -4,12 +4,11 @@
  * One definition, used by every panel: ribbon, sidebar bodies, the editor,
  * and (in 70-status-bar.css) the status bar.
  *
- * --bento-surface lets a region pick its card colour: the editor is white
- * (--bento-card), the sidebars and ribbon use the softer --bento-sidebar.
+ * --bento-surface lets a region pick its card colour: the editor and ribbon
+ * are white (--bento-card), the sidebars use the softer --bento-sidebar.
  */
 
-body:not(.is-mobile) .mod-sidedock,
-body:not(.is-mobile) .workspace-ribbon.mod-primary {
+body:not(.is-mobile) .mod-sidedock {
 	--bento-surface: var(--bento-sidebar);
 }
 
@@ -18,6 +17,10 @@ body:not(.is-mobile) .workspace-ribbon.mod-primary .side-dock-actions,
 body:not(.is-mobile) .workspace-ribbon.mod-primary .side-dock-settings:not(:empty),
 body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile {
 	background-color: var(--bento-surface, var(--bento-card));
+
+	/* Keep the fill inside the border, so the semi-transparent border tints the
+	   canvas behind it, exactly like the framed sidebars' outer ring */
+	background-clip: padding-box;
 	border: var(--bento-border-width) solid var(--bento-card-border);
 	border-radius: var(--bento-radius);
 	box-shadow: var(--bento-card-shadow);
