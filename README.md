@@ -23,6 +23,7 @@ Edit files in `src/` only. `theme.css` is generated.
 | `40-tab-bar.css` | Editor tabs (Obsidian's default shape) with a coloured line on the active tab |
 | `50-sidebars.css` | Sidebar view buttons, framed sidebar cards, vault-switcher footer |
 | `55-file-explorer.css` | File tree: rows, highlights, folder/file icons, curved guide lines |
+| `57-outline.css` | Outline (headings) pane: curved guide lines, indent-aligned highlight |
 | `60-dividers.css` | Resize handles in the gaps |
 | `70-status-bar.css` | Floating status-bar card |
 | `80-tables.css` | Tables with rounded corners and a grey header |
