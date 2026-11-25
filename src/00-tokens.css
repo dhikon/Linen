@@ -45,6 +45,9 @@ body {
 	/* Active editor tab: coloured line across its top */
 	--bento-tab-indicator: #3d6ef5;
 
+	/* Code blocks: soft shadow all round the frame */
+	--bento-code-shadow: 0 1px 2px rgb(16 24 40 / 5%), 0 4px 14px rgb(16 24 40 / 9%);
+
 	/* States */
 	--bento-selected-bg: color-mix(in srgb, var(--color-accent) 13%, transparent);
 	--bento-selected-fg: var(--color-accent);
@@ -79,6 +82,9 @@ body {
 
 	/* Active editor tab: coloured line across its top */
 	--bento-tab-indicator: #5b85ff;
+
+	/* Code blocks: soft shadow all round the frame */
+	--bento-code-shadow: 0 1px 2px rgb(0 0 0 / 35%), 0 4px 14px rgb(0 0 0 / 40%);
 
 	/* States */
 	--bento-selected-bg: color-mix(in srgb, var(--color-accent) 20%, transparent);
