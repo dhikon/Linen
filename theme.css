@@ -729,6 +729,160 @@ body:not(.is-mobile) .nav-files-container .nav-file-title:is(:hover, .is-active)
 	color: var(--text-muted);
 }
 
+/* ── src/57-outline.css ── */
+
+/*
+ * Outline pane (headings of the current note)
+ * ---------------------------------------------------------------------------
+ * Matches the file explorer (55-file-explorer.css): curved guide lines drawn
+ * as one seamless line, and a highlight that starts at each heading's own
+ * indentation. Differences: Obsidian's disclosure arrows stay, and the
+ * current heading has no coloured mark.
+ *
+ * Geometry (from Obsidian's outline markup): each row's label starts 24px in,
+ * the arrow is 16px wide and sits 20px left of the label, and each level
+ * indents by the children block's margin + border + padding.
+ */
+body:not(.is-mobile) .workspace-leaf-content[data-type="outline"] {
+	/* 24px per level (12 margin + 1 border + 11 padding), as in the file explorer */
+	--nav-item-children-padding-start: 11px;
+
+	/* Obsidian's row backgrounds are replaced by the highlight below */
+	--nav-item-background-hover: transparent;
+	--nav-item-background-active: transparent;
+	--nav-item-background-selected: transparent;
+
+	/* Obsidian's arrow: --bento-outline-arrow wide, --bento-outline-arrow-offset left of the label */
+	--bento-outline-arrow: var(--size-4-4);
+	--bento-outline-arrow-offset: var(--size-4-5);
+
+	/* The highlight starts this far before the label: room for the arrow plus 6px */
+	--bento-row-lead: calc(var(--bento-outline-arrow-offset) + 6px);
+}
+
+/* Row highlight: the row's ::before, anchored to the label */
+body:not(.is-mobile) .workspace-leaf-content[data-type="outline"] .tree-item-self {
+	position: relative;
+	isolation: isolate;
+	anchor-scope: --bento-row-label;
+}
+
+body:not(.is-mobile) .workspace-leaf-content[data-type="outline"] .tree-item-inner {
+	anchor-name: --bento-row-label;
+}
+
+/*
+ * Headings without subheadings have no arrow, which would leave an empty
+ * arrow-sized gap before their text. Their text moves into that slot instead
+ * (starting where a sibling's arrow starts), and the shorter lead-in keeps the
+ * highlight's left edge exactly where it is for headings with arrows.
+ */
+body:not(.is-mobile) .workspace-leaf-content[data-type="outline"] .tree-item-self:not(.mod-collapsible) {
+	--bento-row-lead: 6px;
+}
+
+body:not(.is-mobile) .workspace-leaf-content[data-type="outline"] .tree-item-self:not(.mod-collapsible) .tree-item-inner {
+	margin-inline-start: calc(var(--bento-outline-arrow-offset) * -1);
+}
+
+body:not(.is-mobile) .workspace-leaf-content[data-type="outline"] .tree-item-self::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset-block: 0;
+	inset-inline: calc(anchor(--bento-row-label start) - var(--bento-row-lead)) 0;
+	border-radius: var(--nav-item-radius);
+	transition:
+		background-color var(--bento-motion),
+		box-shadow var(--bento-motion);
+}
+
+/* The full-width ring the sidebars give an active row doesn't apply here */
+body:not(.is-mobile) .workspace-leaf-content[data-type="outline"] .tree-item-self.is-active,
+body:not(.is-mobile, .is-grabbing) .workspace-leaf-content[data-type="outline"] .tree-item-self.is-active:hover {
+	box-shadow: none;
+}
+
+body:not(.is-mobile, .is-grabbing) .workspace-leaf-content[data-type="outline"] .tree-item-self.is-clickable:hover::before {
+	background-color: var(--bento-row-hover);
+}
+
+body:not(.is-mobile) .workspace-leaf-content[data-type="outline"] .tree-item-self.is-active::before,
+body:not(.is-mobile, .is-grabbing) .workspace-leaf-content[data-type="outline"] .tree-item-self.is-active:hover::before {
+	background-color: var(--bento-row-selected);
+	box-shadow:
+		0 0 0 var(--bento-border-width) var(--bento-row-selected-border),
+		var(--bento-row-selected-shadow);
+}
+
+/*
+ * Guide lines: one continuous line per heading, hanging from the centre of
+ * its arrow, with a curve into each child (see 55-file-explorer.css for how
+ * the pieces fit together).
+ */
+body:not(.is-mobile) .workspace-leaf-content[data-type="outline"] .tree-item-children {
+	--bento-guide-color: color-mix(in oklch, var(--mono-100) 12%, var(--bento-sidebar));
+	--bento-guide-overlap: 1px;
+
+	border-inline-start-color: transparent;
+}
+
+body:not(.is-mobile) .workspace-leaf-content[data-type="outline"] .tree-item-children > .tree-item {
+	/*
+	 * Parent arrow centre, measured from this child's left edge (whole pixel):
+	 *   row padding (24px) − arrow offset + half the arrow
+	 *   − the children block's margin, guide border and padding.
+	 */
+	--bento-guide-x: round(down, calc(
+		var(--size-4-6)
+		- var(--bento-outline-arrow-offset) + var(--bento-outline-arrow) / 2
+		- var(--nav-item-children-margin-start)
+		- var(--nav-indentation-guide-width)
+		- var(--nav-item-children-padding-start)
+	), 1px);
+
+	/* Where the branch stops: 3px before this row's highlight begins */
+	--bento-branch-end: calc(var(--size-4-6) - var(--bento-row-lead) - 3px);
+
+	/* The row's vertical middle, where the branch meets it */
+	--bento-branch-mid: 12px;
+	--bento-branch-radius: 6px;
+
+	position: relative;
+}
+
+body:not(.is-mobile) .workspace-leaf-content[data-type="outline"] .tree-item-children > .tree-item::before,
+body:not(.is-mobile) .workspace-leaf-content[data-type="outline"] .tree-item-children > .tree-item::after {
+	content: "";
+	position: absolute;
+	inset-inline-start: var(--bento-guide-x);
+	border: 0 solid var(--bento-guide-color);
+	border-inline-start-width: var(--nav-indentation-guide-width);
+	pointer-events: none;
+}
+
+/* Straight line beside the row, overlapping the rows above and below by 1px */
+body:not(.is-mobile) .workspace-leaf-content[data-type="outline"] .tree-item-children > .tree-item::after {
+	top: calc(var(--bento-guide-overlap) * -1);
+	bottom: calc(var(--bento-guide-overlap) * -1);
+}
+
+body:not(.is-mobile) .workspace-leaf-content[data-type="outline"] .tree-item-children > .tree-item:last-child::after {
+	bottom: auto;
+
+	/* Down to where the last curve starts, overlapping it by 1px */
+	height: calc(var(--bento-branch-mid) - var(--bento-branch-radius) + var(--bento-guide-overlap) * 2);
+}
+
+/* Branch: a quarter-curve off the line, then a short horizontal into the row */
+body:not(.is-mobile) .workspace-leaf-content[data-type="outline"] .tree-item-children > .tree-item::before {
+	top: calc(var(--bento-branch-mid) - var(--bento-branch-radius));
+	width: calc(var(--bento-branch-end) - var(--bento-guide-x));
+	height: var(--bento-branch-radius);
+	border-block-end-width: var(--nav-indentation-guide-width);
+	border-end-start-radius: var(--bento-branch-radius);
+}
+
 /* ── src/60-dividers.css ── */
 
 /*
