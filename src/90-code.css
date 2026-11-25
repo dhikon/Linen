@@ -1,0 +1,250 @@
+/*
+ * Code
+ * ---------------------------------------------------------------------------
+ * Obsidian's default code blocks and inline code, with these changes:
+ *   - code blocks sit inside a thick --bento-frame band with a soft shadow
+ *     all round, and a little space above and below the block
+ *   - inside a list item, a code block starts where the bullet's text starts
+ *   - inline code is a pill (fully rounded ends), with no border
+ *
+ * Inline code and code blocks share Obsidian's --code-border-* and
+ * --code-radius settings, so each change is set only on its own elements.
+ */
+
+/* Obsidian's CodeMirror line classes (HyperMD-*) aren't kebab-case */
+/* stylelint-disable selector-class-pattern */
+
+/* Code blocks and inline code share the file explorer's background */
+.theme-light,
+.theme-dark {
+	--code-background: var(--bento-sidebar);
+}
+
+.markdown-rendered pre,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock {
+	--code-border-width: var(--bento-frame-width);
+	--code-border-color: var(--bento-frame);
+	--code-radius: var(--bento-frame-radius);
+
+	/* Space between the block and the text above / below it */
+	--bento-code-gap: 16px;
+
+	/* Space between the label row and the first line of code (live preview) */
+	--bento-code-label-gap: 8px;
+
+	/* How far the shadow can reach, so clipping never cuts it short */
+	--bento-code-shadow-reach: 24px;
+
+	/* How far shadow-casting boxes extend past their row (more than the shadow's blur) */
+	--bento-code-shadow-overlap: 40px;
+}
+
+/* ── Reading view: one element ─────────────────────────────────────────── */
+
+.markdown-rendered pre {
+	margin-block: var(--bento-code-gap);
+
+	/* Room above the first line for the copy button, so it never covers code */
+	padding-top: calc(var(--size-4-3) * 3);
+	background-clip: padding-box;
+	box-shadow: var(--bento-code-shadow);
+}
+
+/* ── Live preview: one row per line ────────────────────────────────────── */
+
+/*
+ * Middle rows: Obsidian draws the side bands as the row's left / right border.
+ *
+ * The shadow is cast by an invisible box (::after) that reaches well above and
+ * below the row (--bento-code-shadow-overlap), then clipped back to the row's
+ * own height. A shadow fades near the ends of whatever casts it; casting from
+ * a taller box keeps the row's slice perfectly even, so the slices of
+ * neighbouring rows join without a visible line.
+ */
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-bg {
+	background-clip: padding-box;
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-bg:not(.HyperMD-codeblock-begin-bg, .HyperMD-codeblock-end-bg) {
+	position: relative;
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-bg:not(.HyperMD-codeblock-begin-bg, .HyperMD-codeblock-end-bg)::after {
+	content: "";
+	position: absolute;
+	inset-block: calc(var(--bento-code-shadow-overlap) * -1);
+
+	/* Around the band too: the row's own left / right border */
+	inset-inline: calc(var(--bento-frame-width) * -1);
+	box-shadow: var(--bento-code-shadow);
+	pointer-events: none;
+
+	/* stylelint-disable-next-line plugin/no-unsupported-browser-features -- inset() clip paths are fully supported */
+	clip-path: inset(var(--bento-code-shadow-overlap) calc(var(--bento-code-shadow-reach) * -1));
+}
+
+/*
+ * First and last rows (the ``` lines) carry the space outside the block. Their
+ * own border, background and shadow are turned off, and two layers redraw the
+ * frame inside the row, below / above that gap:
+ *   ::before  the grey panel, behind the text, with rounded corners
+ *   ::after   the band, the rounded corners and the shadow, on top
+ * Each ::after reaches --bento-code-shadow-overlap past the row's inner edge
+ * and is clipped back at that edge, so its band and shadow carry on evenly
+ * into the middle rows (see above).
+ */
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock:is(.HyperMD-codeblock-begin-bg, .HyperMD-codeblock-end-bg) {
+	--bento-code-pad-start: var(--size-4-4);
+
+	position: relative;
+	isolation: isolate;
+	border-width: 0;
+	border-radius: 0;
+	background: none;
+	padding-inline: calc(var(--bento-frame-width) + var(--bento-code-pad-start)) var(--bento-frame-width);
+	box-shadow: none;
+
+	/* stylelint-disable-next-line plugin/no-unsupported-browser-features -- clearing the middle-row clip */
+	clip-path: none;
+}
+
+/*
+ * The ``` rows' vertical padding holds the gap and the band. These selectors
+ * are deliberately specific: Obsidian zeroes the top padding of the line right
+ * after a heading (.HyperMD-header + .cm-line), which would otherwise squeeze
+ * a code block placed directly under a heading.
+ */
+.markdown-source-view.mod-cm6 .cm-content > .cm-line.HyperMD-codeblock.HyperMD-codeblock-begin.HyperMD-codeblock-begin-bg {
+	padding-top: calc(var(--bento-code-gap) + var(--bento-frame-width));
+	padding-bottom: var(--bento-code-label-gap);
+}
+
+.markdown-source-view.mod-cm6 .cm-content > .cm-line.HyperMD-codeblock.HyperMD-codeblock-end.HyperMD-codeblock-end-bg {
+	padding-bottom: calc(var(--bento-code-gap) + var(--bento-frame-width));
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock:is(.HyperMD-codeblock-begin-bg, .HyperMD-codeblock-end-bg)::before,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock:is(.HyperMD-codeblock-begin-bg, .HyperMD-codeblock-end-bg)::after {
+	content: "";
+	position: absolute;
+	inset-inline: 0;
+	pointer-events: none;
+}
+
+/* The grey panel */
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock:is(.HyperMD-codeblock-begin-bg, .HyperMD-codeblock-end-bg)::before {
+	z-index: -1;
+	background-color: var(--code-background);
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock.HyperMD-codeblock-begin-bg::before {
+	top: var(--bento-code-gap);
+	bottom: 0;
+	border-start-start-radius: var(--code-radius);
+	border-start-end-radius: var(--code-radius);
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock.HyperMD-codeblock-end-bg::before {
+	top: 0;
+	bottom: var(--bento-code-gap);
+	border-end-start-radius: var(--code-radius);
+	border-end-end-radius: var(--code-radius);
+}
+
+/* The band and the shadow */
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock:is(.HyperMD-codeblock-begin-bg, .HyperMD-codeblock-end-bg)::after {
+	border: var(--bento-frame-width) solid var(--bento-frame);
+	box-shadow: var(--bento-code-shadow);
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock.HyperMD-codeblock-begin-bg::after {
+	top: var(--bento-code-gap);
+	bottom: calc(var(--bento-code-shadow-overlap) * -1);
+	border-bottom: none;
+	border-start-start-radius: var(--code-radius);
+	border-start-end-radius: var(--code-radius);
+
+	/* stylelint-disable-next-line plugin/no-unsupported-browser-features -- inset() clip paths are fully supported */
+	clip-path: inset(calc(var(--bento-code-shadow-reach) * -1) calc(var(--bento-code-shadow-reach) * -1) var(--bento-code-shadow-overlap));
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock.HyperMD-codeblock-end-bg::after {
+	top: calc(var(--bento-code-shadow-overlap) * -1);
+	bottom: var(--bento-code-gap);
+	border-top: none;
+	border-end-start-radius: var(--code-radius);
+	border-end-end-radius: var(--code-radius);
+
+	/* stylelint-disable-next-line plugin/no-unsupported-browser-features -- inset() clip paths are fully supported */
+	clip-path: inset(var(--bento-code-shadow-overlap) calc(var(--bento-code-shadow-reach) * -1) calc(var(--bento-code-shadow-reach) * -1));
+}
+
+/*
+ * Code inside a list item starts where the bullet's text starts: the bullet
+ * (--bento-list-marker wide) plus one --list-indent per nesting level below
+ * the first. Obsidian doesn't tell code rows where their bullet is, so this
+ * assumes Obsidian's default tab indentation; lists indented with spaces can
+ * sit a few pixels off at the second level and deeper.
+ */
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock.HyperMD-list-line {
+	--bento-list-marker: 1.464em;
+	--bento-list-level: 1;
+	--bento-list-offset: calc(var(--bento-list-marker) + (var(--bento-list-level) - 1) * var(--list-indent));
+
+	/* Obsidian pins editor lines with margin: 0 !important, so shift and narrow the row instead */
+	position: relative;
+	inset-inline-start: var(--bento-list-offset);
+	width: calc(100% - var(--bento-list-offset));
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock.HyperMD-list-line-2 {
+	--bento-list-level: 2;
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock.HyperMD-list-line-3 {
+	--bento-list-level: 3;
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock.HyperMD-list-line-4 {
+	--bento-list-level: 4;
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock.HyperMD-list-line-5 {
+	--bento-list-level: 5;
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock.HyperMD-list-line-6 {
+	--bento-list-level: 6;
+}
+
+/* The list's own indent then sits outside the block, so the ``` rows start at the normal code padding */
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock.HyperMD-list-line:is(.HyperMD-codeblock-begin-bg, .HyperMD-codeblock-end-bg) {
+	--bento-code-pad-start: 0px;
+}
+
+/*
+ * Indentation guides don't run inside code blocks. Inside a list item the
+ * list's guide now runs down the left of the block instead.
+ */
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock .cm-indent::before {
+	display: none;
+}
+
+/* Obsidian's language label (also its copy button), kept inside the frame now that the first row has a gap above it */
+.markdown-source-view.mod-cm6 .code-block-flair {
+	top: calc(var(--bento-code-gap) + var(--bento-frame-width) + 4px);
+	right: calc(var(--bento-frame-width) + 6px);
+}
+
+/* Obsidian lets code spans inside a block inherit the row's border; don't give them the band */
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock span.cm-inline-code {
+	border: none;
+}
+
+/* ── Inline code: a pill, no border ────────────────────────────────────── */
+
+.markdown-rendered :not(pre) > code,
+.markdown-source-view.mod-cm6 .cm-inline-code {
+	--code-radius: 999px;
+	--code-border-width: 0;
+}
