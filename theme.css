@@ -1351,3 +1351,251 @@ body {
 	--code-radius: 999px;
 	--code-border-width: 0;
 }
+
+/* ── src/92-highlights.css ── */
+
+/*
+ * Highlights
+ * ---------------------------------------------------------------------------
+ * Obsidian's highlight colours, drawn as a rounded chip with one character of
+ * room before and after the text. A highlight that wraps gets rounded ends on
+ * every line.
+ */
+
+/* Obsidian's CodeMirror classes (cm-*) are fine as they are */
+/* stylelint-disable selector-class-pattern */
+
+/* The start and end rules below set different sides, so their order doesn't matter */
+/* stylelint-disable no-descending-specificity */
+
+body {
+	--bento-highlight-radius: 0.3em;
+	--bento-highlight-pad: 1ch;
+}
+
+/* ── Reading view: one <mark> per highlight ────────────────────────────── */
+
+.markdown-rendered mark {
+	padding-inline: var(--bento-highlight-pad);
+	border-radius: var(--bento-highlight-radius);
+	box-decoration-break: clone;
+}
+
+/* ── Live preview: one span per run of text ────────────────────────────── */
+
+.markdown-source-view.mod-cm6 span.cm-highlight {
+	padding-inline: var(--bento-highlight-pad);
+	border-radius: var(--bento-highlight-radius);
+	box-decoration-break: clone;
+}
+
+/*
+ * Formatting inside a highlight (==a **bold** word==) splits it into several
+ * spans. Obsidian puts a hidden-marker widget between them
+ * (widget buffer, empty span, widget buffer); a new highlight is always
+ * preceded by plain text, so a span that follows another highlight span
+ * directly, or through only a hidden marker, continues the same highlight:
+ * no padding or rounding at that join.
+ *
+ * While the cursor is on a highlight its == marks are visible spans, so a
+ * visible mark is always the outer edge of a highlight, never a join.
+ */
+.markdown-source-view.mod-cm6 span.cm-highlight:not(.cm-formatting-highlight) + span.cm-highlight,
+.markdown-source-view.mod-cm6 span.cm-highlight + span.cm-highlight:not(.cm-formatting-highlight),
+.markdown-source-view.mod-cm6 span.cm-highlight:not(.cm-formatting-highlight) + .cm-widgetBuffer + span + .cm-widgetBuffer + span.cm-highlight:not(.cm-formatting-highlight) {
+	padding-inline-start: 0;
+	border-start-start-radius: 0;
+	border-end-start-radius: 0;
+}
+
+/*
+ * :has() here only looks at the very next siblings of a highlight span, so
+ * it stays cheap.
+ */
+/* stylelint-disable plugin/no-unsupported-browser-features, selector-pseudo-class-disallowed-list */
+.markdown-source-view.mod-cm6 span.cm-highlight:not(.cm-formatting-highlight):has(+ span.cm-highlight),
+.markdown-source-view.mod-cm6 span.cm-highlight:has(+ span.cm-highlight:not(.cm-formatting-highlight)),
+.markdown-source-view.mod-cm6 span.cm-highlight:not(.cm-formatting-highlight):has(+ .cm-widgetBuffer + span + .cm-widgetBuffer + span.cm-highlight:not(.cm-formatting-highlight)) {
+	padding-inline-end: 0;
+	border-start-end-radius: 0;
+	border-end-end-radius: 0;
+}
+/* stylelint-enable plugin/no-unsupported-browser-features, selector-pseudo-class-disallowed-list */
+
+/*
+ * Inline code inside a highlight: part of the highlight band, not a separate
+ * chip. It sits at the same height as the band, with a small gap before and
+ * after it, and is 1px larger than inline code elsewhere so it reads well
+ * against the highlighted text.
+ */
+body {
+	--bento-highlight-code-gap: 0.3em;
+	--bento-highlight-code-size: calc(var(--code-size) + 1px);
+
+	/* Measured against Obsidian's default text and monospace fonts */
+	--bento-highlight-code-pad-top: 0.1em;
+	--bento-highlight-code-pad-bottom: 0.034em;
+}
+
+/* Reading view: the code lies on the <mark>'s band, so it just lets the band show */
+.markdown-rendered mark code {
+	padding-block: 0;
+	padding-inline: var(--bento-highlight-code-gap);
+	border-radius: 0;
+	background: none;
+	font-size: var(--bento-highlight-code-size);
+}
+
+/*
+ * Live preview: the code span paints its own piece of the band. Its smaller
+ * monospace font would make that piece sit lower than the rest, so its top and
+ * bottom padding stretch it back to the band's height.
+ *
+ * Where it starts or ends the highlight it keeps the highlight's own padding;
+ * where it meets more highlighted text it gets the small gap instead of none.
+ */
+.markdown-source-view.mod-cm6 span.cm-highlight.cm-inline-code {
+	padding-block: var(--bento-highlight-code-pad-top) var(--bento-highlight-code-pad-bottom);
+	font-size: var(--bento-highlight-code-size);
+}
+
+.markdown-source-view.mod-cm6 span.cm-highlight:not(.cm-formatting-highlight) + span.cm-highlight.cm-inline-code,
+.markdown-source-view.mod-cm6 span.cm-highlight + span.cm-highlight.cm-inline-code:not(.cm-formatting-highlight),
+.markdown-source-view.mod-cm6 span.cm-highlight:not(.cm-formatting-highlight) + .cm-widgetBuffer + span + .cm-widgetBuffer + span.cm-highlight.cm-inline-code:not(.cm-formatting-highlight) {
+	padding-inline-start: var(--bento-highlight-code-gap);
+}
+
+/* stylelint-disable plugin/no-unsupported-browser-features, selector-pseudo-class-disallowed-list */
+.markdown-source-view.mod-cm6 span.cm-highlight.cm-inline-code:not(.cm-formatting-highlight):has(+ span.cm-highlight),
+.markdown-source-view.mod-cm6 span.cm-highlight.cm-inline-code:has(+ span.cm-highlight:not(.cm-formatting-highlight)),
+.markdown-source-view.mod-cm6 span.cm-highlight.cm-inline-code:not(.cm-formatting-highlight):has(+ .cm-widgetBuffer + span + .cm-widgetBuffer + span.cm-highlight:not(.cm-formatting-highlight)) {
+	padding-inline-end: var(--bento-highlight-code-gap);
+}
+/* stylelint-enable plugin/no-unsupported-browser-features, selector-pseudo-class-disallowed-list */
+
+/* ── src/94-callouts.css ── */
+
+/*
+ * Callouts
+ * ---------------------------------------------------------------------------
+ * Obsidian's callouts, each with a thick rounded border in a soft tint of its
+ * colour family. On hover the border glows a little. Obsidian's own title
+ * colour, icon and background tint are unchanged.
+ */
+
+.theme-light {
+	--bento-callout-blue: #b4d1ff;
+	--bento-callout-cyan: #b4f8f8;
+	--bento-callout-green: #b4f5cb;
+	--bento-callout-orange: #ffd9b4;
+	--bento-callout-red: #ffc2c2;
+	--bento-callout-purple: #dac8ff;
+	--bento-callout-grey: #d9dce2;
+	--bento-callout-glow: 55%;
+}
+
+.theme-dark {
+	--bento-callout-blue: #2d4a7c;
+	--bento-callout-cyan: #1f5d5f;
+	--bento-callout-green: #245a3c;
+	--bento-callout-orange: #6c4522;
+	--bento-callout-red: #6f3034;
+	--bento-callout-purple: #4c3b7a;
+	--bento-callout-grey: #3b3e46;
+	--bento-callout-glow: 70%;
+}
+
+.callout {
+	/* Custom callout types: a soft tint of their own colour */
+	--bento-callout-border: color-mix(in oklch, var(--callout-color) 35%, var(--background-primary));
+	--callout-border-width: 4px;
+	--callout-radius: var(--bento-frame-radius);
+
+	/* Even padding on both sides, so a nested callout sits centred in the thick border */
+	--callout-padding: var(--size-4-3) var(--size-4-4);
+
+	border-color: var(--bento-callout-border);
+	transition: box-shadow var(--bento-motion);
+}
+
+.callout:hover {
+	box-shadow:
+		0 0 0 2px color-mix(in srgb, var(--bento-callout-border) var(--bento-callout-glow), transparent),
+		0 0 14px 2px color-mix(in srgb, var(--bento-callout-border) var(--bento-callout-glow), transparent);
+}
+
+/*
+ * Live preview: Obsidian clips every block to its own box (contain: paint,
+ * forced with !important) and outlines a hovered block with a square shadow.
+ * So the callout's block gets room around it for the glow: it is widened by
+ * --bento-callout-glow-room on each side and padded by the same amount, which
+ * keeps the callout itself exactly where it was horizontally. Vertically the
+ * room adds a little space above and below each callout.
+ */
+.markdown-source-view.mod-cm6 .cm-embed-block.cm-callout {
+	--bento-callout-glow-room: 16px;
+
+	inset-inline-start: calc(var(--bento-callout-glow-room) * -1);
+	width: calc(100% + var(--bento-callout-glow-room) * 2);
+	padding: calc(var(--bento-callout-glow-room) * 0.75) var(--bento-callout-glow-room);
+}
+
+.markdown-source-view.mod-cm6 .cm-embed-block.cm-callout:hover {
+	overflow: visible;
+	box-shadow: none;
+}
+
+/* Obsidian's edit button sits in the block's corner; keep it inside the callout */
+.markdown-source-view.mod-cm6 .cm-embed-block.cm-callout > .embed-actions {
+	inset-block-start: calc(var(--bento-callout-glow-room) * 0.75 + var(--size-2-3));
+	inset-inline-end: calc(var(--bento-callout-glow-room) + var(--size-2-3));
+}
+
+/* Obsidian's built-in callout types, grouped by the colour Obsidian gives them */
+.callout[data-callout="note"],
+.callout[data-callout="info"],
+.callout[data-callout="todo"] {
+	--bento-callout-border: var(--bento-callout-blue);
+}
+
+.callout[data-callout="abstract"],
+.callout[data-callout="summary"],
+.callout[data-callout="tldr"],
+.callout[data-callout="tip"],
+.callout[data-callout="hint"],
+.callout[data-callout="important"] {
+	--bento-callout-border: var(--bento-callout-cyan);
+}
+
+.callout[data-callout="success"],
+.callout[data-callout="check"],
+.callout[data-callout="done"] {
+	--bento-callout-border: var(--bento-callout-green);
+}
+
+.callout[data-callout="question"],
+.callout[data-callout="help"],
+.callout[data-callout="faq"],
+.callout[data-callout="warning"],
+.callout[data-callout="caution"],
+.callout[data-callout="attention"] {
+	--bento-callout-border: var(--bento-callout-orange);
+}
+
+.callout[data-callout="failure"],
+.callout[data-callout="fail"],
+.callout[data-callout="missing"],
+.callout[data-callout="danger"],
+.callout[data-callout="error"],
+.callout[data-callout="bug"] {
+	--bento-callout-border: var(--bento-callout-red);
+}
+
+.callout[data-callout="example"] {
+	--bento-callout-border: var(--bento-callout-purple);
+}
+
+.callout[data-callout="quote"],
+.callout[data-callout="cite"] {
+	--bento-callout-border: var(--bento-callout-grey);
+}

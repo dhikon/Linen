@@ -1,0 +1,124 @@
+/*
+ * Callouts
+ * ---------------------------------------------------------------------------
+ * Obsidian's callouts, each with a thick rounded border in a soft tint of its
+ * colour family. On hover the border glows a little. Obsidian's own title
+ * colour, icon and background tint are unchanged.
+ */
+
+.theme-light {
+	--bento-callout-blue: #b4d1ff;
+	--bento-callout-cyan: #b4f8f8;
+	--bento-callout-green: #b4f5cb;
+	--bento-callout-orange: #ffd9b4;
+	--bento-callout-red: #ffc2c2;
+	--bento-callout-purple: #dac8ff;
+	--bento-callout-grey: #d9dce2;
+	--bento-callout-glow: 55%;
+}
+
+.theme-dark {
+	--bento-callout-blue: #2d4a7c;
+	--bento-callout-cyan: #1f5d5f;
+	--bento-callout-green: #245a3c;
+	--bento-callout-orange: #6c4522;
+	--bento-callout-red: #6f3034;
+	--bento-callout-purple: #4c3b7a;
+	--bento-callout-grey: #3b3e46;
+	--bento-callout-glow: 70%;
+}
+
+.callout {
+	/* Custom callout types: a soft tint of their own colour */
+	--bento-callout-border: color-mix(in oklch, var(--callout-color) 35%, var(--background-primary));
+	--callout-border-width: 4px;
+	--callout-radius: var(--bento-frame-radius);
+
+	/* Even padding on both sides, so a nested callout sits centred in the thick border */
+	--callout-padding: var(--size-4-3) var(--size-4-4);
+
+	border-color: var(--bento-callout-border);
+	transition: box-shadow var(--bento-motion);
+}
+
+.callout:hover {
+	box-shadow:
+		0 0 0 2px color-mix(in srgb, var(--bento-callout-border) var(--bento-callout-glow), transparent),
+		0 0 14px 2px color-mix(in srgb, var(--bento-callout-border) var(--bento-callout-glow), transparent);
+}
+
+/*
+ * Live preview: Obsidian clips every block to its own box (contain: paint,
+ * forced with !important) and outlines a hovered block with a square shadow.
+ * So the callout's block gets room around it for the glow: it is widened by
+ * --bento-callout-glow-room on each side and padded by the same amount, which
+ * keeps the callout itself exactly where it was horizontally. Vertically the
+ * room adds a little space above and below each callout.
+ */
+.markdown-source-view.mod-cm6 .cm-embed-block.cm-callout {
+	--bento-callout-glow-room: 16px;
+
+	inset-inline-start: calc(var(--bento-callout-glow-room) * -1);
+	width: calc(100% + var(--bento-callout-glow-room) * 2);
+	padding: calc(var(--bento-callout-glow-room) * 0.75) var(--bento-callout-glow-room);
+}
+
+.markdown-source-view.mod-cm6 .cm-embed-block.cm-callout:hover {
+	overflow: visible;
+	box-shadow: none;
+}
+
+/* Obsidian's edit button sits in the block's corner; keep it inside the callout */
+.markdown-source-view.mod-cm6 .cm-embed-block.cm-callout > .embed-actions {
+	inset-block-start: calc(var(--bento-callout-glow-room) * 0.75 + var(--size-2-3));
+	inset-inline-end: calc(var(--bento-callout-glow-room) + var(--size-2-3));
+}
+
+/* Obsidian's built-in callout types, grouped by the colour Obsidian gives them */
+.callout[data-callout="note"],
+.callout[data-callout="info"],
+.callout[data-callout="todo"] {
+	--bento-callout-border: var(--bento-callout-blue);
+}
+
+.callout[data-callout="abstract"],
+.callout[data-callout="summary"],
+.callout[data-callout="tldr"],
+.callout[data-callout="tip"],
+.callout[data-callout="hint"],
+.callout[data-callout="important"] {
+	--bento-callout-border: var(--bento-callout-cyan);
+}
+
+.callout[data-callout="success"],
+.callout[data-callout="check"],
+.callout[data-callout="done"] {
+	--bento-callout-border: var(--bento-callout-green);
+}
+
+.callout[data-callout="question"],
+.callout[data-callout="help"],
+.callout[data-callout="faq"],
+.callout[data-callout="warning"],
+.callout[data-callout="caution"],
+.callout[data-callout="attention"] {
+	--bento-callout-border: var(--bento-callout-orange);
+}
+
+.callout[data-callout="failure"],
+.callout[data-callout="fail"],
+.callout[data-callout="missing"],
+.callout[data-callout="danger"],
+.callout[data-callout="error"],
+.callout[data-callout="bug"] {
+	--bento-callout-border: var(--bento-callout-red);
+}
+
+.callout[data-callout="example"] {
+	--bento-callout-border: var(--bento-callout-purple);
+}
+
+.callout[data-callout="quote"],
+.callout[data-callout="cite"] {
+	--bento-callout-border: var(--bento-callout-grey);
+}
