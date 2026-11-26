@@ -1795,6 +1795,137 @@ body {
 }
 /* stylelint-enable plugin/no-unsupported-browser-features, selector-pseudo-class-disallowed-list */
 
+/* ── src/97-embeds.css ── */
+
+/*
+ * Embeds
+ * ---------------------------------------------------------------------------
+ * Embedded notes (![[note]]) and embedded files sit on a white card with a
+ * grey border (the images' border colour), rounded corners and the code
+ * blocks' soft shadow. The title row starts with the same icons the file
+ * explorer uses: a picture for image files, a page for everything else.
+ * Obsidian's "open" button stays at the top right.
+ *
+ * The card is drawn by the embed's ::before, inset by --bento-embed-room. In
+ * live preview Obsidian clips every block to its own box (contain: paint,
+ * forced with !important), which would cut the shadow off; the room keeps the
+ * shadow inside the block, and the block is widened by the same amount so the
+ * card still lines up with the text around it. Reading view needs no room.
+ */
+
+body {
+	--bento-embed-radius: 14px;
+	--bento-embed-border-width: 2px;
+	--bento-embed-pad-block: 12px;
+	--bento-embed-pad-inline: 18px;
+	--bento-embed-icon-size: 16px;
+	--bento-embed-icon-gap: 12px;
+
+	/* The same grey border as images (98-images.css) */
+	--bento-embed-border: var(--bento-image-border);
+
+	/* Lucide "file-text" and "image", as in the file explorer */
+	--bento-icon-file: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M10 9H8'/%3E%3Cpath d='M16 13H8'/%3E%3Cpath d='M16 17H8'/%3E%3C/svg%3E");
+	--bento-icon-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='3' rx='2' ry='2'/%3E%3Ccircle cx='9' cy='9' r='2'/%3E%3Cpath d='m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21'/%3E%3C/svg%3E");
+}
+
+
+/* ── The card ──────────────────────────────────────────────────────────── */
+
+.internal-embed:is(.markdown-embed.inline-embed, .file-embed) {
+	--bento-embed-room: 0px;
+	--bento-embed-icon: var(--bento-icon-file);
+
+	/* Obsidian pads the title and content itself; the card does it instead */
+	--embed-padding: 0;
+
+	position: relative;
+	isolation: isolate;
+	display: block;
+	padding:
+		calc(var(--bento-embed-room) + var(--bento-embed-border-width) + var(--bento-embed-pad-block))
+		calc(var(--bento-embed-room) + var(--bento-embed-border-width) + var(--bento-embed-pad-inline));
+	border: none;
+	border-radius: 0;
+	background: none;
+	text-align: start;
+}
+
+.internal-embed:is(.markdown-embed.inline-embed, .file-embed)::before {
+	content: "";
+	position: absolute;
+	inset: var(--bento-embed-room);
+	z-index: -1;
+	border: var(--bento-embed-border-width) solid var(--bento-embed-border);
+	border-radius: var(--bento-embed-radius);
+	background-color: var(--bento-card);
+	box-shadow: var(--bento-code-shadow);
+	pointer-events: none;
+}
+
+/* Image files get the picture icon */
+.internal-embed:is(.markdown-embed.inline-embed, .file-embed):is(
+	[src$=".png" i],
+	[src$=".jpg" i],
+	[src$=".jpeg" i],
+	[src$=".gif" i],
+	[src$=".webp" i],
+	[src$=".svg" i],
+	[src$=".bmp" i],
+	[src$=".avif" i]
+) {
+	--bento-embed-icon: var(--bento-icon-image);
+}
+
+/* Live preview: room for the shadow, kept out of the text column */
+.markdown-source-view.mod-cm6 .cm-content > .internal-embed:is(.markdown-embed.inline-embed, .file-embed) {
+	--bento-embed-room: 16px;
+
+	inset-inline-start: calc(var(--bento-embed-room) * -1);
+	width: calc(100% + var(--bento-embed-room) * 2);
+}
+
+/* ── Title row ─────────────────────────────────────────────────────────── */
+
+.internal-embed.markdown-embed.inline-embed > .markdown-embed-title,
+.internal-embed.file-embed .file-embed-title {
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	gap: var(--bento-embed-icon-gap);
+
+	/* Clear of the open button on the right */
+	padding-inline-end: calc(var(--icon-size) + var(--size-4-3));
+}
+
+.internal-embed.markdown-embed.inline-embed > .markdown-embed-title::before,
+.internal-embed.file-embed .file-embed-title::before {
+	content: "";
+	flex: none;
+	width: var(--bento-embed-icon-size);
+	height: var(--bento-embed-icon-size);
+	background-color: var(--text-muted);
+
+	/* stylelint-disable-next-line plugin/no-unsupported-browser-features -- mask-image is unprefixed in Chromium 120+ */
+	mask: var(--bento-embed-icon) center / contain no-repeat;
+}
+
+/* A file embed's own icon is replaced by the one above */
+.internal-embed.file-embed .file-embed-icon {
+	display: none;
+}
+
+/* Content below the title */
+.internal-embed.markdown-embed.inline-embed > .markdown-embed-title + .markdown-embed-content {
+	margin-top: var(--size-4-2);
+}
+
+/* Obsidian's "open" button, at the card's top right */
+.internal-embed:is(.markdown-embed.inline-embed, .file-embed) > :is(.markdown-embed-link, .file-embed-link) {
+	top: calc(var(--bento-embed-room) + var(--bento-embed-border-width) + var(--size-4-2));
+	inset-inline-end: calc(var(--bento-embed-room) + var(--bento-embed-border-width) + var(--size-4-2));
+}
+
 /* ── src/98-images.css ── */
 
 /*
