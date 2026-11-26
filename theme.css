@@ -544,6 +544,15 @@ body:not(.is-mobile, .is-grabbing) .mod-sidedock .tree-item-self.is-active:not(.
 		var(--bento-row-selected-shadow);
 }
 
+/* Bookmarks: the open file also gets the file explorer's coloured line down the left edge */
+body:not(.is-mobile) .mod-sidedock .workspace-leaf-content[data-type="bookmarks"] .tree-item-self.is-active,
+body:not(.is-mobile, .is-grabbing) .mod-sidedock .workspace-leaf-content[data-type="bookmarks"] .tree-item-self.is-active:hover {
+	box-shadow:
+		inset var(--bento-tab-indicator-width) 0 0 0 var(--bento-tab-indicator),
+		0 0 0 var(--bento-border-width) var(--bento-row-selected-border),
+		var(--bento-row-selected-shadow);
+}
+
 /*
  * File explorer: roomier rows with an icon gutter on the left.
  *
