@@ -116,8 +116,13 @@ body {
 	display: none;
 }
 
-/* Content below the title */
-.internal-embed.markdown-embed.inline-embed > .markdown-embed-title + .markdown-embed-content {
+/*
+ * Content below the title. The gap is only there when the note has content:
+ * an empty note leaves just Obsidian's hidden header and spacer, and the title
+ * then sits in the middle of the card.
+ */
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- :has is the only way to tell an empty note from one with content */
+.internal-embed.markdown-embed.inline-embed > .markdown-embed-title + .markdown-embed-content:has(.markdown-preview-sizer > :not(.markdown-preview-pusher, .mod-header, .mod-footer)) {
 	margin-top: var(--size-4-2);
 }
 
