@@ -17,10 +17,10 @@ const fontDir = join(root, "fonts");
 
 /* Embedded fonts: [family, file, weight range, style] */
 const fonts = [
-	["Inter", "inter-latin-wght-normal.woff2", "100 900", "normal"],
-	["Inter", "inter-latin-wght-italic.woff2", "100 900", "italic"],
 	["JetBrains Mono", "jetbrains-mono-latin-wght-normal.woff2", "100 800", "normal"],
 	["JetBrains Mono", "jetbrains-mono-latin-wght-italic.woff2", "100 800", "italic"],
+	["Google Sans", "google-sans-latin-wght-normal.woff2", "400 700", "normal"],
+	["Google Sans", "google-sans-latin-wght-italic.woff2", "400 700", "italic"],
 ];
 
 function fontFaces() {
@@ -28,7 +28,7 @@ function fontFaces() {
 		const data = readFileSync(join(fontDir, file)).toString("base64");
 		return `@font-face {\n\tfont-family: "${family}";\n\tfont-style: ${style};\n\tfont-weight: ${weight};\n\tfont-display: swap;\n\tsrc: url("data:font/woff2;base64,${data}") format("woff2");\n}\n`;
 	});
-	return `/* ── fonts/ ── Inter and JetBrains Mono (SIL Open Font License 1.1, see fonts/LICENSE-*.txt), Latin subset ── */\n\n${faces.join("\n")}`;
+	return `/* ── fonts/ ── Google Sans and JetBrains Mono (SIL Open Font License 1.1, see fonts/LICENSE-*.txt), Latin subset ── */\n\n${faces.join("\n")}`;
 }
 
 function build() {
