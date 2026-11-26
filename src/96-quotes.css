@@ -6,8 +6,9 @@
  * towards the right.
  *
  * The taper is a clip shape: the bracket's outline is cut along a slight
- * diagonal from the end of the rounded corner to the far end of the line, so
- * each line keeps its full colour and just gets thinner until it disappears.
+ * diagonal from --bento-quote-taper-start to the line's far end, so each line
+ * keeps its full colour and thickness for a short stretch, then gets thinner
+ * until it disappears.
  * --bento-quote-taper-top / -bottom say how much to cut at the far end (the
  * line's full thickness, or 0 where a row has no line).
  */
@@ -21,7 +22,10 @@ body {
 	--bento-quote-radius: 12px;
 
 	/* How far the top and bottom lines reach before they have tapered out */
-	--bento-quote-arm: 140px;
+	--bento-quote-arm: 210px;
+
+	/* Where along the line the taper begins: full thickness up to here */
+	--bento-quote-taper-start: 70px;
 	--bento-quote-pad-block: 10px;
 
 	/* Reading view: matches the space the hidden "> " leaves in live preview */
@@ -64,10 +68,10 @@ body {
 	/* stylelint-disable-next-line plugin/no-unsupported-browser-features -- polygon() clip paths are fully supported */
 	clip-path: polygon(
 		0 0,
-		var(--bento-quote-radius) 0,
+		var(--bento-quote-taper-start) 0,
 		100% var(--bento-quote-taper-top, 0),
 		100% calc(100% - var(--bento-quote-taper-bottom, 0px)),
-		var(--bento-quote-radius) 100%,
+		var(--bento-quote-taper-start) 100%,
 		0 100%
 	);
 }
@@ -93,10 +97,10 @@ body {
 	/* stylelint-disable-next-line plugin/no-unsupported-browser-features -- polygon() clip paths are fully supported */
 	clip-path: polygon(
 		0 0,
-		var(--bento-quote-radius) 0,
+		var(--bento-quote-taper-start) 0,
 		100% var(--bento-quote-taper-top, 0),
 		100% calc(100% - var(--bento-quote-taper-bottom, 0px)),
-		var(--bento-quote-radius) 100%,
+		var(--bento-quote-taper-start) 100%,
 		0 100%
 	);
 }
