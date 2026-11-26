@@ -1,0 +1,16 @@
+/*
+ * Typography
+ * ---------------------------------------------------------------------------
+ * Inter for the interface and for notes, JetBrains Mono for code blocks and
+ * inline code. Both are embedded in theme.css (see fonts/ and
+ * scripts/build.mjs), so they work without being installed.
+ *
+ * Obsidian's own line height, reading width and paragraph spacing are kept.
+ * Fonts chosen in Settings → Appearance still win over these.
+ */
+
+body {
+	--font-interface-theme: "Inter";
+	--font-text-theme: "Inter";
+	--font-monospace-theme: "JetBrains Mono";
+}

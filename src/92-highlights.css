@@ -76,9 +76,13 @@ body {
 	--bento-highlight-code-gap: 0.3em;
 	--bento-highlight-code-size: calc(var(--code-size) + 1px);
 
-	/* Measured against Obsidian's default text and monospace fonts */
-	--bento-highlight-code-pad-top: 0.1em;
-	--bento-highlight-code-pad-bottom: 0.034em;
+	/*
+	 * Measured against Inter and JetBrains Mono: the code's own band is a
+	 * fraction of a pixel taller than the text's, so it is centred on it
+	 */
+	--bento-highlight-code-pad-top: 0;
+	--bento-highlight-code-pad-bottom: 0;
+	--bento-highlight-code-shift: 0.017em;
 }
 
 /* Reading view: the code lies on the <mark>'s band, so it just lets the band show */
@@ -92,14 +96,15 @@ body {
 
 /*
  * Live preview: the code span paints its own piece of the band. Its smaller
- * monospace font would make that piece sit lower than the rest, so its top and
- * bottom padding stretch it back to the band's height.
+ * monospace font would make that piece sit off the rest, so its padding and a
+ * tiny shift line it back up with the band.
  *
  * Where it starts or ends the highlight it keeps the highlight's own padding;
  * where it meets more highlighted text it gets the small gap instead of none.
  */
 .markdown-source-view.mod-cm6 span.cm-highlight.cm-inline-code {
 	padding-block: var(--bento-highlight-code-pad-top) var(--bento-highlight-code-pad-bottom);
+	vertical-align: var(--bento-highlight-code-shift);
 	font-size: var(--bento-highlight-code-size);
 }
 
