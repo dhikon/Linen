@@ -1,16 +1,25 @@
 /*
  * Typography
  * ---------------------------------------------------------------------------
- * Inter for the interface and for notes, JetBrains Mono for code blocks and
- * inline code. Both are embedded in theme.css (see fonts/ and
+ * Google Sans for the interface and for notes: regular text at 16px and
+ * weight 400; headings and bold text at weight 500. JetBrains Mono for code
+ * blocks and inline code. The fonts are embedded in theme.css (see fonts/ and
  * scripts/build.mjs), so they work without being installed.
  *
  * Obsidian's own line height, reading width and paragraph spacing are kept.
- * Fonts chosen in Settings → Appearance still win over these.
+ * Fonts and font size chosen in Settings → Appearance still win over these.
+ * (Heading weight lives in 85-headings.css.)
  */
 
 body {
-	--font-interface-theme: "Inter";
-	--font-text-theme: "Inter";
+	--font-interface-theme: "Google Sans";
+	--font-text-theme: "Google Sans";
 	--font-monospace-theme: "JetBrains Mono";
+
+	/* Regular text */
+	--font-text-size: 16px;
+	--font-weight: 400;
+
+	/* Bold text */
+	--bold-weight: 500;
 }
