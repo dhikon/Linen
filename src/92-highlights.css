@@ -77,12 +77,13 @@ body {
 	--bento-highlight-code-size: calc(var(--code-size) + 1px);
 
 	/*
-	 * Measured against Inter and JetBrains Mono: the code's own band is a
-	 * fraction of a pixel taller than the text's, so it is centred on it
+	 * Measured against Google Sans and JetBrains Mono: the code's own band
+	 * already matches the text's exactly, so no padding or shift is needed.
+	 * Adjust these if the fonts change.
 	 */
 	--bento-highlight-code-pad-top: 0;
 	--bento-highlight-code-pad-bottom: 0;
-	--bento-highlight-code-shift: 0.017em;
+	--bento-highlight-code-shift: 0;
 }
 
 /* Reading view: the code lies on the <mark>'s band, so it just lets the band show */
