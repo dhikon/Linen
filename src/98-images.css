@@ -1,0 +1,57 @@
+/*
+ * Images
+ * ---------------------------------------------------------------------------
+ * Images in notes are 500px wide by default (a size given in the note, like
+ * ![[image.png|300]], still wins, and an image never overflows the note).
+ * Each sits in a rounded frame: a band of --bento-frame around the picture and
+ * a thin grey border outside it, with the picture's own corners rounded to
+ * match.
+ */
+
+/* Obsidian's editor class names (cm-widgetBuffer) aren't kebab-case */
+/* stylelint-disable selector-class-pattern */
+
+/* The frame and width rules set different properties, so their order doesn't matter */
+/* stylelint-disable no-descending-specificity */
+
+body {
+	--bento-image-width: 500px;
+	--bento-image-radius: 18px;
+	--bento-image-pad: 7px;
+	--bento-image-border-width: 2px;
+
+	/* Obsidian's own image corner radius (embeds, selection outline) */
+	--image-radius: var(--bento-image-radius);
+}
+
+.theme-light {
+	--bento-image-border: #8b8e97;
+}
+
+.theme-dark {
+	--bento-image-border: #4c4f59;
+}
+
+/* The frame. Obsidian's editor uses hidden <img> elements as cursor helpers (cm-widgetBuffer); leave those alone */
+.markdown-rendered img,
+.markdown-source-view.mod-cm6 .cm-content img:not(.cm-widgetBuffer) {
+	box-sizing: border-box;
+	padding: var(--bento-image-pad);
+	border: var(--bento-image-border-width) solid var(--bento-image-border);
+	border-radius: var(--bento-image-radius);
+	background-color: var(--bento-frame);
+}
+
+/* Default width, unless the note gives one */
+.markdown-rendered img:not([width]),
+.markdown-source-view.mod-cm6 .cm-content .image-embed .image-wrapper img:not([width]),
+.markdown-source-view.mod-cm6 .cm-content img:not(.cm-widgetBuffer, [width]) {
+	width: var(--bento-image-width);
+	max-width: 100%;
+}
+
+/* Obsidian tightens the corners of a selected image in the editor; keep them matching the frame */
+.markdown-source-view.mod-cm6 .cm-editor .image-embed.is-selected,
+.markdown-source-view.mod-cm6 .cm-editor .image-embed.has-active-menu {
+	--image-radius: var(--bento-image-radius);
+}
