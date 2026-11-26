@@ -1915,8 +1915,13 @@ body {
 	display: none;
 }
 
-/* Content below the title */
-.internal-embed.markdown-embed.inline-embed > .markdown-embed-title + .markdown-embed-content {
+/*
+ * Content below the title. The gap is only there when the note has content:
+ * an empty note leaves just Obsidian's hidden header and spacer, and the title
+ * then sits in the middle of the card.
+ */
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- :has is the only way to tell an empty note from one with content */
+.internal-embed.markdown-embed.inline-embed > .markdown-embed-title + .markdown-embed-content:has(.markdown-preview-sizer > :not(.markdown-preview-pusher, .mod-header, .mod-footer)) {
 	margin-top: var(--size-4-2);
 }
 
@@ -1984,4 +1989,51 @@ body {
 .markdown-source-view.mod-cm6 .cm-editor .image-embed.is-selected,
 .markdown-source-view.mod-cm6 .cm-editor .image-embed.has-active-menu {
 	--image-radius: var(--bento-image-radius);
+}
+
+/* ── src/99-properties.css ── */
+
+/*
+ * Properties
+ * ---------------------------------------------------------------------------
+ * A note's properties sit on a white card with rounded corners and the code
+ * blocks' soft shadow, open or collapsed. No border. Properties shown inside
+ * an embed are left as they are, so there's no card within a card.
+ */
+
+body {
+	--bento-properties-pad-block: var(--size-4-3);
+	--bento-properties-pad-inline: var(--size-4-4);
+}
+
+.metadata-container:not(.markdown-embed .metadata-container) {
+	padding: var(--bento-properties-pad-block) var(--bento-properties-pad-inline);
+	border-radius: var(--bento-frame-radius);
+	background-color: var(--bento-card);
+	box-shadow: var(--bento-code-shadow);
+}
+
+/*
+ * Obsidian hangs the collapse chevron to the left of the heading, which would
+ * put it on the card's edge. When collapsed it sits inside, before the title;
+ * when open it's hidden (clicking the heading still collapses it).
+ */
+.metadata-container:not(.markdown-embed .metadata-container) .metadata-properties-heading {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--size-4-1);
+}
+
+/* Obsidian's gap under the heading separates it from the list; collapsed, there's no list, so the title sits in the middle */
+.metadata-container.is-collapsed:not(.markdown-embed .metadata-container) .metadata-properties-heading {
+	margin-bottom: 0;
+}
+
+.metadata-container:not(.markdown-embed .metadata-container) .metadata-properties-heading .collapse-indicator {
+	position: static;
+	padding-inline: 0;
+}
+
+.metadata-container:not(.markdown-embed .metadata-container) .metadata-properties-heading:not(.is-collapsed) .collapse-indicator {
+	display: none;
 }

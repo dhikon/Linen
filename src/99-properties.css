@@ -1,0 +1,44 @@
+/*
+ * Properties
+ * ---------------------------------------------------------------------------
+ * A note's properties sit on a white card with rounded corners and the code
+ * blocks' soft shadow, open or collapsed. No border. Properties shown inside
+ * an embed are left as they are, so there's no card within a card.
+ */
+
+body {
+	--bento-properties-pad-block: var(--size-4-3);
+	--bento-properties-pad-inline: var(--size-4-4);
+}
+
+.metadata-container:not(.markdown-embed .metadata-container) {
+	padding: var(--bento-properties-pad-block) var(--bento-properties-pad-inline);
+	border-radius: var(--bento-frame-radius);
+	background-color: var(--bento-card);
+	box-shadow: var(--bento-code-shadow);
+}
+
+/*
+ * Obsidian hangs the collapse chevron to the left of the heading, which would
+ * put it on the card's edge. When collapsed it sits inside, before the title;
+ * when open it's hidden (clicking the heading still collapses it).
+ */
+.metadata-container:not(.markdown-embed .metadata-container) .metadata-properties-heading {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--size-4-1);
+}
+
+/* Obsidian's gap under the heading separates it from the list; collapsed, there's no list, so the title sits in the middle */
+.metadata-container.is-collapsed:not(.markdown-embed .metadata-container) .metadata-properties-heading {
+	margin-bottom: 0;
+}
+
+.metadata-container:not(.markdown-embed .metadata-container) .metadata-properties-heading .collapse-indicator {
+	position: static;
+	padding-inline: 0;
+}
+
+.metadata-container:not(.markdown-embed .metadata-container) .metadata-properties-heading:not(.is-collapsed) .collapse-indicator {
+	display: none;
+}
