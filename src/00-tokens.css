@@ -1,19 +1,35 @@
 /*
  * Tokens
  * ---------------------------------------------------------------------------
- * Shared values for the whole theme. The window frame is the same dark grey
- * in light and dark mode; the content inside it keeps Obsidian's colours.
+ * Shared values for the whole theme. The window frame is a light grey in
+ * light mode and a dark grey in dark mode; the content inside it keeps
+ * Obsidian's colours.
  */
 
 body {
-	/* The dark frame around the window */
-	--bento-frame: #282828;
-
 	/* Frame thickness on the right and bottom, and above the tab bar */
 	--bento-frame-gap: 7px;
 
 	/* Corner radius of the content panel inside the frame */
 	--bento-panel-radius: 10px;
+
+	/* Hover and state transitions */
+	--bento-motion: 120ms ease;
+}
+
+.theme-light {
+	/* The frame around the window */
+	--bento-frame: #f7f7f7;
+
+	/* Icons on the light frame keep Obsidian's own colours */
+	--bento-frame-icon: var(--icon-color);
+	--bento-frame-icon-hover: var(--icon-color-hover);
+	--bento-frame-hover: var(--background-modifier-hover);
+}
+
+.theme-dark {
+	/* The frame around the window */
+	--bento-frame: #282828;
 
 	/* Icons sitting on the dark frame */
 	--bento-frame-icon: rgb(255 255 255 / 60%);

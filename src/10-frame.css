@@ -37,7 +37,7 @@ body:not(.is-mobile) .workspace {
 	padding-block-end: var(--bento-frame-gap);
 }
 
-/* ── Icons on the frame ────────────────────────────────────────────────── */
+/* ── Icons on the frame (light grey on the dark frame; Obsidian's own colours on the light one) ── */
 
 body:not(.is-mobile) .workspace-ribbon.mod-primary,
 body:not(.is-mobile) .mod-left-split .workspace-tab-header-container,
@@ -60,36 +60,70 @@ body:not(.is-mobile) .workspace-ribbon.mod-primary {
 
 /* ── File explorer (left sidebar) ──────────────────────────────────────── */
 
-/* The sidebar itself is see-through so its header sits on the frame */
+/*
+ * Below its header the sidebar is part of the panel, and its content sits on
+ * a grey card inset from the panel's edges by --bento-frame-gap. Translucent
+ * windows force the sidebar's own backgrounds to transparent (with
+ * !important), so the panel and the card are drawn by the sidebar's ::before
+ * and ::after, behind its content.
+ */
 body:not(.is-mobile) .workspace-split.mod-left-split {
-	overflow: hidden;
-	border-end-start-radius: var(--bento-panel-radius);
-	background-color: transparent;
-
 	/* The resize handle on the right edge starts below the header, so it doesn't cut into the frame */
 	--divider-vertical-height: calc(100% - var(--header-height));
+
+	isolation: isolate;
+	overflow: hidden;
+	background-color: transparent;
 }
 
-/*
- * The resize handle and the vault switcher belong to the panel. Translucent
- * windows force their background colour to transparent (with !important), so
- * the colour is painted as a background image instead.
- */
-body:not(.is-mobile) .workspace-split.mod-left-split > .workspace-leaf-resize-handle,
+/* The panel */
+body:not(.is-mobile) .workspace-split.mod-left-split::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: var(--header-height) 0 0;
+	border-start-start-radius: var(--bento-panel-radius);
+	border-end-start-radius: var(--bento-panel-radius);
+	background-color: var(--background-primary);
+	pointer-events: none;
+}
+
+/* The card */
+body:not(.is-mobile) .workspace-split.mod-left-split::after {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: calc(var(--header-height) + var(--bento-frame-gap)) var(--bento-frame-gap) var(--bento-frame-gap);
+	border: var(--border-width) solid var(--background-modifier-border);
+	border-radius: var(--bento-panel-radius);
+	background-color: var(--background-secondary);
+	pointer-events: none;
+}
+
+/* The sidebar's content and vault switcher sit inside the card, clipped to its corners */
+body:not(.is-mobile) .mod-left-split .workspace-tab-container {
+	overflow: hidden;
+	margin: calc(var(--bento-frame-gap) + var(--border-width)) calc(var(--bento-frame-gap) + var(--border-width)) 0;
+	border-start-start-radius: calc(var(--bento-panel-radius) - var(--border-width));
+	border-start-end-radius: calc(var(--bento-panel-radius) - var(--border-width));
+	background-color: transparent;
+}
+
 body:not(.is-mobile) .workspace-split.mod-left-split > .workspace-sidedock-vault-profile {
-	background-image: linear-gradient(var(--background-secondary), var(--background-secondary));
+	width: auto;
+	margin: 0 calc(var(--bento-frame-gap) + var(--border-width)) calc(var(--bento-frame-gap) + var(--border-width));
+	border-end-start-radius: calc(var(--bento-panel-radius) - var(--border-width));
+	border-end-end-radius: calc(var(--bento-panel-radius) - var(--border-width));
+}
+
+/* The resize handle belongs to the panel (painted as an image: translucent windows force its colour to transparent) */
+body:not(.is-mobile) .workspace-split.mod-left-split > .workspace-leaf-resize-handle {
+	background-image: linear-gradient(var(--background-primary), var(--background-primary));
 }
 
 body:not(.is-mobile) .mod-left-split .workspace-tab-header-container {
 	border-bottom-color: transparent;
 	background-color: transparent;
-}
-
-/* The sidebar's content keeps Obsidian's sidebar colour, with the panel's rounded top-left corner */
-body:not(.is-mobile) .mod-left-split .workspace-tab-container {
-	overflow: hidden;
-	border-start-start-radius: var(--bento-panel-radius);
-	background-color: var(--background-secondary);
 }
 
 /* The notch: the header's bottom-right corner is rounded into the panel below and beside it */
@@ -100,7 +134,7 @@ body:not(.is-mobile) .mod-left-split .workspace-tab-header-container::after {
 	bottom: 0;
 	width: var(--bento-panel-radius);
 	height: var(--bento-panel-radius);
-	background: radial-gradient(circle at 0 0, transparent calc(var(--bento-panel-radius) - 0.5px), var(--background-secondary) var(--bento-panel-radius));
+	background: radial-gradient(circle at 0 0, transparent calc(var(--bento-panel-radius) - 0.5px), var(--background-primary) var(--bento-panel-radius));
 	pointer-events: none;
 }
 
