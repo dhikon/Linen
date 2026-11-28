@@ -1,0 +1,175 @@
+/*
+ * Window frame
+ * ---------------------------------------------------------------------------
+ * The window is a dark frame (--bento-frame) holding one rounded content
+ * panel. The ribbon, the traffic lights and the file explorer's header sit on
+ * the frame; the tab bar, the editor and the explorer's content sit on the
+ * panel. Where the explorer's header ends, the panel steps up to the tab bar
+ * with a rounded corner (the notch). With the explorer closed, the notch moves
+ * to just after the sidebar button.
+ *
+ * Nothing is resized or moved: the frame is drawn behind Obsidian's own
+ * layout, and only the right and bottom edges gain a thin strip of frame.
+ */
+
+/* ── The frame ─────────────────────────────────────────────────────────── */
+
+body:not(.is-mobile) {
+	/* Title bar, ribbon and header areas show the frame through them */
+	--titlebar-background: transparent;
+	--titlebar-background-focused: transparent;
+	--ribbon-background: transparent;
+	--ribbon-background-collapsed: transparent;
+	--workspace-background-translucent: var(--bento-frame);
+}
+
+/* Room for the strip of frame on the right: Obsidian keeps the right sidebar button and tabs clear of it */
+body.mod-macos:not(.is-mobile, .is-fullscreen) {
+	--frame-right-space: var(--bento-frame-gap);
+}
+
+body:not(.is-mobile) .app-container {
+	background-color: var(--bento-frame);
+}
+
+body:not(.is-mobile) .workspace {
+	padding-inline-end: var(--bento-frame-gap);
+	padding-block-end: var(--bento-frame-gap);
+}
+
+/* ── Icons on the frame ────────────────────────────────────────────────── */
+
+body:not(.is-mobile) .workspace-ribbon.mod-primary,
+body:not(.is-mobile) .mod-left-split .workspace-tab-header-container,
+body:not(.is-mobile) .mod-root .sidebar-toggle-button.mod-left {
+	--icon-color: var(--bento-frame-icon);
+	--icon-color-hover: var(--bento-frame-icon-hover);
+	--icon-color-active: var(--bento-frame-icon-hover);
+	--icon-color-focused: var(--bento-frame-icon-hover);
+	--background-modifier-hover: var(--bento-frame-hover);
+
+	color: var(--bento-frame-icon);
+}
+
+/* ── Ribbon: on the frame, no divider ──────────────────────────────────── */
+
+body:not(.is-mobile) .workspace-ribbon.mod-primary {
+	--divider-color: transparent;
+	--tab-outline-color: transparent;
+}
+
+/* ── File explorer (left sidebar) ──────────────────────────────────────── */
+
+/* The sidebar itself is see-through so its header sits on the frame */
+body:not(.is-mobile) .workspace-split.mod-left-split {
+	overflow: hidden;
+	border-end-start-radius: var(--bento-panel-radius);
+	background-color: transparent;
+
+	/* The resize handle on the right edge starts below the header, so it doesn't cut into the frame */
+	--divider-vertical-height: calc(100% - var(--header-height));
+}
+
+/*
+ * The resize handle and the vault switcher belong to the panel. Translucent
+ * windows force their background colour to transparent (with !important), so
+ * the colour is painted as a background image instead.
+ */
+body:not(.is-mobile) .workspace-split.mod-left-split > .workspace-leaf-resize-handle,
+body:not(.is-mobile) .workspace-split.mod-left-split > .workspace-sidedock-vault-profile {
+	background-image: linear-gradient(var(--background-secondary), var(--background-secondary));
+}
+
+body:not(.is-mobile) .mod-left-split .workspace-tab-header-container {
+	border-bottom-color: transparent;
+	background-color: transparent;
+}
+
+/* The sidebar's content keeps Obsidian's sidebar colour, with the panel's rounded top-left corner */
+body:not(.is-mobile) .mod-left-split .workspace-tab-container {
+	overflow: hidden;
+	border-start-start-radius: var(--bento-panel-radius);
+	background-color: var(--background-secondary);
+}
+
+/* The notch: the header's bottom-right corner is rounded into the panel below and beside it */
+body:not(.is-mobile) .mod-left-split .workspace-tab-header-container::after {
+	content: "";
+	position: absolute;
+	inset-inline-end: 0;
+	bottom: 0;
+	width: var(--bento-panel-radius);
+	height: var(--bento-panel-radius);
+	background: radial-gradient(circle at 0 0, transparent calc(var(--bento-panel-radius) - 0.5px), var(--background-secondary) var(--bento-panel-radius));
+	pointer-events: none;
+}
+
+/* ── Editor (the panel) ────────────────────────────────────────────────── */
+
+body:not(.is-mobile) .workspace-split.mod-root {
+	overflow: hidden;
+	border-end-end-radius: var(--bento-panel-radius);
+	background-color: transparent;
+}
+
+/*
+ * The top row of tab groups: the tab bar's white begins below a strip of
+ * frame, drawn by ::after so the tabs themselves don't move. The line under
+ * the tabs moves onto the white too, so it doesn't cross the frame.
+ */
+body:not(.is-mobile) .mod-root .workspace-tabs.mod-top > .workspace-tab-header-container {
+	isolation: isolate;
+	anchor-scope: --bento-left-toggle;
+	border-bottom-color: transparent;
+	background-color: transparent;
+}
+
+body:not(.is-mobile) .mod-root .workspace-tabs.mod-top > .workspace-tab-header-container::after {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	top: var(--bento-frame-gap);
+	bottom: 0;
+
+	/* After the sidebar button when the explorer is closed, else from the start */
+	inset-inline: anchor(--bento-left-toggle end, 0) 0;
+	border-bottom: var(--tab-outline-width) solid var(--tab-outline-color);
+	border-start-start-radius: var(--bento-panel-radius);
+	border-start-end-radius: var(--bento-panel-radius);
+	background-color: var(--background-primary);
+	pointer-events: none;
+}
+
+/* Explorer closed: the sidebar button sits on the frame and the notch follows it */
+body:not(.is-mobile) .mod-root .sidebar-toggle-button.mod-left {
+	anchor-name: --bento-left-toggle;
+}
+
+body:not(.is-mobile) .mod-root .sidebar-toggle-button.mod-left::after {
+	content: "";
+	position: absolute;
+	inset-inline-end: 0;
+	bottom: calc(var(--tab-outline-width) * -1);
+	width: var(--bento-panel-radius);
+	height: var(--bento-panel-radius);
+	background: radial-gradient(circle at 0 0, transparent calc(var(--bento-panel-radius) - 0.5px), var(--background-primary) var(--bento-panel-radius));
+	pointer-events: none;
+}
+
+/* Explorer closed: the panel's left corners are rounded too */
+body:not(.is-mobile) .workspace-split.mod-left-split.is-sidedock-collapsed ~ .workspace-split.mod-root {
+	border-end-start-radius: var(--bento-panel-radius);
+}
+
+body:not(.is-mobile) .workspace-split.mod-left-split.is-sidedock-collapsed ~ .workspace-split.mod-root .workspace-tabs.mod-top-left-space > .workspace-tab-container {
+	overflow: hidden;
+	border-start-start-radius: var(--bento-panel-radius);
+}
+
+/* ── Status bar: inside the panel's bottom-right corner ────────────────── */
+
+body:not(.is-mobile) .status-bar {
+	inset-inline-end: var(--bento-frame-gap);
+	bottom: var(--bento-frame-gap);
+	border-end-end-radius: var(--bento-panel-radius);
+}
