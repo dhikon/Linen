@@ -1,0 +1,62 @@
+/*
+ * Images
+ * ---------------------------------------------------------------------------
+ * A layered frame: the image with rounded corners, a small gap, then a thin
+ * dark grey ring whose corners follow the image's (ring radius = image
+ * radius + gap). The gap shows the page behind, so it's an outline with an
+ * offset, and the image is inset by the ring's reach so the ring isn't cut
+ * off at the edge of the note.
+ *
+ * At most 500px wide unless the note gives a size (![[image.png|300]] sets
+ * the image's width, which wins). Smaller images keep their own size;
+ * nothing is stretched.
+ */
+
+.theme-light {
+	--bento-image-ring: #5c5c5c;
+}
+
+.theme-dark {
+	--bento-image-ring: color-mix(in srgb, var(--background-primary), white 40%);
+}
+
+body {
+	--bento-image-gap: 2px;
+	--bento-image-stroke: 2px;
+	--bento-image-reach: calc(var(--bento-image-gap) + var(--bento-image-stroke));
+
+	/* The ring's inner edge then has the editor card's radius */
+	--image-radius: calc(var(--bento-card-radius) - var(--bento-image-gap));
+	--bento-image-width: 500px;
+}
+
+/* Obsidian's CodeMirror classes (cm-*) are fine as they are */
+/* stylelint-disable selector-class-pattern */
+
+/* The two rules set different properties, so their order doesn't matter */
+/* stylelint-disable no-descending-specificity */
+
+.markdown-rendered img,
+.markdown-source-view.mod-cm6 .cm-content img:not(.cm-widgetBuffer) {
+	margin: var(--bento-image-reach);
+	border-radius: var(--image-radius);
+	outline: var(--bento-image-stroke) solid var(--bento-image-ring);
+	outline-offset: var(--bento-image-gap);
+}
+
+/*
+ * A plain length, not a percentage: in live preview Obsidian wraps the image
+ * in a box that takes the image's own width, and a percentage limit doesn't
+ * shrink that box, so it stayed at the image's full size (Obsidian's
+ * selection ring and the zoom / source buttons then sat out past the image).
+ * The embed itself is kept inside the note's width instead.
+ */
+.markdown-rendered img:not([width]),
+.markdown-source-view.mod-cm6 .cm-content img:not(.cm-widgetBuffer, [width]) {
+	max-width: var(--bento-image-width);
+}
+
+.markdown-rendered .image-embed,
+.markdown-source-view.mod-cm6 .cm-content .image-embed {
+	max-width: 100%;
+}
