@@ -21,13 +21,15 @@ const fontDir = join(root, "fonts");
  * JetBrains Mono's ascent and descent are overridden so that inline code's
  * box (its background) has the same top and bottom as the text around it:
  * Obsidian's code is 0.875 of the text size, and at that size these values
- * line its box up with the system font's (San Francisco) text box. Glyphs and
- * line spacing are unchanged (the two still add up to about the font's own).
+ * line its box up with Google Sans's text box (measured in Obsidian). Glyphs
+ * don't move; code blocks set their own line height, so they're unaffected.
  */
-const monoMetrics = { "ascent-override": "110%", "descent-override": "23%", "line-gap-override": "0%" };
+const monoMetrics = { "ascent-override": "110%", "descent-override": "32%", "line-gap-override": "0%" };
 const fonts = [
 	["JetBrains Mono", "jetbrains-mono-latin-wght-normal.woff2", "100 800", "normal", monoMetrics],
 	["JetBrains Mono", "jetbrains-mono-latin-wght-italic.woff2", "100 800", "italic", monoMetrics],
+	["Google Sans", "google-sans-latin-wght-normal.woff2", "400 700", "normal"],
+	["Google Sans", "google-sans-latin-wght-italic.woff2", "400 700", "italic"],
 ];
 
 function fontFaces() {

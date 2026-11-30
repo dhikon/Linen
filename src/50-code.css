@@ -3,8 +3,8 @@
  * ---------------------------------------------------------------------------
  * Code blocks: a light grey box with a thin grey border and rounded corners.
  * Inline code: the same light grey with a hairline border in the same grey,
- * and rounded ends on every line it wraps onto. Both are set in JetBrains Mono (embedded in theme.css by the build,
- * from fonts/).
+ * and rounded ends on every line it wraps onto. Both are set in JetBrains
+ * Mono (02-typography.css).
  *
  * Obsidian draws code block borders itself from --code-border-width,
  * --code-border-color and --code-radius, in both views (in live preview as
@@ -17,8 +17,6 @@
 /* stylelint-disable selector-class-pattern */
 
 body {
-	--font-monospace-theme: "JetBrains Mono";
-
 	/*
 	 * Inline code: a hairline of the code block's border colour (half a
 	 * pixel; the blocks set their own 1px below)

@@ -1,0 +1,14 @@
+/*
+ * Typography
+ * ---------------------------------------------------------------------------
+ * Google Sans for the interface and for notes, JetBrains Mono for code
+ * blocks and inline code. Both are embedded in theme.css by the build (from
+ * fonts/), so they work without being installed. Fonts chosen in Settings →
+ * Appearance still win over these.
+ */
+
+body {
+	--font-interface-theme: "Google Sans";
+	--font-text-theme: "Google Sans";
+	--font-monospace-theme: "JetBrains Mono";
+}
