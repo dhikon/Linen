@@ -17,6 +17,14 @@ body {
 	--bento-window-radius: 14px;
 	--bento-card-radius: calc(var(--bento-window-radius) - var(--bento-gap));
 
+	/*
+	 * Every card's thin outline, and the open tab's: Obsidian's light border
+	 * colour (its divider colour turns darker in translucent windows) at the
+	 * width it outlines tabs with, so the tab and the card join up
+	 */
+	--bento-line: var(--background-modifier-border);
+	--bento-line-width: var(--tab-outline-width);
+
 	/* The sidebar cards' light rim, inside their edge */
 	--bento-card-rim: 5px;
 
