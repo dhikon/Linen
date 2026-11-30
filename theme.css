@@ -1054,3 +1054,89 @@ body {
 .markdown-source-view.mod-cm6 .cm-content .image-embed {
 	max-width: 100%;
 }
+
+/* ── src/90-callouts.css ── */
+
+/*
+ * Callouts
+ * ---------------------------------------------------------------------------
+ * Each callout in its own colour (Obsidian's per-type --callout-color): a
+ * faint tint of it as the background, a soft border of it, its icon in the
+ * colour itself, and the title and text in near-black (near-white in dark
+ * mode) tinted towards it. On hover, a soft glow of the colour spreads out
+ * around the border.
+ *
+ * Mixed against the page and text colours rather than made see-through, so
+ * the tints read the same in light and dark mode.
+ */
+
+body {
+	--callout-radius: 12px;
+	--callout-border-width: 1.5px;
+	--callout-title-weight: 600;
+}
+
+.callout {
+	--bento-callout: var(--callout-color);
+
+	border: var(--callout-border-width) solid color-mix(in srgb, var(--bento-callout) 45%, var(--background-primary));
+	border-radius: var(--callout-radius);
+	background-color: color-mix(in srgb, var(--bento-callout) 6%, var(--background-primary));
+	transition: box-shadow var(--bento-motion), border-color var(--bento-motion);
+}
+
+.callout:hover {
+	border-color: color-mix(in srgb, var(--bento-callout) 65%, var(--background-primary));
+	box-shadow:
+		0 0 0 3px color-mix(in srgb, var(--bento-callout) 20%, transparent),
+		0 6px 22px -6px color-mix(in srgb, var(--bento-callout) 55%, transparent);
+}
+
+.callout-title {
+	color: color-mix(in srgb, var(--bento-callout) 40%, var(--text-normal));
+}
+
+.callout-icon {
+	color: color-mix(in srgb, var(--bento-callout) 85%, var(--text-normal));
+}
+
+.callout-content {
+	color: color-mix(in srgb, var(--bento-callout) 12%, var(--text-normal));
+}
+
+/*
+ * Like the reference: a slightly larger title, the text lined up under the
+ * title's words (past the icon), and only a small step between them
+ */
+body {
+	--callout-title-size: 1.1em;
+}
+
+.callout-content {
+	margin-inline-start: calc(var(--icon-size) + var(--size-4-1));
+}
+
+.callout-content > :first-child {
+	margin-top: var(--size-4-1);
+}
+
+.callout-content > :last-child {
+	margin-bottom: 0;
+}
+
+/*
+ * Live preview: on hover Obsidian rings the callout's block in grey and clips
+ * it, which hid the glow. Callouts get the glow alone: no grey ring, and
+ * nothing clipped.
+ */
+.markdown-source-view.mod-cm6 .cm-embed-block.cm-callout {
+	--embed-block-shadow-hover: none;
+
+	overflow: visible;
+}
+
+.markdown-source-view.mod-cm6 .cm-embed-block.cm-callout:not(.cm-table-widget, .cm-lang-base):hover {
+	overflow: visible;
+	border-radius: var(--callout-radius);
+	box-shadow: none;
+}
