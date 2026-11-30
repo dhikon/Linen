@@ -1,0 +1,40 @@
+/*
+ * Scrollbars
+ * ---------------------------------------------------------------------------
+ * Every scrollbar's thumb is half as wide as the native one. macOS draws an
+ * 8px thumb in a 15px track; here the track is 8px and the thumb 4px inside
+ * it (a transparent border clipped from its background), with Obsidian's own
+ * thumb colours.
+ *
+ * Obsidian gives every element a standard scrollbar-color, and while that's
+ * set the browser ignores the ::-webkit-scrollbar styles below (including
+ * their width), so it's cleared.
+ */
+
+body:not(.is-mobile),
+body:not(.is-mobile) * {
+	scrollbar-color: auto;
+}
+
+body:not(.is-mobile) ::-webkit-scrollbar {
+	width: 8px;
+	height: 8px;
+	background-color: transparent;
+}
+
+body:not(.is-mobile) ::-webkit-scrollbar-corner {
+	background-color: transparent;
+}
+
+body:not(.is-mobile) ::-webkit-scrollbar-thumb {
+	min-height: 45px;
+	border: 2px solid transparent;
+	border-radius: 4px;
+	background-color: var(--scrollbar-thumb-bg);
+	background-clip: padding-box;
+}
+
+body:not(.is-mobile) ::-webkit-scrollbar-thumb:hover,
+body:not(.is-mobile) ::-webkit-scrollbar-thumb:active {
+	background-color: var(--scrollbar-active-thumb-bg);
+}

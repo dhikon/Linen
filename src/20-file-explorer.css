@@ -266,22 +266,18 @@ body:not(.is-mobile) .nav-files-container .nav-file-title:is(:hover, .is-active)
 }
 
 /*
- * Scrollbar
- * ---------------------------------------------------------------------------
- * Half the width of the native one (15px), with Obsidian's own thumb colours.
+ * Focus ring (after clicking a row, or moving through the list with the
+ * keyboard): Obsidian outlines the row's full width, so it's moved onto the
+ * highlight above and hugs the same shape. Same colours as Obsidian's.
  */
-body:not(.is-mobile) .mod-left-split ::-webkit-scrollbar {
-	width: 8px;
-	background-color: transparent;
+body:not(.is-mobile) .workspace-leaf.mod-active .nav-files-container .tree-item-self.has-focus {
+	box-shadow: none;
 }
 
-body:not(.is-mobile) .mod-left-split ::-webkit-scrollbar-thumb {
-	min-height: 45px;
-	border-radius: 4px;
-	background-color: var(--scrollbar-thumb-bg);
+body:not(.is-mobile) .workspace-leaf.mod-active .nav-files-container .tree-item-self.has-focus::before {
+	box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
 }
 
-body:not(.is-mobile) .mod-left-split ::-webkit-scrollbar-thumb:hover,
-body:not(.is-mobile) .mod-left-split ::-webkit-scrollbar-thumb:active {
-	background-color: var(--scrollbar-active-thumb-bg);
+body:not(.is-mobile) .workspace-leaf.mod-active .nav-files-container .tree-item-self.has-focus:focus-within::before {
+	box-shadow: 0 0 0 2px var(--interactive-accent);
 }

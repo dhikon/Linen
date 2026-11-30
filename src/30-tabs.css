@@ -1,0 +1,41 @@
+/*
+ * Editor tabs
+ * ---------------------------------------------------------------------------
+ * Obsidian's own tabs, on the window background. The open tab is white and
+ * runs straight into the editor card below it, with Obsidian's curved flares
+ * at its foot; there's no outline around the tabs and no line under the tab
+ * bar.
+ */
+
+body:not(.is-mobile) .mod-root .workspace-tab-header-container {
+	--tab-outline-color: transparent;
+	--tab-outline-color-hover: transparent;
+
+	border-bottom-color: transparent;
+}
+
+/* Obsidian draws a thin line under a hovered tab (an inset shadow in its divider colour) */
+body:not(.is-mobile) .mod-root .workspace-tab-header-container .workspace-tab-header:not(.is-active):hover {
+	box-shadow: none;
+}
+
+/*
+ * The first tab and the editor card share one left edge: the tab row starts
+ * at the card's edge (Obsidian indents it 8px), and while the first tab is
+ * open the card's top-left corner is square, so the tab's side runs straight
+ * down into the card's. The tab's left flare would point into that edge, so
+ * it's dropped. Not when the tab row starts after the window buttons (left
+ * sidebar closed): there the first tab is nowhere near the card's corner.
+ */
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-top-left-space) > .workspace-tab-header-container {
+	padding-inline-start: 0;
+}
+
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-top-left-space) .workspace-tab-header.is-active:first-child::before {
+	box-shadow: none;
+}
+
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- :has is the only way to tell from the card which tab is open */
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-top-left-space):has(> .workspace-tab-header-container .workspace-tab-header.is-active:first-child) > .workspace-tab-container {
+	border-start-start-radius: 0;
+}
