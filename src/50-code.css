@@ -1,0 +1,77 @@
+/*
+ * Code
+ * ---------------------------------------------------------------------------
+ * Code blocks: a light grey box with a thin grey border and rounded corners.
+ * Inline code: the same light grey with a hairline border in the same grey,
+ * and rounded ends on every line it wraps onto. Both are set in JetBrains Mono (embedded in theme.css by the build,
+ * from fonts/).
+ *
+ * Obsidian draws code block borders itself from --code-border-width,
+ * --code-border-color and --code-radius, in both views (in live preview as
+ * each line's side borders, plus the top and bottom of the first and last
+ * line). Inline code reads the same variables, so they're set on the blocks
+ * only.
+ */
+
+/* Obsidian's CodeMirror line classes (HyperMD-*) aren't kebab-case */
+/* stylelint-disable selector-class-pattern */
+
+body {
+	--font-monospace-theme: "JetBrains Mono";
+
+	/*
+	 * Inline code: a hairline of the code block's border colour (half a
+	 * pixel; the blocks set their own 1px below)
+	 */
+	--code-border-width: 0.5px;
+	--code-border-color: var(--bento-code-block-border);
+}
+
+.theme-light {
+	--bento-code-block-bg: #f6f6f6;
+	--bento-code-block-border: #dbdbdb;
+	--code-background: var(--bento-code-block-bg);
+}
+
+/* Dark mode: the same steps away from the editor's background, in the dark */
+.theme-dark {
+	--bento-code-block-bg: color-mix(in srgb, var(--background-primary), white 4%);
+	--bento-code-block-border: color-mix(in srgb, var(--background-primary), white 12%);
+	--code-background: var(--bento-code-block-bg);
+}
+
+.markdown-rendered pre,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock {
+	--code-border-width: 1px;
+	--code-border-color: var(--bento-code-block-border);
+
+	/* The editor card's corner radius */
+	--code-radius: var(--bento-card-radius);
+}
+
+/*
+ * Inline code that wraps: its rounded ends and padding are repeated on each
+ * line, instead of the line breaks cutting it square. In live preview the
+ * code's text span is given its own rounded ends (Obsidian only rounds the
+ * backticks' outer ends, which are hidden).
+ */
+.markdown-rendered :not(pre) > code {
+	box-decoration-break: clone;
+}
+
+/*
+ * Only while its backticks are hidden (a hidden marker's widget buffer just
+ * before it). While the cursor is in it, the backticks are spans of their own
+ * carrying Obsidian's rounded outer ends, and the text between stays square.
+ *
+ * The padding and side borders are Obsidian's own, set again: on the line
+ * with the cursor, Obsidian strips them from any code after a visible
+ * backtick on that line.
+ */
+.markdown-source-view.mod-cm6 .cm-line .cm-widgetBuffer + span.cm-inline-code:not(.cm-formatting, .cm-highlight) {
+	padding-inline: 0.3em;
+	border-inline-width: var(--code-border-width);
+	border-inline-style: solid;
+	border-radius: var(--code-radius);
+	box-decoration-break: clone;
+}
