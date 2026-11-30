@@ -15,14 +15,27 @@ const srcDir = join(root, "src");
 const outFile = join(root, "theme.css");
 const fontDir = join(root, "fonts");
 
-/* Embedded fonts: [family, file, weight range, style] */
-const fonts = [];
+/*
+ * Embedded fonts: [family, file, weight range, style, extra descriptors]
+ *
+ * JetBrains Mono's ascent and descent are overridden so that inline code's
+ * box (its background) has the same top and bottom as the text around it:
+ * Obsidian's code is 0.875 of the text size, and at that size these values
+ * line its box up with the system font's (San Francisco) text box. Glyphs and
+ * line spacing are unchanged (the two still add up to about the font's own).
+ */
+const monoMetrics = { "ascent-override": "110%", "descent-override": "23%", "line-gap-override": "0%" };
+const fonts = [
+	["JetBrains Mono", "jetbrains-mono-latin-wght-normal.woff2", "100 800", "normal", monoMetrics],
+	["JetBrains Mono", "jetbrains-mono-latin-wght-italic.woff2", "100 800", "italic", monoMetrics],
+];
 
 function fontFaces() {
 	if (fonts.length === 0) return [];
-	const faces = fonts.map(([family, file, weight, style]) => {
+	const faces = fonts.map(([family, file, weight, style, extra = {}]) => {
 		const data = readFileSync(join(fontDir, file)).toString("base64");
-		return `@font-face {\n\tfont-family: "${family}";\n\tfont-style: ${style};\n\tfont-weight: ${weight};\n\tfont-display: swap;\n\tsrc: url("data:font/woff2;base64,${data}") format("woff2");\n}\n`;
+		const descriptors = Object.entries(extra).map(([k, v]) => `\t${k}: ${v};\n`).join("");
+		return `@font-face {\n\tfont-family: "${family}";\n\tfont-style: ${style};\n\tfont-weight: ${weight};\n${descriptors}\tfont-display: swap;\n\tsrc: url("data:font/woff2;base64,${data}") format("woff2");\n}\n`;
 	});
 	return [`/* ── fonts/ ── */\n\n${faces.join("\n")}`];
 }
