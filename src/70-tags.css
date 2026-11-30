@@ -1,0 +1,77 @@
+/*
+ * Tags
+ * ---------------------------------------------------------------------------
+ * A light blue pill with dark blue text, inside a thin blue ring that sits a
+ * small gap outside it (a layered frame: the ring's radius is the pill's plus
+ * the gap, so the two stay concentric).
+ *
+ * The ring is an outline with an offset, so the gap shows whatever is behind
+ * the tag. In live preview Obsidian splits a tag into two spans (the # and
+ * the rest); each is clipped on the side where they meet, so the two outlines
+ * join into one ring.
+ */
+
+/* Obsidian's CodeMirror classes (cm-*) are fine as they are */
+/* stylelint-disable selector-class-pattern */
+
+.theme-light {
+	--bento-tag-fill: #bcd2fb;
+	--bento-tag-text: #173c7a;
+	--bento-tag-ring: #4270f6;
+}
+
+/* Dark mode: the same blues, with the fill and text swapped to light-on-dark (the fill is solid, see the join below) */
+.theme-dark {
+	--bento-tag-fill: color-mix(in srgb, #4270f6 30%, var(--background-primary));
+	--bento-tag-text: #bcd2fb;
+	--bento-tag-ring: #4270f6;
+}
+
+/*
+ * Sized so a tag with its ring stays inside its line (about 22px of a 24px
+ * line): tags on neighbouring lines never touch
+ */
+body {
+	--bento-tag-gap: 1.5px;
+	--bento-tag-stroke: 1px;
+
+	/* How far the ring reaches outside the pill */
+	--bento-tag-reach: calc(var(--bento-tag-gap) + var(--bento-tag-stroke));
+	--tag-background: var(--bento-tag-fill);
+	--tag-background-hover: color-mix(in srgb, var(--bento-tag-fill), var(--bento-tag-ring) 15%);
+	--tag-color: var(--bento-tag-text);
+	--tag-color-hover: var(--bento-tag-text);
+	--tag-border-width: 0;
+	--tag-radius: 2em;
+	--tag-padding-x: 0.7em;
+	--tag-padding-y: 0;
+}
+
+/* Reading view: one element */
+.markdown-rendered a.tag {
+	margin-inline: var(--bento-tag-reach);
+	outline: var(--bento-tag-stroke) solid var(--bento-tag-ring);
+	outline-offset: var(--bento-tag-gap);
+}
+
+/* Live preview: the # and the rest */
+.markdown-source-view.mod-cm6 .cm-hashtag {
+	outline: var(--bento-tag-stroke) solid var(--bento-tag-ring);
+	outline-offset: var(--bento-tag-gap);
+}
+
+/*
+ * The two spans' fills meet on a fraction of a pixel, which leaves a faint
+ * light seam; the # reaches 1px under the rest of the tag (a shadow in the
+ * fill colour, let through its clip) to close it
+ */
+.markdown-source-view.mod-cm6 .cm-hashtag.cm-hashtag-begin {
+	margin-inline-start: var(--bento-tag-reach);
+	box-shadow: 1px 0 0 var(--tag-background);
+	clip-path: inset(calc(-1 * var(--bento-tag-reach)) -1px calc(-1 * var(--bento-tag-reach)) calc(-1 * var(--bento-tag-reach)));
+}
+
+.markdown-source-view.mod-cm6 .cm-hashtag.cm-hashtag-end {
+	margin-inline-end: var(--bento-tag-reach);
+	clip-path: inset(calc(-1 * var(--bento-tag-reach)) calc(-1 * var(--bento-tag-reach)) calc(-1 * var(--bento-tag-reach)) 0);
+}
