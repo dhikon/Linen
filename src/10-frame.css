@@ -58,7 +58,9 @@ body:not(.is-mobile) .workspace-split.mod-left-split::before {
 	border: var(--bento-card-rim) solid var(--background-primary);
 	border-radius: var(--bento-card-radius);
 	background-color: var(--background-secondary);
-	box-shadow: var(--bento-card-shadow);
+	box-shadow:
+		0 0 0 var(--bento-line-width) var(--bento-line),
+		var(--bento-card-shadow);
 	pointer-events: none;
 }
 
@@ -78,14 +80,20 @@ body:not(.is-mobile) .workspace-split.mod-left-split > .workspace-sidedock-vault
 	border-top-color: transparent;
 }
 
-/* Right sidebar: its content is the card, against the window's right and bottom edges */
+/*
+ * Right sidebar: its content is the card, against the window's right and
+ * bottom edges, and one line-width in from its pane's left edge (the pane
+ * clips anything outside it, which would cut off the outline).
+ */
 body:not(.is-mobile) .mod-right-split .workspace-tab-container {
 	overflow: hidden;
-	margin: 0 var(--bento-gap) var(--bento-gap) 0;
+	margin: 0 var(--bento-gap) var(--bento-gap) var(--bento-line-width);
 	border: var(--bento-card-rim) solid var(--background-primary);
 	border-radius: var(--bento-card-radius);
 	background-color: var(--background-secondary);
-	box-shadow: var(--bento-card-shadow);
+	box-shadow:
+		0 0 0 var(--bento-line-width) var(--bento-line),
+		var(--bento-card-shadow);
 }
 
 /* ── Editor card ───────────────────────────────────────────────────────── */
@@ -95,12 +103,18 @@ body:not(.is-mobile) .workspace-split.mod-root {
 	background-color: transparent;
 }
 
+/*
+ * One line-width in from the pane's left edge, so its outline isn't clipped,
+ * and one line-width below the tab bar, where the open tab ends (30-tabs.css)
+ */
 body:not(.is-mobile) .mod-root .workspace-tabs > .workspace-tab-container {
 	overflow: hidden;
-	margin: 0 var(--bento-gap) var(--bento-gap) 0;
+	margin: var(--bento-line-width) var(--bento-gap) var(--bento-gap) var(--bento-line-width);
 	border-radius: var(--bento-card-radius);
 	background-color: var(--background-primary);
-	box-shadow: var(--bento-card-shadow);
+	box-shadow:
+		0 0 0 var(--bento-line-width) var(--bento-line),
+		var(--bento-card-shadow);
 }
 
 /* The left sidebar closed: the editor card keeps the gap from the ribbon */

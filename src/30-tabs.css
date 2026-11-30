@@ -1,17 +1,23 @@
 /*
  * Editor tabs
  * ---------------------------------------------------------------------------
- * Obsidian's own tabs, on the window background. The open tab is white and
- * runs straight into the editor card below it, with Obsidian's curved flares
- * at its foot; there's no outline around the tabs and no line under the tab
- * bar.
+ * Obsidian's own tabs, on the window background. The open tab is white, with
+ * Obsidian's thin outline and curved flares at its foot, and runs into the
+ * editor card below it: its outline joins the card's, which stops under the
+ * tab.
  */
 
+/*
+ * The editor card's outline takes the place of the line under the tab bar,
+ * and the open tab is outlined in the same colour. With the bar's own bottom
+ * border gone, the open tab reaches exactly one line-width below the bar;
+ * the card starts there too (10-frame.css), so the tab's outline meets the
+ * card's on the same pixel row instead of half a pixel off.
+ */
 body:not(.is-mobile) .mod-root .workspace-tab-header-container {
-	--tab-outline-color: transparent;
-	--tab-outline-color-hover: transparent;
+	--tab-outline-color: var(--bento-line);
 
-	border-bottom-color: transparent;
+	border-bottom-width: 0;
 }
 
 /* Obsidian draws a thin line under a hovered tab (an inset shadow in its divider colour) */
@@ -28,7 +34,8 @@ body:not(.is-mobile) .mod-root .workspace-tab-header-container .workspace-tab-he
  * sidebar closed): there the first tab is nowhere near the card's corner.
  */
 body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-top-left-space) > .workspace-tab-header-container {
-	padding-inline-start: 0;
+	/* The card sits one line-width in from the pane's edge; so does the first tab, so their outlines meet */
+	padding-inline-start: var(--bento-line-width);
 }
 
 body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-top-left-space) .workspace-tab-header.is-active:first-child::before {
