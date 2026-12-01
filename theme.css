@@ -169,6 +169,21 @@ body:not(.is-mobile) ::-webkit-scrollbar-thumb:active {
 	background-color: var(--scrollbar-active-thumb-bg);
 }
 
+/*
+ * Inside the cards, a scrollbar stops one card radius short of each end of
+ * its track, so it never runs into a rounded corner (the stacked tabs'
+ * horizontal bar ran across the card's bottom corners, and the editor's
+ * vertical bar into its bottom corner). Code blocks and tables share the
+ * card radius, so the same inset suits their scrollbars too.
+ */
+body:not(.is-mobile) .workspace ::-webkit-scrollbar-track:vertical {
+	margin-block: var(--bento-card-radius);
+}
+
+body:not(.is-mobile) .workspace ::-webkit-scrollbar-track:horizontal {
+	margin-inline: var(--bento-card-radius);
+}
+
 /* ── src/10-frame.css ── */
 
 /*
@@ -278,6 +293,19 @@ body:not(.is-mobile) .mod-root .workspace-tabs > .workspace-tab-container {
 /* The left sidebar closed: the editor card keeps the gap from the ribbon */
 body:not(.is-mobile) .workspace-split.mod-left-split.is-sidedock-collapsed ~ .workspace-split.mod-root .workspace-tabs > .workspace-tab-container {
 	margin-inline-start: var(--bento-gap);
+}
+
+/*
+ * Split panes: each is its own card, one gap from the next, with no line
+ * between them. Obsidian draws the resize handle between split panes as a
+ * hairline (and a band on hover); the handle still works, it's just not
+ * drawn.
+ */
+body:not(.is-mobile) .mod-root .workspace-leaf-resize-handle,
+body:not(.is-mobile) .mod-root .workspace-leaf-resize-handle:hover,
+body:not(.is-mobile) .mod-root .workspace-leaf-resize-handle.is-active {
+	border-color: transparent;
+	background-color: transparent;
 }
 
 /* ── src/20-file-explorer.css ── */
@@ -752,6 +780,48 @@ body:not(.is-mobile) .mod-root .workspace-tab-header-container .workspace-tab-he
 /* The first tab's left curve would point into the card's edge (see above) */
 body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-top-left-space) .workspace-tab-header.is-active:first-child::before {
 	display: none;
+}
+
+/*
+ * Stacked tabs
+ * ---------------------------------------------------------------------------
+ * Stacked panes read as overlapping cards: each pane slides over the one
+ * before it, and its left edge, the one that shows (whether its strip is
+ * held at the card's left or right side), has rounded top and bottom
+ * corners like the tabs' tops. The pane behind shows through outside each
+ * curve, with a light shadow wrapping the edge and its corners. The shadow
+ * is kept light: a stronger one tinted the corners nearly the frame's grey,
+ * so they looked like grey shards.
+ */
+
+/* The strips' horizontal scrollbar would sit under them, so they'd stop short of the card's bottom; stacked panes scroll with the trackpad or by clicking a strip */
+body:not(.is-mobile) .workspace .mod-root .workspace-tabs.mod-stacked > .workspace-tab-container::-webkit-scrollbar {
+	height: 0;
+}
+
+body:not(.is-mobile) .workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-container .workspace-tab-header {
+	--tab-stacked-shadow: -4px 0 16px -2px color-mix(in srgb, var(--text-normal) 8%, transparent);
+
+	/*
+	 * Physical corners: the strip's text runs vertically, which turns the
+	 * logical corner names (start/end) round to other corners
+	 */
+	border-top-left-radius: var(--bento-tab-radius);
+	border-bottom-left-radius: var(--bento-tab-radius);
+	background-color: var(--bento-card);
+	corner-shape: round;
+}
+
+/*
+ * The strip's inner box is the whole strip, uncoloured: the unselected
+ * tabs' pill (a 32px-tall grey box) showed at the top of every strip except
+ * the hovered one
+ */
+body:not(.is-mobile) .workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-container .workspace-tab-header .workspace-tab-header-inner,
+body:not(.is-mobile) .workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-container .workspace-tab-header:hover .workspace-tab-header-inner {
+	height: 100%;
+	border-radius: 0;
+	background-color: transparent;
 }
 
 /* ── src/35-buttons.css ── */

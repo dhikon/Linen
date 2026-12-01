@@ -38,3 +38,18 @@ body:not(.is-mobile) ::-webkit-scrollbar-thumb:hover,
 body:not(.is-mobile) ::-webkit-scrollbar-thumb:active {
 	background-color: var(--scrollbar-active-thumb-bg);
 }
+
+/*
+ * Inside the cards, a scrollbar stops one card radius short of each end of
+ * its track, so it never runs into a rounded corner (the stacked tabs'
+ * horizontal bar ran across the card's bottom corners, and the editor's
+ * vertical bar into its bottom corner). Code blocks and tables share the
+ * card radius, so the same inset suits their scrollbars too.
+ */
+body:not(.is-mobile) .workspace ::-webkit-scrollbar-track:vertical {
+	margin-block: var(--bento-card-radius);
+}
+
+body:not(.is-mobile) .workspace ::-webkit-scrollbar-track:horizontal {
+	margin-inline: var(--bento-card-radius);
+}
