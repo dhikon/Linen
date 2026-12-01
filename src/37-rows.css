@@ -1,0 +1,79 @@
+/*
+ * Rows: hover and selection shapes
+ * ---------------------------------------------------------------------------
+ * Every row that lights up on hover or selection is a pill, like the tabs
+ * and buttons: the vault switcher, the file explorer and the other sidebar
+ * trees (outline, search results, bookmarks, backlinks), menus, the command
+ * palette and quick switcher, autocomplete, and the settings sidebar.
+ *
+ * Where a row sits inside a rounded box, the box's corners are concentric
+ * with the rows' round ends: its radius is the row's radius plus the
+ * padding between them.
+ */
+
+/* These rules set shapes only, unrelated to the earlier files' rules on the same elements, so order doesn't matter */
+/* stylelint-disable no-descending-specificity */
+
+body:not(.is-mobile) {
+	/* A menu row's height, so its round ends and the menu's corners can be related */
+	--bento-menu-row: 28px;
+	--nav-item-radius: var(--bento-round);
+	--vault-profile-radius: var(--bento-round);
+}
+
+body:not(.is-mobile) :is(.tree-item-self, .menu-item, .suggestion-item, .vertical-tab-nav-item, .workspace-drawer-vault-switcher) {
+	border-radius: var(--bento-round);
+
+	/* Plain round ends: macOS gives these squircle corners */
+	corner-shape: round;
+}
+
+/* ── Vault switcher ────────────────────────────────────────────────────── */
+
+/*
+ * The vault footer sits in the left card's bottom corners. The switcher and
+ * the help and settings buttons are button-height pills, inset from the
+ * card's edges by the card's radius less theirs, so their round ends are
+ * concentric with the card's corners.
+ */
+body:not(.is-mobile) .workspace-split.mod-left-split > .workspace-sidedock-vault-profile {
+	gap: var(--bento-gap);
+	padding: calc(var(--bento-card-radius) - var(--bento-button) / 2);
+}
+
+body:not(.is-mobile) .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher {
+	height: var(--bento-button);
+	padding-block: 0;
+	padding-inline: calc(var(--bento-button) / 2 - var(--size-4-1)) var(--size-4-3);
+}
+
+/* ── Menus ─────────────────────────────────────────────────────────────── */
+
+body:not(.is-mobile) .menu-item {
+	min-height: var(--bento-menu-row);
+	padding-inline: var(--size-4-3);
+}
+
+body:not(.is-mobile) .menu {
+	border-radius: calc(var(--bento-menu-row) / 2 + var(--size-2-3));
+	corner-shape: round;
+}
+
+/* ── Command palette, quick switcher and other prompts ─────────────────── */
+
+body:not(.is-mobile) .suggestion-item {
+	min-height: var(--bento-button);
+}
+
+body:not(.is-mobile) .prompt {
+	border-radius: calc(var(--bento-button) / 2 + var(--size-4-3));
+	corner-shape: round;
+}
+
+/* Autocomplete (links, tags…) in the editor */
+body:not(.is-mobile) .suggestion-container {
+	border-radius: calc(var(--bento-button) / 2 + var(--size-2-3));
+	corner-shape: round;
+}
+
+/* stylelint-enable no-descending-specificity */

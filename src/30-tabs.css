@@ -1,22 +1,47 @@
 /*
  * Editor tabs
  * ---------------------------------------------------------------------------
- * Obsidian's own tabs, on the window background. The open tab is white, with
- * Obsidian's thin outline and curved flares at its foot, and runs into the
- * editor card below it: its outline joins the card's, which stops under the
- * tab.
+ * Obsidian's own tabs at their own sizes, restyled: each inactive tab is a
+ * light grey pill on the frame, and the open tab is white, rounded at the
+ * top, and curves out at its foot into the white editor card below, so the
+ * two read as one shape. No outlines or dividers.
  */
+
+body:not(.is-mobile) .mod-root {
+	--tab-outline-color: transparent;
+	--tab-outline-color-hover: transparent;
+	--tab-divider-color: transparent;
+	--tab-container-background: transparent;
+
+	/*
+	 * Plain round corners: Obsidian 1.15 shapes tab corners as squircles,
+	 * which flattens the pills' ends and the open tab's curves
+	 */
+	--tab-corner-shape: round;
+
+	/* Inactive tabs: grey pills, fully rounded ends */
+	--tab-radius: var(--bento-pill-radius);
+	--tab-inner-background: var(--bento-tab);
+	--tab-inner-background-hover: var(--bento-tab-hover);
+
+	/* The open tab: the card's white, rounded at the top, curving into the card */
+	--tab-background-active: var(--bento-card);
+	--tab-inner-background-active: transparent;
+	--tab-radius-active: var(--bento-tab-radius) var(--bento-tab-radius) 0 0;
+
+	/*
+	 * Tabs grow to fill the row only up to Obsidian's standard width, not its
+	 * 320px maximum: with a few tabs open they were mostly empty space
+	 */
+	--tab-max-width: var(--tab-width);
+}
 
 /*
- * The editor card's outline takes the place of the line under the tab bar,
- * and the open tab is outlined in the same colour. With the bar's own bottom
- * border gone, the open tab reaches exactly one line-width below the bar;
- * the card starts there too (10-frame.css), so the tab's outline meets the
- * card's on the same pixel row instead of half a pixel off.
+ * The tab bar's own bottom border is invisible but takes up a fraction of a
+ * pixel at Obsidian's zoom, which left the open tab half a pixel off the
+ * card; without it they meet exactly
  */
 body:not(.is-mobile) .mod-root .workspace-tab-header-container {
-	--tab-outline-color: var(--bento-line);
-
 	border-bottom-width: 0;
 }
 
@@ -29,20 +54,132 @@ body:not(.is-mobile) .mod-root .workspace-tab-header-container .workspace-tab-he
  * The first tab and the editor card share one left edge: the tab row starts
  * at the card's edge (Obsidian indents it 8px), and while the first tab is
  * open the card's top-left corner is square, so the tab's side runs straight
- * down into the card's. The tab's left flare would point into that edge, so
- * it's dropped. Not when the tab row starts after the window buttons (left
+ * down into the card's. The tab's left curve would point into that edge,
+ * so it's dropped (at the end of this file). Not when the tab row starts after the window buttons (left
  * sidebar closed): there the first tab is nowhere near the card's corner.
  */
 body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-top-left-space) > .workspace-tab-header-container {
-	/* The card sits one line-width in from the pane's edge; so does the first tab, so their outlines meet */
-	padding-inline-start: var(--bento-line-width);
-}
-
-body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-top-left-space) .workspace-tab-header.is-active:first-child::before {
-	box-shadow: none;
+	padding-inline-start: 0;
 }
 
 /* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- :has is the only way to tell from the card which tab is open */
 body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-top-left-space):has(> .workspace-tab-header-container .workspace-tab-header.is-active:first-child) > .workspace-tab-container {
 	border-start-start-radius: 0;
+}
+
+/*
+ * Spacing: tabs sit --bento-tab-gap apart. An inactive tab's pill fills its
+ * whole tab (Obsidian insets a tab's inner box by its padding, which left
+ * twice the gap between two pills as between a pill and the open tab).
+ */
+body:not(.is-mobile) .mod-root .workspace-tab-header-container-inner {
+	gap: var(--bento-tab-gap);
+}
+
+/*
+ * The tab row sits on the header row's centre line, level with the window
+ * buttons and the sidebar's buttons: Obsidian starts it 6px down (a 5px
+ * margin and 1px padding), which put the pills 1px low. Here the space
+ * above the pills is whatever the row has left after the pill and the gap
+ * below it, which is one gap.
+ */
+body:not(.is-mobile) .mod-root .workspace-tab-header-container-inner {
+	margin-top: 0;
+	padding-top: calc(var(--header-height) - var(--bento-tab-gap) - 2 * var(--bento-pill-radius));
+}
+
+/*
+ * Room for the open tab's foot curves at the ends of the row. The row clips
+ * its tabs (so they can scroll) at its padding edge, which Obsidian puts only
+ * 6px past the first and last tabs: the curve beside an open first or last
+ * tab was cut off 6px out, as a vertical edge. Padding the row by a whole
+ * curve, and pulling it back by the same with a negative margin, keeps every
+ * curve inside the clip and every tab where it was. (Obsidian's clip margin
+ * isn't honoured here, so it can't be used instead.)
+ *
+ * The padding now reaches over the sidebar toggle and the new tab button, so
+ * the row mustn't be a window-drag area, or it would swallow their clicks.
+ */
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container-inner {
+	-webkit-app-region: no-drag;
+	margin-inline: calc(-1 * var(--bento-tab-curve));
+	padding-inline: var(--bento-tab-curve);
+}
+
+/*
+ * Every tab: a pill-height inner box, with exactly one gap between its foot
+ * and the card, so a pill's round end and the open tab's curve share a
+ * centre
+ */
+/* stylelint-disable-next-line no-descending-specificity -- sets padding; the hover rule above sets a shadow */
+body:not(.is-mobile) .mod-root .workspace-tab-header {
+	padding-block: 0 var(--bento-tab-gap);
+}
+
+body:not(.is-mobile) .mod-root .workspace-tab-header .workspace-tab-header-inner {
+	height: calc(2 * var(--bento-pill-radius));
+}
+
+/* stylelint-disable-next-line no-descending-specificity -- sets padding; the hover rule above sets a shadow */
+body:not(.is-mobile) .mod-root .workspace-tab-header {
+	padding-inline: 0;
+}
+
+/*
+ * Inside each tab: the title starts a little over a character in, clear of
+ * the round end, and the close button's circle is concentric with the
+ * tab's round end (its inset is the tab's radius less the button's).
+ * Obsidian set the title 6px in, against the curve. The open tab has no
+ * side padding of its own now either, so its title starts where an
+ * unselected tab's does.
+ */
+body:not(.is-mobile) .mod-root .workspace-tab-header .workspace-tab-header-inner {
+	--bento-close-button: calc(var(--icon-s) + 2 * var(--size-2-2));
+
+	padding-inline: var(--bento-tab-text-inset) calc(var(--bento-pill-radius) - var(--bento-close-button) / 2);
+}
+
+/* The inactive tabs' pills (Obsidian only colours a tab's inner box on hover) */
+body:not(.is-mobile) .mod-root .workspace-tab-header:not(.is-active) .workspace-tab-header-inner {
+	border-radius: var(--bento-pill-radius);
+	background-color: var(--bento-tab);
+	transition: background-color var(--bento-motion);
+}
+
+body:not(.is-mobile) .mod-root .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner {
+	background-color: var(--bento-tab-hover);
+}
+
+/*
+ * The open tab's foot curves. Obsidian draws them with a huge white shadow,
+ * which at this radius painted over the tab's own title and close button;
+ * here each is a small square just outside the tab's foot, filled white
+ * outside a quarter circle centred on the neighbouring pill's round end.
+ */
+body:not(.is-mobile) .mod-root .workspace-tab-header-container .workspace-tab-header.is-active::before,
+body:not(.is-mobile) .mod-root .workspace-tab-header-container .workspace-tab-header.is-active::after {
+	--bento-curve-fill: transparent var(--bento-tab-curve), var(--bento-card) calc(var(--bento-tab-curve) + 0.5px);
+
+	width: var(--bento-tab-curve);
+	height: var(--bento-tab-curve);
+	border-radius: 0;
+	box-shadow: none;
+	clip-path: none;
+}
+
+body:not(.is-mobile) .mod-root .workspace-tab-header-container .workspace-tab-header.is-active::before {
+	right: 100%;
+	left: auto;
+	background: radial-gradient(circle at 0 0, var(--bento-curve-fill));
+}
+
+body:not(.is-mobile) .mod-root .workspace-tab-header-container .workspace-tab-header.is-active::after {
+	right: auto;
+	left: 100%;
+	background: radial-gradient(circle at 100% 0, var(--bento-curve-fill));
+}
+
+/* The first tab's left curve would point into the card's edge (see above) */
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-top-left-space) .workspace-tab-header.is-active:first-child::before {
+	display: none;
 }

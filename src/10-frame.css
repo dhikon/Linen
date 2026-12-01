@@ -1,28 +1,29 @@
 /*
  * Cards
  * ---------------------------------------------------------------------------
- * The window is Obsidian's own background, holding separate cards: the left
- * sidebar's content, the editor, and the right sidebar's content. Each card
- * has rounded corners and a soft shadow; the sidebar cards keep Obsidian's
- * sidebar colour inside a light rim, the editor card is white. The ribbon,
- * the sidebar headers and the tab bar sit on the window background, with
- * none of Obsidian's dividing lines.
+ * The window is a light grey frame (--bento-frame) holding white cards: the
+ * left sidebar's content, the editor, and the right sidebar's content. The
+ * ribbon, the sidebar headers and the tab bar sit on the frame. No borders,
+ * no lines, no shadows: just the white cards on the grey, --bento-gap apart
+ * and from the window's edges, with corners concentric with the window's.
  *
- * Nothing is resized or moved; the cards are each pane's own content box,
- * with --bento-gap of window background between them and the window's edges.
+ * Nothing is resized or moved; the cards are each pane's own content box.
  */
 
 /*
- * Light mode: with "Translucent window" on, Obsidian's see-through background
- * is nearly white and the white editor card disappears into it, so the
- * window uses Obsidian's own light grey instead. (Dark mode's translucent
- * background already sets the cards apart.)
+ * The frame colour. With "Translucent window" on (as here) Obsidian clears
+ * the backgrounds of the panes and uses this variable for the window;
+ * without it, the panes on the frame are given the colour themselves.
  */
-body.theme-light:not(.is-mobile) {
-	--workspace-background-translucent: var(--background-secondary);
+body:not(.is-mobile) {
+	--workspace-background-translucent: var(--bento-frame);
 }
 
-/* ── No dividing lines on the window background ────────────────────────── */
+body:not(.is-mobile, .is-translucent) :is(.workspace-ribbon.mod-primary, .workspace-split.mod-sidedock, .workspace-split.mod-root, .workspace-tab-header-container, .workspace-sidedock-vault-profile) {
+	background-color: var(--bento-frame);
+}
+
+/* ── No dividing lines on the frame ────────────────────────────────────── */
 
 body:not(.is-mobile) .workspace-ribbon.mod-primary {
 	--divider-color: transparent;
@@ -44,7 +45,7 @@ body:not(.is-mobile) .mod-sidedock > .workspace-leaf-resize-handle {
  * vault switcher with the help and settings buttons. The two are separate
  * boxes in Obsidian, so the card is drawn behind both by the sidebar's
  * ::before (translucent windows force the boxes' own backgrounds to
- * transparent, with !important). The gap separates it from the editor.
+ * transparent, with !important).
  */
 body:not(.is-mobile) .workspace-split.mod-left-split {
 	isolation: isolate;
@@ -55,66 +56,50 @@ body:not(.is-mobile) .workspace-split.mod-left-split::before {
 	position: absolute;
 	z-index: -1;
 	inset: var(--header-height) var(--bento-gap) var(--bento-gap) 0;
-	border: var(--bento-card-rim) solid var(--background-primary);
 	border-radius: var(--bento-card-radius);
-	background-color: var(--background-secondary);
-	box-shadow:
-		0 0 0 var(--bento-line-width) var(--bento-line),
-		var(--bento-card-shadow);
+	background-color: var(--bento-card);
 	pointer-events: none;
 }
 
-/* The content and the vault switcher sit inside the card's rim, clipped to its inner corners */
+/* The content and the vault switcher sit inside the card, clipped to its corners */
 body:not(.is-mobile) .mod-left-split .workspace-tab-container {
 	overflow: hidden;
-	margin: var(--bento-card-rim) calc(var(--bento-gap) + var(--bento-card-rim)) 0 var(--bento-card-rim);
-	border-start-start-radius: calc(var(--bento-card-radius) - var(--bento-card-rim));
-	border-start-end-radius: calc(var(--bento-card-radius) - var(--bento-card-rim));
+	margin-inline-end: var(--bento-gap);
+	border-start-start-radius: var(--bento-card-radius);
+	border-start-end-radius: var(--bento-card-radius);
+	background-color: transparent;
 }
 
 body:not(.is-mobile) .workspace-split.mod-left-split > .workspace-sidedock-vault-profile {
 	width: auto;
-	margin: 0 calc(var(--bento-gap) + var(--bento-card-rim)) calc(var(--bento-gap) + var(--bento-card-rim)) var(--bento-card-rim);
-	border-end-start-radius: calc(var(--bento-card-radius) - var(--bento-card-rim));
-	border-end-end-radius: calc(var(--bento-card-radius) - var(--bento-card-rim));
+	margin: 0 var(--bento-gap) var(--bento-gap) 0;
+	border-end-start-radius: var(--bento-card-radius);
+	border-end-end-radius: var(--bento-card-radius);
 	border-top-color: transparent;
+	background-color: transparent;
 }
 
-/*
- * Right sidebar: its content is the card, against the window's right and
- * bottom edges, and one line-width in from its pane's left edge (the pane
- * clips anything outside it, which would cut off the outline).
- */
+/* Right sidebar: its content is the card, against the window's right and bottom edges */
 body:not(.is-mobile) .mod-right-split .workspace-tab-container {
 	overflow: hidden;
-	margin: 0 var(--bento-gap) var(--bento-gap) var(--bento-line-width);
-	border: var(--bento-card-rim) solid var(--background-primary);
+	margin: 0 var(--bento-gap) var(--bento-gap) 0;
 	border-radius: var(--bento-card-radius);
-	background-color: var(--background-secondary);
-	box-shadow:
-		0 0 0 var(--bento-line-width) var(--bento-line),
-		var(--bento-card-shadow);
+	background-color: var(--bento-card);
+}
+
+/* The sidebars' own panes show the card behind them */
+body:not(.is-mobile) .mod-sidedock .workspace-tab-container .workspace-leaf,
+body:not(.is-mobile) .mod-sidedock .workspace-tab-container .workspace-leaf-content {
+	background-color: transparent;
 }
 
 /* ── Editor card ───────────────────────────────────────────────────────── */
 
-/* The editor area shows the window background around its card */
-body:not(.is-mobile) .workspace-split.mod-root {
-	background-color: transparent;
-}
-
-/*
- * One line-width in from the pane's left edge, so its outline isn't clipped,
- * and one line-width below the tab bar, where the open tab ends (30-tabs.css)
- */
 body:not(.is-mobile) .mod-root .workspace-tabs > .workspace-tab-container {
 	overflow: hidden;
-	margin: var(--bento-line-width) var(--bento-gap) var(--bento-gap) var(--bento-line-width);
+	margin: 0 var(--bento-gap) var(--bento-gap) 0;
 	border-radius: var(--bento-card-radius);
-	background-color: var(--background-primary);
-	box-shadow:
-		0 0 0 var(--bento-line-width) var(--bento-line),
-		var(--bento-card-shadow);
+	background-color: var(--bento-card);
 }
 
 /* The left sidebar closed: the editor card keeps the gap from the ribbon */
