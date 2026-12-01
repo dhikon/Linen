@@ -1,7 +1,7 @@
 /*
  * Tokens
  * ---------------------------------------------------------------------------
- * Shared values for the whole theme. Colours are Obsidian's own for now.
+ * Shared values for the whole theme.
  *
  * Corners follow one rule: an outer radius is the inner radius plus the gap
  * between them, so nested corners stay concentric. The cards sit
@@ -11,36 +11,53 @@
 
 body {
 	/* Space around and between the cards */
-	--bento-gap: 6px;
+	--bento-gap: 4px;
 
-	/* The window's own corner radius (macOS), and the cards' radius inside it */
-	--bento-window-radius: 14px;
+	/*
+	 * The window's own corner radius (macOS 26), and the cards' radius inside
+	 * it: one gap less, so the corners are concentric
+	 */
+	--bento-window-radius: 26px;
 	--bento-card-radius: calc(var(--bento-window-radius) - var(--bento-gap));
 
 	/*
-	 * Every card's thin outline, and the open tab's: Obsidian's light border
-	 * colour (its divider colour turns darker in translucent windows) at the
-	 * width it outlines tabs with, so the tab and the card join up
+	 * Editor tabs. Every tab is a pill-height box --bento-tab-gap (the cards'
+	 * gap, so the frame has one spacing throughout) from the
+	 * next and from the card below; inactive tabs are pills (fully round
+	 * ends), the open tab has the same radius at its top corners. The curves
+	 * at the open tab's foot follow the concentric rule: each is centred on
+	 * the neighbouring pill's round end, so its radius is the pill's plus the
+	 * gap and the grey channel between them is the same width all round.
 	 */
-	--bento-line: var(--background-modifier-border);
-	--bento-line-width: var(--tab-outline-width);
+	--bento-tab-gap: var(--bento-gap);
 
-	/* The sidebar cards' light rim, inside their edge */
-	--bento-card-rim: 5px;
+	/*
+	 * 32px pills: in Obsidian's 40px header row, a 32px control with one gap
+	 * below it (to the cards) has one gap above it too, so it's centred on
+	 * the row, level with the window buttons and the sidebar buttons
+	 */
+	--bento-pill-radius: 16px;
+	--bento-tab-radius: var(--bento-pill-radius);
+
+	/* Where a tab's title starts: a little over one character in */
+	--bento-tab-text-inset: 12px;
+	--bento-tab-curve: calc(var(--bento-pill-radius) + var(--bento-tab-gap));
 
 	/* Hover and state transitions */
 	--bento-motion: 120ms ease;
 }
 
-/* Soft, wide, low-opacity shadows: no hard dark drop */
+/* The window frame, the white cards on it, and the inactive tabs' pills */
 .theme-light {
-	--bento-card-shadow:
-		0 1px 2px rgb(0 0 0 / 4%),
-		0 4px 14px -4px rgb(0 0 0 / 8%);
+	--bento-frame: #e0e0e0;
+	--bento-card: #fff;
+	--bento-tab: #eee;
+	--bento-tab-hover: #e7e7e7;
 }
 
 .theme-dark {
-	--bento-card-shadow:
-		0 1px 2px rgb(0 0 0 / 30%),
-		0 4px 14px -4px rgb(0 0 0 / 40%);
+	--bento-frame: #161616;
+	--bento-card: var(--background-primary);
+	--bento-tab: #242424;
+	--bento-tab-hover: #2b2b2b;
 }

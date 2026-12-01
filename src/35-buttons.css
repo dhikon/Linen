@@ -1,0 +1,155 @@
+/*
+ * Icon buttons
+ * ---------------------------------------------------------------------------
+ * One button shape across the app: every icon button is a circle, with one
+ * hover shade for the surface it sits on.
+ *
+ * - Everywhere (the ribbon, the file explorer's toolbar, the note header,
+ *   the vault footer, settings…): a circle the height Obsidian already gives
+ *   the button, so nothing moves.
+ * - On the header row: pill-height circles on the tabs' centre line, a gap
+ *   from the cards, like the tabs.
+ *
+ * Hover shade: on the grey frame (ribbon, header row) the inactive tabs'
+ * lighter grey, so every hover on the frame matches the pills; on the white
+ * cards Obsidian's own faint grey. The open sidebar view's button is white,
+ * like the open tab.
+ */
+
+/* These rules style buttons only, never the tabs, so their order against the tabs file doesn't matter */
+/* stylelint-disable no-descending-specificity */
+
+/* ── One shape everywhere ──────────────────────────────────────────────── */
+
+body:not(.is-mobile) .clickable-icon,
+body:not(.is-mobile) .workspace-tab-header-inner-close-button {
+	/* Equal padding round a square icon: a circle, not a capsule */
+	padding: var(--size-2-2);
+	border-radius: var(--bento-round);
+
+	/* Plain round corners: macOS gives buttons squircles */
+	corner-shape: round;
+	transition: background-color var(--bento-motion);
+}
+
+body {
+	--bento-round: 999px;
+
+	/* The chrome's buttons: pill height, like the tabs */
+	--bento-button: calc(2 * var(--bento-pill-radius));
+}
+
+/* ── One hover shade per surface ───────────────────────────────────────── */
+
+body:not(.is-mobile) :is(.workspace-ribbon.mod-primary, .workspace-tab-header-container, .sidebar-toggle-button) {
+	--background-modifier-hover: var(--bento-tab);
+}
+
+/*
+ * Inside a tab (its close button) the shade is Obsidian's faint grey again,
+ * so it shows on the grey pills as well as the white open tab
+ */
+body:not(.is-mobile) .mod-root .workspace-tab-header {
+	--background-modifier-hover: color-mix(in oklch, var(--mono-100) 8%, transparent);
+}
+
+/* ── Header row ────────────────────────────────────────────────────────── */
+
+/* The sidebars' view buttons: a gap above and below, a gap apart */
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container-inner {
+	gap: var(--bento-gap);
+	margin: 0;
+	padding: var(--bento-gap) 0;
+}
+
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container .workspace-tab-header {
+	width: var(--bento-button);
+	height: var(--bento-button);
+	border-radius: var(--bento-round);
+	corner-shape: round;
+	transition: background-color var(--bento-motion);
+}
+
+/*
+ * The button's inner box stays clear: Obsidian shades it on hover too, which
+ * drew a rounded square inside the circle
+ */
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container .workspace-tab-header .workspace-tab-header-inner,
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container .workspace-tab-header:hover .workspace-tab-header-inner {
+	justify-content: center;
+	padding: 0;
+	background-color: transparent;
+}
+
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container .workspace-tab-header:hover {
+	background-color: var(--background-modifier-hover);
+}
+
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container .workspace-tab-header:is(.is-active, .has-active-menu),
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container .workspace-tab-header:is(.is-active, .has-active-menu):hover {
+	background-color: var(--bento-card);
+}
+
+/* The other buttons on the header row: new tab, the tab list, the sidebar toggles */
+body:not(.is-mobile) .workspace-tab-header-container .clickable-icon,
+body:not(.is-mobile) .sidebar-toggle-button .clickable-icon {
+	width: var(--bento-button);
+	height: var(--bento-button);
+	padding: 0;
+}
+
+/*
+ * The sidebar toggles: Obsidian pads them 8px down and 7px up in a row 1px
+ * short of the header, which put the circle low, into the card below.
+ * Centred on the row instead, and a gap from what's beside them: the left
+ * toggle ends where the left card does, and the others keep a gap from the
+ * tabs and the window's edge.
+ */
+body:not(.is-mobile) .sidebar-toggle-button {
+	align-items: center;
+	height: var(--header-height);
+	padding-block: 0;
+}
+
+body:not(.is-mobile) .mod-left-split .sidebar-toggle-button,
+body:not(.is-mobile) .mod-root .sidebar-toggle-button,
+body:not(.is-mobile) .sidebar-toggle-button.mod-right {
+	padding-inline-end: var(--bento-gap);
+}
+
+/*
+ * The sidebars' header rows line their buttons up with their cards' edges:
+ * Obsidian indents the rows 8px, which left the left toggle 12px from the
+ * first tab (the cards are one gap apart) and the right sidebar's first
+ * button indented past its card's edge
+ */
+body:not(.is-mobile) .mod-left-split .workspace-tab-header-container {
+	padding-inline-end: 0;
+}
+
+body:not(.is-mobile) .mod-right-split .workspace-tab-header-container {
+	padding-inline-start: 0;
+}
+
+/*
+ * The toolbars: the ribbon, the sidebars' toolbars (files, outline,
+ * backlinks…), the vault footer and the note header. Their buttons are the
+ * header row's size, so every button circle in the app's chrome is the
+ * same, a gap apart like the tabs.
+ */
+body:not(.is-mobile) :is(.workspace-ribbon, .nav-buttons-container, .workspace-sidedock-vault-profile, .view-header) .clickable-icon {
+	width: var(--bento-button);
+	height: var(--bento-button);
+	padding: 0;
+}
+
+body:not(.is-mobile) :is(.side-dock-actions, .side-dock-settings, .nav-buttons-container, .view-actions, .view-header-nav-buttons, .workspace-drawer-vault-actions) {
+	gap: var(--bento-gap);
+}
+
+/* New tab, the tab list and the right toggle: a gap apart, like the tabs */
+body:not(.is-mobile) .mod-root :is(.workspace-tab-header-new-tab, .workspace-tab-header-tab-list) {
+	margin-inline-start: var(--bento-gap);
+}
+
+/* stylelint-enable no-descending-specificity */
