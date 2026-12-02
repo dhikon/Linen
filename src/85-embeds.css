@@ -18,25 +18,25 @@
 /* stylelint-disable no-descending-specificity */
 
 .theme-light {
-	--softspace-embed-border: var(--softspace-code-block-border);
-	--softspace-embed-shadow:
+	--linen-embed-border: var(--linen-code-block-border);
+	--linen-embed-shadow:
 		0 1px 2px color-mix(in srgb, var(--text-normal) 4%, transparent),
 		0 12px 32px -12px color-mix(in srgb, var(--text-normal) 16%, transparent);
 }
 
 .theme-dark {
-	--softspace-embed-border: var(--softspace-code-block-border);
-	--softspace-embed-shadow:
+	--linen-embed-border: var(--linen-code-block-border);
+	--linen-embed-shadow:
 		0 1px 2px rgb(0 0 0 / 30%),
 		0 12px 32px -12px rgb(0 0 0 / 60%);
 }
 
 body {
-	--softspace-embed-radius: var(--softspace-card-radius);
-	--softspace-embed-pad: var(--size-4-4);
+	--linen-embed-radius: var(--linen-card-radius);
+	--linen-embed-pad: var(--size-4-4);
 
 	/* The accent bar along an embed: a hairline */
-	--softspace-embed-bar: 1px;
+	--linen-embed-bar: 1px;
 }
 
 /* The card */
@@ -44,26 +44,26 @@ body {
 	--embed-border-start: none;
 
 	margin-block: var(--size-4-2);
-	padding: var(--softspace-embed-pad);
-	border: 1px solid var(--softspace-embed-border);
-	border-radius: var(--softspace-embed-radius);
-	background-color: var(--softspace-card);
-	box-shadow: var(--softspace-embed-shadow);
+	padding: var(--linen-embed-pad);
+	border: 1px solid var(--linen-embed-border);
+	border-radius: var(--linen-embed-radius);
+	background-color: var(--linen-card);
+	box-shadow: var(--linen-embed-shadow);
 }
 
 /* The accent bar, inside the card the full height of the embed's title and content */
 :is(.markdown-rendered, .markdown-source-view.mod-cm6) .internal-embed.markdown-embed::before {
 	content: "";
 	position: absolute;
-	inset-block: var(--softspace-embed-pad);
-	inset-inline-start: var(--softspace-embed-pad);
-	width: var(--softspace-embed-bar);
+	inset-block: var(--linen-embed-pad);
+	inset-inline-start: var(--linen-embed-pad);
+	width: var(--linen-embed-bar);
 	background-color: var(--interactive-accent);
 }
 
 /* An embed inside an embed: the bar only (as specific as the card rule, plus one, so it wins) */
 :is(.markdown-rendered, .markdown-source-view.mod-cm6) .markdown-embed .internal-embed.markdown-embed {
-	--embed-border-start: var(--softspace-embed-bar) solid var(--interactive-accent);
+	--embed-border-start: var(--linen-embed-bar) solid var(--interactive-accent);
 
 	margin-block: 0;
 	padding: 0;
@@ -86,9 +86,9 @@ body {
 
 /* The open-note button, concentric with the card's corner */
 :is(.markdown-rendered, .markdown-source-view.mod-cm6) .internal-embed.markdown-embed > .markdown-embed-link {
-	top: calc(var(--softspace-embed-radius) - var(--softspace-button-radius-small));
-	inset-inline-end: calc(var(--softspace-embed-radius) - var(--softspace-button-radius-small));
-	border-radius: var(--softspace-button-radius-small);
+	top: calc(var(--linen-embed-radius) - var(--linen-button-radius-small));
+	inset-inline-end: calc(var(--linen-embed-radius) - var(--linen-button-radius-small));
+	border-radius: var(--linen-button-radius-small);
 	corner-shape: round;
 }
 

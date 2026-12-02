@@ -20,25 +20,25 @@
 
 /* A callout being edited (below): a neutral callout's border and fill */
 body {
-	--softspace-callout-edit-border: color-mix(in srgb, var(--text-normal) 20%, var(--background-primary));
-	--softspace-callout-edit-fill: color-mix(in srgb, var(--text-normal) 3%, var(--background-primary));
+	--linen-callout-edit-border: color-mix(in srgb, var(--text-normal) 20%, var(--background-primary));
+	--linen-callout-edit-fill: color-mix(in srgb, var(--text-normal) 3%, var(--background-primary));
 }
 
 .theme-light {
-	--blockquote-border-color: var(--softspace-blue-400);
-	--softspace-quote-border: var(--blockquote-border-color);
+	--blockquote-border-color: var(--linen-blue-400);
+	--linen-quote-border: var(--blockquote-border-color);
 }
 
 .theme-dark {
-	--blockquote-border-color: var(--softspace-blue-400);
-	--softspace-quote-border: var(--blockquote-border-color);
+	--blockquote-border-color: var(--linen-blue-400);
+	--linen-quote-border: var(--blockquote-border-color);
 }
 
 body {
 	--blockquote-border-thickness: 4px;
-	--softspace-quote-radius: 12px;
-	--softspace-quote-pad-y: var(--size-4-2);
-	--softspace-quote-pad-x: var(--size-4-4);
+	--linen-quote-radius: 12px;
+	--linen-quote-pad-y: var(--size-4-2);
+	--linen-quote-pad-x: var(--size-4-4);
 }
 
 /* ── Reading view ──────────────────────────────────────────────────────── */
@@ -46,10 +46,10 @@ body {
 .markdown-rendered blockquote {
 	width: fit-content;
 	max-width: 100%;
-	padding: var(--softspace-quote-pad-y) var(--softspace-quote-pad-x);
-	border: 1px solid var(--softspace-quote-border);
+	padding: var(--linen-quote-pad-y) var(--linen-quote-pad-x);
+	border: 1px solid var(--linen-quote-border);
 	border-inline-start: var(--blockquote-border-thickness) solid var(--blockquote-border-color);
-	border-radius: var(--softspace-quote-radius);
+	border-radius: var(--linen-quote-radius);
 }
 
 /* A quote of several lines (line breaks, or more than one paragraph) takes the note's width, as in live preview */
@@ -64,8 +64,8 @@ body {
 .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote {
 	width: fit-content;
 	max-width: 100%;
-	padding-inline: var(--softspace-quote-pad-x);
-	border-inline: 1px solid var(--softspace-quote-border);
+	padding-inline: var(--linen-quote-pad-x);
+	border-inline: 1px solid var(--linen-quote-border);
 	border-inline-start: var(--blockquote-border-thickness) solid var(--blockquote-border-color);
 }
 
@@ -83,18 +83,18 @@ body {
  * whether the marker is hidden or showing.
  */
 .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote-1:not(.HyperMD-callout) {
-	--softspace-quote-marker: 0.75em;
+	--linen-quote-marker: 0.75em;
 
 	/* stylelint-disable-next-line declaration-no-important -- beats Obsidian's inline style */
-	padding-inline-start: var(--softspace-quote-pad-x) !important;
+	padding-inline-start: var(--linen-quote-pad-x) !important;
 	/* stylelint-disable-next-line declaration-no-important -- beats Obsidian's inline style */
-	text-indent: calc(-1 * var(--softspace-quote-marker)) !important;
+	text-indent: calc(-1 * var(--linen-quote-marker)) !important;
 }
 
 .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote-1:not(.HyperMD-callout) > .cm-formatting-quote-1 {
 	display: inline-block;
 	overflow: hidden;
-	width: var(--softspace-quote-marker);
+	width: var(--linen-quote-marker);
 	text-indent: 0;
 	white-space: pre;
 	vertical-align: top;
@@ -109,7 +109,7 @@ body {
  */
 .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote-1.HyperMD-callout {
 	/* stylelint-disable-next-line declaration-no-important -- beats Obsidian's inline style */
-	padding-inline-start: var(--softspace-quote-pad-x) !important;
+	padding-inline-start: var(--linen-quote-pad-x) !important;
 	/* stylelint-disable-next-line declaration-no-important -- beats Obsidian's inline style */
 	text-indent: -0.67em !important;
 }
@@ -117,10 +117,10 @@ body {
 /* A quote's first line: the top border and corners */
 .markdown-source-view.mod-cm6.is-live-preview .cm-content > .cm-line.HyperMD-quote:first-child,
 .markdown-source-view.mod-cm6.is-live-preview .cm-line:not(.HyperMD-quote) + .cm-line.HyperMD-quote {
-	padding-top: var(--softspace-quote-pad-y);
-	border-top: 1px solid var(--softspace-quote-border);
-	border-start-start-radius: var(--softspace-quote-radius);
-	border-start-end-radius: var(--softspace-quote-radius);
+	padding-top: var(--linen-quote-pad-y);
+	border-top: 1px solid var(--linen-quote-border);
+	border-start-start-radius: var(--linen-quote-radius);
+	border-start-end-radius: var(--linen-quote-radius);
 }
 
 /*
@@ -130,10 +130,10 @@ body {
  */
 /* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- see above */
 .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote:not(:has(+ .cm-line.HyperMD-quote)) {
-	padding-bottom: var(--softspace-quote-pad-y);
-	border-bottom: 1px solid var(--softspace-quote-border);
-	border-end-start-radius: var(--softspace-quote-radius);
-	border-end-end-radius: var(--softspace-quote-radius);
+	padding-bottom: var(--linen-quote-pad-y);
+	border-bottom: 1px solid var(--linen-quote-border);
+	border-end-start-radius: var(--linen-quote-radius);
+	border-end-end-radius: var(--linen-quote-radius);
 }
 
 /* A quote of several lines is one box the note's width, not a stack of lines of different widths */
@@ -196,13 +196,13 @@ body {
 .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-callout + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote,
 .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-callout + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote,
 .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-callout + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote + .cm-line.HyperMD-quote {
-	--blockquote-border-color: var(--softspace-callout-edit-border);
+	--blockquote-border-color: var(--linen-callout-edit-border);
 	--blockquote-border-thickness: var(--callout-border-width);
-	--softspace-quote-border: var(--softspace-callout-edit-border);
-	--softspace-quote-radius: var(--callout-radius);
-	--softspace-quote-pad-x: var(--softspace-callout-pad);
-	--softspace-quote-pad-y: var(--softspace-callout-pad);
+	--linen-quote-border: var(--linen-callout-edit-border);
+	--linen-quote-radius: var(--callout-radius);
+	--linen-quote-pad-x: var(--linen-callout-pad);
+	--linen-quote-pad-y: var(--linen-callout-pad);
 
 	width: auto;
-	background-color: var(--softspace-callout-edit-fill);
+	background-color: var(--linen-callout-edit-fill);
 }

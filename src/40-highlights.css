@@ -15,17 +15,17 @@
 /* stylelint-disable no-descending-specificity */
 
 body {
-	--softspace-highlight-radius: 0.3em;
+	--linen-highlight-radius: 0.3em;
 
 	/* About one character of the text font */
-	--softspace-highlight-pad: 0.6em;
+	--linen-highlight-pad: 0.6em;
 }
 
 /* ── Reading view: one <mark> per highlight ────────────────────────────── */
 
 .markdown-rendered mark {
-	padding-inline: var(--softspace-highlight-pad);
-	border-radius: var(--softspace-highlight-radius);
+	padding-inline: var(--linen-highlight-pad);
+	border-radius: var(--linen-highlight-radius);
 	box-decoration-break: clone;
 }
 
@@ -44,10 +44,10 @@ body {
 /* .cm-line outranks Obsidian's own inline-code padding, which the joins below rely on being this */
 .markdown-source-view.mod-cm6 .cm-line > span.cm-highlight {
 	/* The colour outside a rounded corner, for filling corners back in at joins (below) */
-	--softspace-highlight-corner-fill: transparent var(--softspace-highlight-radius), var(--highlight-background) calc(var(--softspace-highlight-radius) + 0.5px);
+	--linen-highlight-corner-fill: transparent var(--linen-highlight-radius), var(--highlight-background) calc(var(--linen-highlight-radius) + 0.5px);
 
-	padding-inline: var(--softspace-highlight-pad);
-	border-radius: var(--softspace-highlight-radius);
+	padding-inline: var(--linen-highlight-pad);
+	border-radius: var(--linen-highlight-radius);
 	box-decoration-break: clone;
 }
 
@@ -66,7 +66,7 @@ body {
  * them. Only the join itself, which is on one line, must be flush and square.
  * The second span's ::before does that: it exists only on that line, so its
  * negative margin pulls the text back over both spans' room at the join
- * (both are --softspace-highlight-pad wide: the code font's ems are scaled to
+ * (both are --linen-highlight-pad wide: the code font's ems are scaled to
  * the same width), and it fills in the four rounded-off corners there with
  * the highlight colour, painting only the corner pieces so nothing is
  * coloured twice.
@@ -78,19 +78,19 @@ body {
 .markdown-source-view.mod-cm6 .cm-line > span.cm-highlight:not(.cm-formatting-highlight) + span.cm-highlight::before,
 .markdown-source-view.mod-cm6 .cm-line > span.cm-highlight + span.cm-highlight:not(.cm-formatting-highlight)::before,
 .markdown-source-view.mod-cm6 .cm-line > span.cm-highlight:not(.cm-formatting-highlight) + .cm-widgetBuffer + span + .cm-widgetBuffer + span.cm-highlight:not(.cm-formatting-highlight)::before {
-	--softspace-join-reach: calc(var(--softspace-highlight-pad) + var(--softspace-highlight-radius));
+	--linen-join-reach: calc(var(--linen-highlight-pad) + var(--linen-highlight-radius));
 
 	content: "";
 
 	/* From one radius before the join to one radius after it; then the text starts where the first span's text ended */
-	margin-inline: calc(-1 * var(--softspace-join-reach));
+	margin-inline: calc(-1 * var(--linen-join-reach));
 	padding-block: inherit;
-	padding-inline-start: calc(2 * var(--softspace-highlight-radius));
+	padding-inline-start: calc(2 * var(--linen-highlight-radius));
 	background:
-		radial-gradient(circle at 0 100%, var(--softspace-highlight-corner-fill)) left top / var(--softspace-highlight-radius) var(--softspace-highlight-radius) no-repeat,
-		radial-gradient(circle at 0 0, var(--softspace-highlight-corner-fill)) left bottom / var(--softspace-highlight-radius) var(--softspace-highlight-radius) no-repeat,
-		radial-gradient(circle at 100% 100%, var(--softspace-highlight-corner-fill)) right top / var(--softspace-highlight-radius) var(--softspace-highlight-radius) no-repeat,
-		radial-gradient(circle at 100% 0, var(--softspace-highlight-corner-fill)) right bottom / var(--softspace-highlight-radius) var(--softspace-highlight-radius) no-repeat;
+		radial-gradient(circle at 0 100%, var(--linen-highlight-corner-fill)) left top / var(--linen-highlight-radius) var(--linen-highlight-radius) no-repeat,
+		radial-gradient(circle at 0 0, var(--linen-highlight-corner-fill)) left bottom / var(--linen-highlight-radius) var(--linen-highlight-radius) no-repeat,
+		radial-gradient(circle at 100% 100%, var(--linen-highlight-corner-fill)) right top / var(--linen-highlight-radius) var(--linen-highlight-radius) no-repeat,
+		radial-gradient(circle at 100% 0, var(--linen-highlight-corner-fill)) right bottom / var(--linen-highlight-radius) var(--linen-highlight-radius) no-repeat;
 }
 
 /*
@@ -105,23 +105,23 @@ body {
  * paints the band but moves nothing) can line it up again.
  */
 body {
-	--softspace-highlight-code-scale: calc(1 / 0.875);
-	--softspace-highlight-code-pad-top: 0;
+	--linen-highlight-code-scale: calc(1 / 0.875);
+	--linen-highlight-code-pad-top: 0;
 }
 
 .markdown-source-view.mod-cm6 .cm-line > span.cm-highlight.cm-inline-code {
 	/* No code border, whichever of Obsidian's rules would draw it */
 	--code-border-width: 0;
-	--softspace-highlight-pad: calc(0.6em * var(--softspace-highlight-code-scale));
-	--softspace-highlight-radius: calc(0.3em * var(--softspace-highlight-code-scale));
+	--linen-highlight-pad: calc(0.6em * var(--linen-highlight-code-scale));
+	--linen-highlight-radius: calc(0.3em * var(--linen-highlight-code-scale));
 
 	/*
 	 * Set again here: on the line with the cursor, Obsidian strips the side
 	 * padding and rounding from any code after a visible backtick on that
 	 * line, with a rule that outranks the general highlight rule above
 	 */
-	padding: var(--softspace-highlight-code-pad-top) var(--softspace-highlight-pad) 0;
+	padding: var(--linen-highlight-code-pad-top) var(--linen-highlight-pad) 0;
 	border: none;
-	border-radius: var(--softspace-highlight-radius);
+	border-radius: var(--linen-highlight-radius);
 	background-color: var(--highlight-background);
 }

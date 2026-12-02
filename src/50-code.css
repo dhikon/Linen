@@ -22,29 +22,29 @@ body {
 	 * pixel; the blocks set their own 1px below)
 	 */
 	--code-border-width: 0.5px;
-	--code-border-color: var(--softspace-code-block-border);
+	--code-border-color: var(--linen-code-block-border);
 }
 
 .theme-light {
-	--softspace-code-block-bg: #f6f6f6;
-	--softspace-code-block-border: #dbdbdb;
-	--code-background: var(--softspace-code-block-bg);
+	--linen-code-block-bg: #f6f6f6;
+	--linen-code-block-border: #dbdbdb;
+	--code-background: var(--linen-code-block-bg);
 }
 
 /* Dark mode: the same steps away from the editor's background, in the dark */
 .theme-dark {
-	--softspace-code-block-bg: color-mix(in srgb, var(--background-primary), white 4%);
-	--softspace-code-block-border: color-mix(in srgb, var(--background-primary), white 12%);
-	--code-background: var(--softspace-code-block-bg);
+	--linen-code-block-bg: color-mix(in srgb, var(--background-primary), white 4%);
+	--linen-code-block-border: color-mix(in srgb, var(--background-primary), white 12%);
+	--code-background: var(--linen-code-block-bg);
 }
 
 .markdown-rendered pre,
 .markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock {
 	--code-border-width: 1px;
-	--code-border-color: var(--softspace-code-block-border);
+	--code-border-color: var(--linen-code-block-border);
 
 	/* The editor card's corner radius */
-	--code-radius: var(--softspace-card-radius);
+	--code-radius: var(--linen-card-radius);
 }
 
 /*
@@ -83,18 +83,18 @@ body {
  */
 .markdown-rendered pre > button.copy-code-button,
 .markdown-source-view.mod-cm6 .code-block-flair {
-	--softspace-code-control-inset: calc(var(--code-radius) - var(--softspace-button-radius-small));
+	--linen-code-control-inset: calc(var(--code-radius) - var(--linen-button-radius-small));
 
-	top: var(--softspace-code-control-inset);
-	inset-inline-end: var(--softspace-code-control-inset);
+	top: var(--linen-code-control-inset);
+	inset-inline-end: var(--linen-code-control-inset);
 	margin: 0;
-	border-radius: var(--softspace-button-radius-small);
+	border-radius: var(--linen-button-radius-small);
 	corner-shape: round;
 }
 
 /* Obsidian places the label with right, which inset-inline-end doesn't replace */
 .markdown-source-view.mod-cm6 .code-block-flair {
-	right: var(--softspace-code-control-inset);
+	right: var(--linen-code-control-inset);
 }
 
 /* An icon button: square, so the hover shape is a square too */

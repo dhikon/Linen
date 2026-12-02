@@ -1,10 +1,10 @@
 /*
  * Cards
  * ---------------------------------------------------------------------------
- * The window is a light grey frame (--softspace-frame) holding white cards: the
+ * The window is a light grey frame (--linen-frame) holding white cards: the
  * left sidebar's content, the editor, and the right sidebar's content. The
  * ribbon, the sidebar headers and the tab bar sit on the frame. No borders,
- * no lines, no shadows: just the white cards on the grey, --softspace-gap apart
+ * no lines, no shadows: just the white cards on the grey, --linen-gap apart
  * and from the window's edges, with corners concentric with the window's.
  *
  * Nothing is resized or moved; the cards are each pane's own content box.
@@ -16,19 +16,19 @@
  * without it, the panes on the frame are given the colour themselves.
  */
 body:not(.is-mobile) {
-	--workspace-background-translucent: var(--softspace-frame);
+	--workspace-background-translucent: var(--linen-frame);
 
 	/*
 	 * Obsidian paints its title bar colour behind the window buttons (the
 	 * ribbon's top corner) and behind the right sidebar toggle, which showed
 	 * as lighter blocks in the frame's top corners
 	 */
-	--titlebar-background: var(--softspace-frame);
-	--titlebar-background-focused: var(--softspace-frame);
+	--titlebar-background: var(--linen-frame);
+	--titlebar-background-focused: var(--linen-frame);
 }
 
 body:not(.is-mobile, .is-translucent) :is(.workspace-ribbon.mod-primary, .workspace-split.mod-sidedock, .workspace-split.mod-root, .workspace-tab-header-container, .workspace-sidedock-vault-profile) {
-	background-color: var(--softspace-frame);
+	background-color: var(--linen-frame);
 }
 
 /* ── No dividing lines on the frame ────────────────────────────────────── */
@@ -63,26 +63,26 @@ body:not(.is-mobile) .workspace-split.mod-left-split::before {
 	content: "";
 	position: absolute;
 	z-index: -1;
-	inset: var(--header-height) var(--softspace-gap) var(--softspace-gap) 0;
-	border-radius: var(--softspace-card-radius);
-	background-color: var(--softspace-card);
+	inset: var(--header-height) var(--linen-gap) var(--linen-gap) 0;
+	border-radius: var(--linen-card-radius);
+	background-color: var(--linen-card);
 	pointer-events: none;
 }
 
 /* The content and the vault switcher sit inside the card, clipped to its corners */
 body:not(.is-mobile) .mod-left-split .workspace-tab-container {
 	overflow: hidden;
-	margin-inline-end: var(--softspace-gap);
-	border-start-start-radius: var(--softspace-card-radius);
-	border-start-end-radius: var(--softspace-card-radius);
+	margin-inline-end: var(--linen-gap);
+	border-start-start-radius: var(--linen-card-radius);
+	border-start-end-radius: var(--linen-card-radius);
 	background-color: transparent;
 }
 
 body:not(.is-mobile) .workspace-split.mod-left-split > .workspace-sidedock-vault-profile {
 	width: auto;
-	margin: 0 var(--softspace-gap) var(--softspace-gap) 0;
-	border-end-start-radius: var(--softspace-card-radius);
-	border-end-end-radius: var(--softspace-card-radius);
+	margin: 0 var(--linen-gap) var(--linen-gap) 0;
+	border-end-start-radius: var(--linen-card-radius);
+	border-end-end-radius: var(--linen-card-radius);
 	border-top-color: transparent;
 	background-color: transparent;
 }
@@ -90,9 +90,9 @@ body:not(.is-mobile) .workspace-split.mod-left-split > .workspace-sidedock-vault
 /* Right sidebar: its content is the card, against the window's right and bottom edges */
 body:not(.is-mobile) .mod-right-split .workspace-tab-container {
 	overflow: hidden;
-	margin: 0 var(--softspace-gap) var(--softspace-gap) 0;
-	border-radius: var(--softspace-card-radius);
-	background-color: var(--softspace-card);
+	margin: 0 var(--linen-gap) var(--linen-gap) 0;
+	border-radius: var(--linen-card-radius);
+	background-color: var(--linen-card);
 }
 
 /* The sidebars' own panes show the card behind them */
@@ -105,14 +105,14 @@ body:not(.is-mobile) .mod-sidedock .workspace-tab-container .workspace-leaf-cont
 
 body:not(.is-mobile) .mod-root .workspace-tabs > .workspace-tab-container {
 	overflow: hidden;
-	margin: 0 var(--softspace-gap) var(--softspace-gap) 0;
-	border-radius: var(--softspace-card-radius);
-	background-color: var(--softspace-card);
+	margin: 0 var(--linen-gap) var(--linen-gap) 0;
+	border-radius: var(--linen-card-radius);
+	background-color: var(--linen-card);
 }
 
 /* The left sidebar closed: the editor card keeps the gap from the ribbon */
 body:not(.is-mobile) .workspace-split.mod-left-split.is-sidedock-collapsed ~ .workspace-split.mod-root .workspace-tabs > .workspace-tab-container {
-	margin-inline-start: var(--softspace-gap);
+	margin-inline-start: var(--linen-gap);
 }
 
 /*

@@ -5,23 +5,23 @@
  *
  * Corners follow one rule: an outer radius is the inner radius plus the gap
  * between them, so nested corners stay concentric. The cards sit
- * --softspace-gap inside the window, so their radius is the window's minus
+ * --linen-gap inside the window, so their radius is the window's minus
  * that gap.
  */
 
 body {
 	/* Space around and between the cards */
-	--softspace-gap: 4px;
+	--linen-gap: 4px;
 
 	/*
 	 * The window's own corner radius (macOS 26), and the cards' radius inside
 	 * it: one gap less, so the corners are concentric
 	 */
-	--softspace-window-radius: 26px;
-	--softspace-card-radius: calc(var(--softspace-window-radius) - var(--softspace-gap));
+	--linen-window-radius: 26px;
+	--linen-card-radius: calc(var(--linen-window-radius) - var(--linen-gap));
 
 	/*
-	 * Editor tabs. Every tab is a pill-height box --softspace-tab-gap (the cards'
+	 * Editor tabs. Every tab is a pill-height box --linen-tab-gap (the cards'
 	 * gap, so the frame has one spacing throughout) from the
 	 * next and from the card below; inactive tabs are pills (fully round
 	 * ends), the open tab has the same radius at its top corners. The curves
@@ -29,37 +29,37 @@ body {
 	 * the neighbouring pill's round end, so its radius is the pill's plus the
 	 * gap and the grey channel between them is the same width all round.
 	 */
-	--softspace-tab-gap: var(--softspace-gap);
+	--linen-tab-gap: var(--linen-gap);
 
 	/*
 	 * 32px pills: in Obsidian's 40px header row, a 32px control with one gap
 	 * below it (to the cards) has one gap above it too, so it's centred on
 	 * the row, level with the window buttons and the sidebar buttons
 	 */
-	--softspace-pill-radius: 16px;
-	--softspace-tab-radius: var(--softspace-pill-radius);
+	--linen-pill-radius: 16px;
+	--linen-tab-radius: var(--linen-pill-radius);
 
 	/* Where a tab's title starts: a little over one character in */
-	--softspace-tab-text-inset: 12px;
-	--softspace-tab-curve: calc(var(--softspace-pill-radius) + var(--softspace-tab-gap));
+	--linen-tab-text-inset: 12px;
+	--linen-tab-curve: calc(var(--linen-pill-radius) + var(--linen-tab-gap));
 
 	/* Hover and state transitions */
-	--softspace-motion: 120ms ease;
+	--linen-motion: 120ms ease;
 }
 
 /* The window frame, the white cards on it, and the inactive tabs' pills */
 .theme-light {
-	--softspace-frame: #e0e0e0;
-	--softspace-card: #fff;
-	--softspace-tab: #eee;
-	--softspace-tab-hover: #e7e7e7;
+	--linen-frame: #e0e0e0;
+	--linen-card: #fff;
+	--linen-tab: #eee;
+	--linen-tab-hover: #e7e7e7;
 }
 
 .theme-dark {
-	--softspace-frame: #161616;
-	--softspace-card: var(--background-primary);
-	--softspace-tab: #242424;
-	--softspace-tab-hover: #2b2b2b;
+	--linen-frame: #161616;
+	--linen-card: var(--background-primary);
+	--linen-tab: #242424;
+	--linen-tab-hover: #2b2b2b;
 }
 
 /*
@@ -71,17 +71,17 @@ body {
  * still wins.
  */
 body {
-	--softspace-blue-50: #f1f4fd;
-	--softspace-blue-100: #dee6fb;
-	--softspace-blue-200: #c5d6f8;
-	--softspace-blue-300: #9dbbf3;
-	--softspace-blue-400: #6e97ec;
-	--softspace-blue-500: #4d73e4;
-	--softspace-blue-600: #4561db;
-	--softspace-blue-700: #2f43c6;
-	--softspace-blue-800: #2c38a1;
-	--softspace-blue-900: #283480;
-	--softspace-blue-950: #1d224e;
+	--linen-blue-50: #f1f4fd;
+	--linen-blue-100: #dee6fb;
+	--linen-blue-200: #c5d6f8;
+	--linen-blue-300: #9dbbf3;
+	--linen-blue-400: #6e97ec;
+	--linen-blue-500: #4d73e4;
+	--linen-blue-600: #4561db;
+	--linen-blue-700: #2f43c6;
+	--linen-blue-800: #2c38a1;
+	--linen-blue-900: #283480;
+	--linen-blue-950: #1d224e;
 }
 
 /* Light mode: 600, #4561db */
