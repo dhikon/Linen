@@ -1715,6 +1715,65 @@ body {
 	--tag-padding-y: calc(0.1em + 1px);
 }
 
+/* ── src/75-links.css ── */
+
+/*
+ * Links
+ * ---------------------------------------------------------------------------
+ * Links in the Royal Blue scale, a shade deeper than the accent so they
+ * read as text, with their letters spaced a little apart and a soft
+ * underline. Links to other notes start with a chain-link icon.
+ */
+
+/* Obsidian's CodeMirror classes (cm-*) are fine as they are */
+/* stylelint-disable selector-class-pattern */
+
+.theme-light {
+	--link-color: var(--softspace-blue-700);
+	--link-color-hover: var(--softspace-blue-800);
+	--link-unresolved-color: var(--softspace-blue-700);
+	--link-external-color: var(--softspace-blue-700);
+	--link-external-color-hover: var(--softspace-blue-800);
+}
+
+.theme-dark {
+	--link-color: var(--softspace-blue-300);
+	--link-color-hover: var(--softspace-blue-200);
+	--link-unresolved-color: var(--softspace-blue-300);
+	--link-external-color: var(--softspace-blue-300);
+	--link-external-color-hover: var(--softspace-blue-200);
+}
+
+body {
+	--softspace-link-spacing: 0.03em;
+
+	/* Lucide "link": a diagonal chain link */
+	--softspace-link-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71'/%3E%3Cpath d='M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71'/%3E%3C/svg%3E");
+}
+
+.markdown-rendered a:is(.internal-link, .external-link),
+.markdown-source-view.mod-cm6 :is(.cm-hmd-internal-link, .cm-link, .cm-url) .cm-underline {
+	letter-spacing: var(--softspace-link-spacing);
+	/* stylelint-disable-next-line plugin/no-unsupported-browser-features -- supported in Obsidian's Chromium */
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+}
+
+/* The chain icon before a link to a note, in the icons' grey (not underlined: it's its own box) */
+.markdown-rendered a.internal-link::before,
+.markdown-source-view.mod-cm6 .cm-hmd-internal-link .cm-underline::before {
+	content: "";
+	display: inline-block;
+	width: 0.95em;
+	height: 0.95em;
+	margin-inline-end: 0.3em;
+	background-color: var(--icon-color);
+	vertical-align: -0.12em;
+
+	/* stylelint-disable-next-line plugin/no-unsupported-browser-features -- mask is unprefixed in Chromium 120+ */
+	mask: var(--softspace-link-icon) center / contain no-repeat;
+}
+
 /* ── src/80-images.css ── */
 
 /*
@@ -1778,6 +1837,114 @@ body {
 .markdown-rendered .image-embed,
 .markdown-source-view.mod-cm6 .cm-content .image-embed {
 	max-width: 100%;
+}
+
+/* ── src/85-embeds.css ── */
+
+/*
+ * Embedded notes
+ * ---------------------------------------------------------------------------
+ * A note embedded in another (![[note]]) sits in a white card with the code
+ * blocks' rounded corners, a hairline border and a soft, diffused shadow,
+ * so it reads as a separate piece lifted off the page. Obsidian's accent
+ * bar stays, inside the card along the embed's title and content. A note embedded
+ * inside an embed is just the bar, so cards never stack.
+ *
+ * The open-note button sits in the card's corner, inset by the card's
+ * radius less its own, so its corners are concentric with the card's.
+ */
+
+/* Obsidian's CodeMirror classes (cm-*) are fine as they are */
+/* stylelint-disable selector-class-pattern */
+
+/* Nested embeds undo the card set on all embeds, so order against it doesn't matter */
+/* stylelint-disable no-descending-specificity */
+
+.theme-light {
+	--softspace-embed-border: var(--softspace-code-block-border);
+	--softspace-embed-shadow:
+		0 1px 2px color-mix(in srgb, var(--text-normal) 4%, transparent),
+		0 12px 32px -12px color-mix(in srgb, var(--text-normal) 16%, transparent);
+}
+
+.theme-dark {
+	--softspace-embed-border: var(--softspace-code-block-border);
+	--softspace-embed-shadow:
+		0 1px 2px rgb(0 0 0 / 30%),
+		0 12px 32px -12px rgb(0 0 0 / 60%);
+}
+
+body {
+	--softspace-embed-radius: var(--softspace-card-radius);
+	--softspace-embed-pad: var(--size-4-4);
+
+	/* The accent bar along an embed: a hairline */
+	--softspace-embed-bar: 1px;
+}
+
+/* The card */
+:is(.markdown-rendered, .markdown-source-view.mod-cm6) .internal-embed.markdown-embed {
+	--embed-border-start: none;
+
+	margin-block: var(--size-4-2);
+	padding: var(--softspace-embed-pad);
+	border: 1px solid var(--softspace-embed-border);
+	border-radius: var(--softspace-embed-radius);
+	background-color: var(--softspace-card);
+	box-shadow: var(--softspace-embed-shadow);
+}
+
+/* The accent bar, inside the card the full height of the embed's title and content */
+:is(.markdown-rendered, .markdown-source-view.mod-cm6) .internal-embed.markdown-embed::before {
+	content: "";
+	position: absolute;
+	inset-block: var(--softspace-embed-pad);
+	inset-inline-start: var(--softspace-embed-pad);
+	width: var(--softspace-embed-bar);
+	background-color: var(--interactive-accent);
+}
+
+/* An embed inside an embed: the bar only (as specific as the card rule, plus one, so it wins) */
+:is(.markdown-rendered, .markdown-source-view.mod-cm6) .markdown-embed .internal-embed.markdown-embed {
+	--embed-border-start: var(--softspace-embed-bar) solid var(--interactive-accent);
+
+	margin-block: 0;
+	padding: 0;
+	border: none;
+	border-inline-start: var(--embed-border-start);
+	border-radius: 0;
+	background-color: transparent;
+	box-shadow: none;
+}
+
+:is(.markdown-rendered, .markdown-source-view.mod-cm6) .markdown-embed .internal-embed.markdown-embed::before {
+	display: none;
+}
+
+/* Its open-note button back where Obsidian puts it, as it has no card corner */
+:is(.markdown-rendered, .markdown-source-view.mod-cm6) .markdown-embed .internal-embed.markdown-embed > .markdown-embed-link {
+	top: 4px;
+	inset-inline-end: 4px;
+}
+
+/* The open-note button, concentric with the card's corner */
+:is(.markdown-rendered, .markdown-source-view.mod-cm6) .internal-embed.markdown-embed > .markdown-embed-link {
+	top: calc(var(--softspace-embed-radius) - var(--softspace-button-radius-small));
+	inset-inline-end: calc(var(--softspace-embed-radius) - var(--softspace-button-radius-small));
+	border-radius: var(--softspace-button-radius-small);
+	corner-shape: round;
+}
+
+/*
+ * Live preview: on hover Obsidian rings an embedded block in grey and clips
+ * it, which would cut the card's shadow off; the card is left as it is
+ */
+.markdown-source-view.mod-cm6 .cm-embed-block.markdown-embed,
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- :has is the only way to tell an embed's block from other blocks */
+.markdown-source-view.mod-cm6 .cm-embed-block:has(> .markdown-embed) {
+	--embed-block-shadow-hover: none;
+
+	overflow: visible;
 }
 
 /* ── src/90-callouts.css ── */

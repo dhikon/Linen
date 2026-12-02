@@ -1,0 +1,105 @@
+/*
+ * Embedded notes
+ * ---------------------------------------------------------------------------
+ * A note embedded in another (![[note]]) sits in a white card with the code
+ * blocks' rounded corners, a hairline border and a soft, diffused shadow,
+ * so it reads as a separate piece lifted off the page. Obsidian's accent
+ * bar stays, inside the card along the embed's title and content. A note embedded
+ * inside an embed is just the bar, so cards never stack.
+ *
+ * The open-note button sits in the card's corner, inset by the card's
+ * radius less its own, so its corners are concentric with the card's.
+ */
+
+/* Obsidian's CodeMirror classes (cm-*) are fine as they are */
+/* stylelint-disable selector-class-pattern */
+
+/* Nested embeds undo the card set on all embeds, so order against it doesn't matter */
+/* stylelint-disable no-descending-specificity */
+
+.theme-light {
+	--softspace-embed-border: var(--softspace-code-block-border);
+	--softspace-embed-shadow:
+		0 1px 2px color-mix(in srgb, var(--text-normal) 4%, transparent),
+		0 12px 32px -12px color-mix(in srgb, var(--text-normal) 16%, transparent);
+}
+
+.theme-dark {
+	--softspace-embed-border: var(--softspace-code-block-border);
+	--softspace-embed-shadow:
+		0 1px 2px rgb(0 0 0 / 30%),
+		0 12px 32px -12px rgb(0 0 0 / 60%);
+}
+
+body {
+	--softspace-embed-radius: var(--softspace-card-radius);
+	--softspace-embed-pad: var(--size-4-4);
+
+	/* The accent bar along an embed: a hairline */
+	--softspace-embed-bar: 1px;
+}
+
+/* The card */
+:is(.markdown-rendered, .markdown-source-view.mod-cm6) .internal-embed.markdown-embed {
+	--embed-border-start: none;
+
+	margin-block: var(--size-4-2);
+	padding: var(--softspace-embed-pad);
+	border: 1px solid var(--softspace-embed-border);
+	border-radius: var(--softspace-embed-radius);
+	background-color: var(--softspace-card);
+	box-shadow: var(--softspace-embed-shadow);
+}
+
+/* The accent bar, inside the card the full height of the embed's title and content */
+:is(.markdown-rendered, .markdown-source-view.mod-cm6) .internal-embed.markdown-embed::before {
+	content: "";
+	position: absolute;
+	inset-block: var(--softspace-embed-pad);
+	inset-inline-start: var(--softspace-embed-pad);
+	width: var(--softspace-embed-bar);
+	background-color: var(--interactive-accent);
+}
+
+/* An embed inside an embed: the bar only (as specific as the card rule, plus one, so it wins) */
+:is(.markdown-rendered, .markdown-source-view.mod-cm6) .markdown-embed .internal-embed.markdown-embed {
+	--embed-border-start: var(--softspace-embed-bar) solid var(--interactive-accent);
+
+	margin-block: 0;
+	padding: 0;
+	border: none;
+	border-inline-start: var(--embed-border-start);
+	border-radius: 0;
+	background-color: transparent;
+	box-shadow: none;
+}
+
+:is(.markdown-rendered, .markdown-source-view.mod-cm6) .markdown-embed .internal-embed.markdown-embed::before {
+	display: none;
+}
+
+/* Its open-note button back where Obsidian puts it, as it has no card corner */
+:is(.markdown-rendered, .markdown-source-view.mod-cm6) .markdown-embed .internal-embed.markdown-embed > .markdown-embed-link {
+	top: 4px;
+	inset-inline-end: 4px;
+}
+
+/* The open-note button, concentric with the card's corner */
+:is(.markdown-rendered, .markdown-source-view.mod-cm6) .internal-embed.markdown-embed > .markdown-embed-link {
+	top: calc(var(--softspace-embed-radius) - var(--softspace-button-radius-small));
+	inset-inline-end: calc(var(--softspace-embed-radius) - var(--softspace-button-radius-small));
+	border-radius: var(--softspace-button-radius-small);
+	corner-shape: round;
+}
+
+/*
+ * Live preview: on hover Obsidian rings an embedded block in grey and clips
+ * it, which would cut the card's shadow off; the card is left as it is
+ */
+.markdown-source-view.mod-cm6 .cm-embed-block.markdown-embed,
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- :has is the only way to tell an embed's block from other blocks */
+.markdown-source-view.mod-cm6 .cm-embed-block:has(> .markdown-embed) {
+	--embed-block-shadow-hover: none;
+
+	overflow: visible;
+}
