@@ -16,13 +16,13 @@
 
 body:not(.is-mobile) {
 	/* A menu row's height, so its round ends and the menu's corners can be related */
-	--softspace-menu-row: 28px;
-	--nav-item-radius: var(--softspace-round);
-	--vault-profile-radius: var(--softspace-round);
+	--linen-menu-row: 28px;
+	--nav-item-radius: var(--linen-round);
+	--vault-profile-radius: var(--linen-round);
 }
 
 body:not(.is-mobile) :is(.tree-item-self, .menu-item, .suggestion-item, .vertical-tab-nav-item, .workspace-drawer-vault-switcher) {
-	border-radius: var(--softspace-round);
+	border-radius: var(--linen-round);
 
 	/* Plain round ends: macOS gives these squircle corners */
 	corner-shape: round;
@@ -37,42 +37,42 @@ body:not(.is-mobile) :is(.tree-item-self, .menu-item, .suggestion-item, .vertica
  * concentric with the card's corners.
  */
 body:not(.is-mobile) .workspace-split.mod-left-split > .workspace-sidedock-vault-profile {
-	gap: var(--softspace-gap);
-	padding: calc(var(--softspace-card-radius) - var(--softspace-button) / 2);
+	gap: var(--linen-gap);
+	padding: calc(var(--linen-card-radius) - var(--linen-button) / 2);
 }
 
 body:not(.is-mobile) .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher {
-	height: var(--softspace-button);
+	height: var(--linen-button);
 	padding-block: 0;
-	padding-inline: calc(var(--softspace-button) / 2 - var(--size-4-1)) var(--size-4-3);
+	padding-inline: calc(var(--linen-button) / 2 - var(--size-4-1)) var(--size-4-3);
 }
 
 /* ── Menus ─────────────────────────────────────────────────────────────── */
 
 body:not(.is-mobile) .menu-item {
-	min-height: var(--softspace-menu-row);
+	min-height: var(--linen-menu-row);
 	padding-inline: var(--size-4-3);
 }
 
 body:not(.is-mobile) .menu {
-	border-radius: calc(var(--softspace-menu-row) / 2 + var(--size-2-3));
+	border-radius: calc(var(--linen-menu-row) / 2 + var(--size-2-3));
 	corner-shape: round;
 }
 
 /* ── Command palette, quick switcher and other prompts ─────────────────── */
 
 body:not(.is-mobile) .suggestion-item {
-	min-height: var(--softspace-button);
+	min-height: var(--linen-button);
 }
 
 body:not(.is-mobile) .prompt {
-	border-radius: calc(var(--softspace-button) / 2 + var(--size-4-3));
+	border-radius: calc(var(--linen-button) / 2 + var(--size-4-3));
 	corner-shape: round;
 }
 
 /* Autocomplete (links, tags…) in the editor */
 body:not(.is-mobile) .suggestion-container {
-	border-radius: calc(var(--softspace-button) / 2 + var(--size-2-3));
+	border-radius: calc(var(--linen-button) / 2 + var(--size-2-3));
 	corner-shape: round;
 }
 
@@ -95,19 +95,19 @@ body:not(.is-mobile) .workspace-leaf-content:is([data-type="outline"], [data-typ
 
 body:not(.is-mobile) .workspace-leaf-content:is([data-type="outline"], [data-type="tag"]) .tree-item-self {
 	/* From the text to the pill's start: the arrow sits 20px before the text */
-	--softspace-row-lead: 16px;
+	--linen-row-lead: 16px;
 
 	position: relative;
 	isolation: isolate;
-	anchor-scope: --softspace-pane-row-label;
+	anchor-scope: --linen-pane-row-label;
 }
 
 body:not(.is-mobile) .workspace-leaf-content:is([data-type="outline"], [data-type="tag"]) .tree-item-self.mod-collapsible {
-	--softspace-row-lead: 24px;
+	--linen-row-lead: 24px;
 }
 
 body:not(.is-mobile) .workspace-leaf-content:is([data-type="outline"], [data-type="tag"]) .tree-item-self > .tree-item-inner {
-	anchor-name: --softspace-pane-row-label;
+	anchor-name: --linen-pane-row-label;
 }
 
 body:not(.is-mobile) .workspace-leaf-content:is([data-type="outline"], [data-type="tag"]) .tree-item-self::before {
@@ -115,19 +115,19 @@ body:not(.is-mobile) .workspace-leaf-content:is([data-type="outline"], [data-typ
 	position: absolute;
 	z-index: -1;
 	inset-block: 0;
-	inset-inline: calc(anchor(--softspace-pane-row-label start) - var(--softspace-row-lead)) 0;
-	border-radius: var(--softspace-round);
-	transition: background-color var(--softspace-motion);
+	inset-inline: calc(anchor(--linen-pane-row-label start) - var(--linen-row-lead)) 0;
+	border-radius: var(--linen-round);
+	transition: background-color var(--linen-motion);
 }
 
 body:not(.is-mobile, .is-grabbing) .workspace-leaf-content:is([data-type="outline"], [data-type="tag"]) .tree-item-self.is-clickable:hover::before {
-	background-color: var(--softspace-row-hover);
+	background-color: var(--linen-row-hover);
 }
 
 body:not(.is-mobile) .workspace-leaf-content:is([data-type="outline"], [data-type="tag"]) .tree-item-self.is-selected::before {
-	background-color: var(--softspace-row-selected);
+	background-color: var(--linen-row-selected);
 }
 
 body:not(.is-mobile) .workspace-leaf-content:is([data-type="outline"], [data-type="tag"]) .tree-item-self.is-active::before {
-	background-color: var(--softspace-row-active);
+	background-color: var(--linen-row-active);
 }

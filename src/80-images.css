@@ -13,21 +13,21 @@
  */
 
 .theme-light {
-	--softspace-image-ring: #5c5c5c;
+	--linen-image-ring: #5c5c5c;
 }
 
 .theme-dark {
-	--softspace-image-ring: color-mix(in srgb, var(--background-primary), white 40%);
+	--linen-image-ring: color-mix(in srgb, var(--background-primary), white 40%);
 }
 
 body {
-	--softspace-image-gap: 2px;
-	--softspace-image-stroke: 2px;
-	--softspace-image-reach: calc(var(--softspace-image-gap) + var(--softspace-image-stroke));
+	--linen-image-gap: 2px;
+	--linen-image-stroke: 2px;
+	--linen-image-reach: calc(var(--linen-image-gap) + var(--linen-image-stroke));
 
 	/* The ring's inner edge then has the editor card's radius */
-	--image-radius: calc(var(--softspace-card-radius) - var(--softspace-image-gap));
-	--softspace-image-width: 500px;
+	--image-radius: calc(var(--linen-card-radius) - var(--linen-image-gap));
+	--linen-image-width: 500px;
 }
 
 /* Obsidian's CodeMirror classes (cm-*) are fine as they are */
@@ -38,10 +38,10 @@ body {
 
 .markdown-rendered img,
 .markdown-source-view.mod-cm6 .cm-content img:not(.cm-widgetBuffer) {
-	margin: var(--softspace-image-reach);
+	margin: var(--linen-image-reach);
 	border-radius: var(--image-radius);
-	outline: var(--softspace-image-stroke) solid var(--softspace-image-ring);
-	outline-offset: var(--softspace-image-gap);
+	outline: var(--linen-image-stroke) solid var(--linen-image-ring);
+	outline-offset: var(--linen-image-gap);
 }
 
 /*
@@ -53,7 +53,7 @@ body {
  */
 .markdown-rendered img:not([width]),
 .markdown-source-view.mod-cm6 .cm-content img:not(.cm-widgetBuffer, [width]) {
-	max-width: var(--softspace-image-width);
+	max-width: var(--linen-image-width);
 }
 
 .markdown-rendered .image-embed,

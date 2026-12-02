@@ -1,62 +1,62 @@
-# Softspace
+# Linen
 
 A calm, soft theme for [Obsidian](https://obsidian.md). Your notes sit on clean white cards over a light grey frame. Corners are round, spacing is even, and nothing is louder than your writing.
 
-![Softspace in light and dark mode](images/overview.webp)
+![Linen in light and dark mode](images/overview.webp)
 
-Softspace comes in light and dark.
+Linen comes in light and dark.
 
 ## What it looks like
 
 - **Cards, not lines.** The editor and sidebars are rounded cards. There are no divider lines.
 - **Pill tabs.** Other tabs are soft grey pills. The open tab is white and curves into the note.
 
-![Softspace: pill tabs with the open tab flowing into the note](images/tabs.webp)
+![Linen: pill tabs with the open tab flowing into the note](images/tabs.webp)
 
 - **Tidy file explorer.** Folder and file icons, curved guide lines, and a pill shape for the open note.
 
-![Softspace: the file explorer](images/file-explorer.webp)
+![Linen: the file explorer](images/file-explorer.webp)
 
 - **Stacked tabs** look like a neat pile of cards.
 
-![Softspace: stacked tabs as overlapping cards](images/stacked-tabs.webp)
+![Linen: stacked tabs as overlapping cards](images/stacked-tabs.webp)
 
 - **Easy tables.** Rounded corners, a light header and a thin grid.
 - **Colourful highlights** that stay rounded, even across lines.
 
-![Softspace: a table, coloured highlights and a callout](images/notes.webp)
+![Linen: a table, coloured highlights and a callout](images/notes.webp)
 
 - **Soft callouts.** Each callout has a light tint of its own colour and a small icon tile.
 - **Clear quotes.** Quotes sit in a rounded box with a blue bar on the left.
 - **Friendly links.** Links to other notes are blue, with a small chain icon.
 
-![Softspace: callouts and a quote in Reading view](images/callouts-quotes.webp)
+![Linen: callouts and a quote in Reading view](images/callouts-quotes.webp)
 
 Code blocks, inline code, tags and embedded notes are styled to match.
 
 ## Compatibility
 
-Softspace is designed for Obsidian on **macOS**, and has been built and tested on macOS with Obsidian 1.15. It hasn't been tested on Windows, Linux, iOS, Android or other devices. On mobile, Obsidian's own layout is used, with Softspace's fonts and colours.
+Linen is designed for Obsidian on **macOS**, and has been built and tested on macOS with Obsidian 1.15. It hasn't been tested on Windows, Linux, iOS, Android or other devices. On mobile, Obsidian's own layout is used, with Linen's fonts and colours.
 
 ## Installation
 
-Once Softspace is listed in the community directory: in Obsidian, open **Settings → Appearance → Themes → Manage**, search for **Softspace**, then select **Install and use**.
+Once Linen is listed in the community directory: in Obsidian, open **Settings → Appearance → Themes → Manage**, search for **Linen**, then select **Install and use**.
 
-To install it by hand, download `manifest.json` and `theme.css` from the [latest release](https://github.com/dhikonda-ramakrishna/Softspace/releases/latest) into a folder named `Softspace` inside your vault's `.obsidian/themes/` folder, then choose Softspace in **Settings → Appearance → Themes**.
+To install it by hand, download `manifest.json` and `theme.css` from the [latest release](https://github.com/dhikonda-ramakrishna/Linen/releases/latest) into a folder named `Linen` inside your vault's `.obsidian/themes/` folder, then choose Linen in **Settings → Appearance → Themes**.
 
 ## Privacy
 
-Softspace makes **no network calls**. Its fonts and icons are embedded in `theme.css`, so nothing is downloaded when the theme loads, and it works fully offline.
+Linen makes **no network calls**. Its fonts and icons are embedded in `theme.css`, so nothing is downloaded when the theme loads, and it works fully offline.
 
 ## Credits
 
-Softspace bundles these fonts and icons, each under its own licence. Their notices are included at the top of `theme.css`, and the full licence texts are in this repository.
+Linen bundles these fonts and icons, each under its own licence. Their notices are included at the top of `theme.css`, and the full licence texts are in this repository.
 
 - **Google Sans**: the interface and text font. Copyright 2017 Google, Inc. Licensed under the [SIL Open Font License 1.1](fonts/LICENSE-google-sans.txt).
 - **[JetBrains Mono](https://github.com/JetBrains/JetBrainsMono)**: the code font. Copyright 2020 The JetBrains Mono Project Authors. Licensed under the [SIL Open Font License 1.1](fonts/LICENSE-jetbrains-mono.txt).
 - **[Lucide](https://lucide.dev)**: the file-explorer icons and the note-link icon. Copyright Lucide Icons and Contributors, licensed under the [ISC License](licenses/LICENSE-lucide.txt). The link icon is derived from [Feather](https://feathericons.com), copyright Cole Bemis, licensed under the MIT License (included in the same file).
 
-Softspace is an independent community theme. It isn't made or endorsed by Obsidian.
+Linen is an independent community theme. It isn't made or endorsed by Obsidian.
 
 ## Building from source
 
@@ -70,4 +70,4 @@ npm run dev     # rebuild on every change
 
 ## License
 
-Softspace is released under the [MIT License](LICENSE). The bundled fonts and icons keep their own licences, listed under [Credits](#credits).
+Linen is released under the [MIT License](LICENSE). The bundled fonts and icons keep their own licences, listed under [Credits](#credits).

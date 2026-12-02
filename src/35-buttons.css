@@ -26,28 +26,28 @@ body:not(.is-mobile) .clickable-icon,
 body:not(.is-mobile) .workspace-tab-header-inner-close-button {
 	/* Equal padding round a square icon: a square, not a capsule */
 	padding: var(--size-2-2);
-	border-radius: var(--softspace-button-radius-small);
+	border-radius: var(--linen-button-radius-small);
 
 	/* Plain round corners: macOS gives buttons squircles */
 	corner-shape: round;
-	transition: background-color var(--softspace-motion);
+	transition: background-color var(--linen-motion);
 }
 
 body {
-	--softspace-round: 999px;
+	--linen-round: 999px;
 
 	/* The chrome's buttons: pill height, like the tabs */
-	--softspace-button: calc(2 * var(--softspace-pill-radius));
+	--linen-button: calc(2 * var(--linen-pill-radius));
 
 	/* Button corners: the same proportion (3/8 of the side) at both sizes */
-	--softspace-button-radius: 12px;
-	--softspace-button-radius-small: 9px;
+	--linen-button-radius: 12px;
+	--linen-button-radius-small: 9px;
 }
 
 /* ── One hover shade per surface ───────────────────────────────────────── */
 
 body:not(.is-mobile) :is(.workspace-ribbon.mod-primary, .workspace-tab-header-container, .sidebar-toggle-button) {
-	--background-modifier-hover: var(--softspace-tab);
+	--background-modifier-hover: var(--linen-tab);
 }
 
 /*
@@ -62,17 +62,17 @@ body:not(.is-mobile) .mod-root .workspace-tab-header {
 
 /* The sidebars' view buttons: a gap above and below, a gap apart */
 body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container-inner {
-	gap: var(--softspace-gap);
+	gap: var(--linen-gap);
 	margin: 0;
-	padding: var(--softspace-gap) 0;
+	padding: var(--linen-gap) 0;
 }
 
 body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container .workspace-tab-header {
-	width: var(--softspace-button);
-	height: var(--softspace-button);
-	border-radius: var(--softspace-button-radius);
+	width: var(--linen-button);
+	height: var(--linen-button);
+	border-radius: var(--linen-button-radius);
 	corner-shape: round;
-	transition: background-color var(--softspace-motion);
+	transition: background-color var(--linen-motion);
 }
 
 /*
@@ -92,16 +92,16 @@ body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container .workspace-ta
 
 body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container .workspace-tab-header:is(.is-active, .has-active-menu),
 body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container .workspace-tab-header:is(.is-active, .has-active-menu):hover {
-	background-color: var(--softspace-card);
+	background-color: var(--linen-card);
 }
 
 /* The other buttons on the header row: new tab, the tab list, the sidebar toggles */
 body:not(.is-mobile) .workspace-tab-header-container .clickable-icon,
 body:not(.is-mobile) .sidebar-toggle-button .clickable-icon {
-	width: var(--softspace-button);
-	height: var(--softspace-button);
+	width: var(--linen-button);
+	height: var(--linen-button);
 	padding: 0;
-	border-radius: var(--softspace-button-radius);
+	border-radius: var(--linen-button-radius);
 }
 
 /*
@@ -120,7 +120,7 @@ body:not(.is-mobile) .sidebar-toggle-button {
 body:not(.is-mobile) .mod-left-split .sidebar-toggle-button,
 body:not(.is-mobile) .mod-root .sidebar-toggle-button,
 body:not(.is-mobile) .sidebar-toggle-button.mod-right {
-	padding-inline-end: var(--softspace-gap);
+	padding-inline-end: var(--linen-gap);
 }
 
 /*
@@ -144,19 +144,19 @@ body:not(.is-mobile) .mod-right-split .workspace-tab-header-container {
  * same, a gap apart like the tabs.
  */
 body:not(.is-mobile) :is(.workspace-ribbon, .nav-buttons-container, .workspace-sidedock-vault-profile, .view-header) .clickable-icon {
-	width: var(--softspace-button);
-	height: var(--softspace-button);
+	width: var(--linen-button);
+	height: var(--linen-button);
 	padding: 0;
-	border-radius: var(--softspace-button-radius);
+	border-radius: var(--linen-button-radius);
 }
 
 body:not(.is-mobile) :is(.side-dock-actions, .side-dock-settings, .nav-buttons-container, .view-actions, .view-header-nav-buttons, .workspace-drawer-vault-actions) {
-	gap: var(--softspace-gap);
+	gap: var(--linen-gap);
 }
 
 /* New tab, the tab list and the right toggle: a gap apart, like the tabs */
 body:not(.is-mobile) .mod-root :is(.workspace-tab-header-new-tab, .workspace-tab-header-tab-list) {
-	margin-inline-start: var(--softspace-gap);
+	margin-inline-start: var(--linen-gap);
 }
 
 /* ── Selected buttons ──────────────────────────────────────────────────── */
@@ -167,25 +167,25 @@ body:not(.is-mobile) .mod-root :is(.workspace-tab-header-new-tab, .workspace-tab
  * button's.
  */
 .theme-light {
-	--softspace-selected-icon: var(--softspace-blue-600);
+	--linen-selected-icon: var(--linen-blue-600);
 }
 
 .theme-dark {
-	--softspace-selected-icon: var(--softspace-blue-400);
+	--linen-selected-icon: var(--linen-blue-400);
 }
 
 body:not(.is-mobile) :is(.clickable-icon.is-active, .clickable-icon.has-active-menu),
 body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container .workspace-tab-header:is(.is-active, .has-active-menu) {
-	--icon-color: var(--softspace-selected-icon);
-	--icon-color-hover: var(--softspace-selected-icon);
-	--icon-color-active: var(--softspace-selected-icon);
-	--icon-color-focused: var(--softspace-selected-icon);
+	--icon-color: var(--linen-selected-icon);
+	--icon-color-hover: var(--linen-selected-icon);
+	--icon-color-active: var(--linen-selected-icon);
+	--icon-color-focused: var(--linen-selected-icon);
 
-	color: var(--softspace-selected-icon);
+	color: var(--linen-selected-icon);
 }
 
 body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container .workspace-tab-header:is(.is-active, .has-active-menu) .workspace-tab-header-inner-icon {
-	color: var(--softspace-selected-icon);
+	color: var(--linen-selected-icon);
 }
 
 /* stylelint-enable no-descending-specificity */

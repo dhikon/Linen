@@ -20,14 +20,14 @@ body:not(.is-mobile) .mod-root {
 	--tab-corner-shape: round;
 
 	/* Inactive tabs: grey pills, fully rounded ends */
-	--tab-radius: var(--softspace-pill-radius);
-	--tab-inner-background: var(--softspace-tab);
-	--tab-inner-background-hover: var(--softspace-tab-hover);
+	--tab-radius: var(--linen-pill-radius);
+	--tab-inner-background: var(--linen-tab);
+	--tab-inner-background-hover: var(--linen-tab-hover);
 
 	/* The open tab: the card's white, rounded at the top, curving into the card */
-	--tab-background-active: var(--softspace-card);
+	--tab-background-active: var(--linen-card);
 	--tab-inner-background-active: transparent;
-	--tab-radius-active: var(--softspace-tab-radius) var(--softspace-tab-radius) 0 0;
+	--tab-radius-active: var(--linen-tab-radius) var(--linen-tab-radius) 0 0;
 
 	/*
 	 * Tabs grow to fill the row only up to Obsidian's standard width, not its
@@ -68,12 +68,12 @@ body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-top-left-space):has(> .w
 }
 
 /*
- * Spacing: tabs sit --softspace-tab-gap apart. An inactive tab's pill fills its
+ * Spacing: tabs sit --linen-tab-gap apart. An inactive tab's pill fills its
  * whole tab (Obsidian insets a tab's inner box by its padding, which left
  * twice the gap between two pills as between a pill and the open tab).
  */
 body:not(.is-mobile) .mod-root .workspace-tab-header-container-inner {
-	gap: var(--softspace-tab-gap);
+	gap: var(--linen-tab-gap);
 }
 
 /*
@@ -85,7 +85,7 @@ body:not(.is-mobile) .mod-root .workspace-tab-header-container-inner {
  */
 body:not(.is-mobile) .mod-root .workspace-tab-header-container-inner {
 	margin-top: 0;
-	padding-top: calc(var(--header-height) - var(--softspace-tab-gap) - 2 * var(--softspace-pill-radius));
+	padding-top: calc(var(--header-height) - var(--linen-tab-gap) - 2 * var(--linen-pill-radius));
 }
 
 /*
@@ -102,8 +102,8 @@ body:not(.is-mobile) .mod-root .workspace-tab-header-container-inner {
  */
 body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container-inner {
 	-webkit-app-region: no-drag;
-	margin-inline: calc(-1 * var(--softspace-tab-curve));
-	padding-inline: var(--softspace-tab-curve);
+	margin-inline: calc(-1 * var(--linen-tab-curve));
+	padding-inline: var(--linen-tab-curve);
 }
 
 /*
@@ -113,11 +113,11 @@ body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-
  */
 /* stylelint-disable-next-line no-descending-specificity -- sets padding; the hover rule above sets a shadow */
 body:not(.is-mobile) .mod-root .workspace-tab-header {
-	padding-block: 0 var(--softspace-tab-gap);
+	padding-block: 0 var(--linen-tab-gap);
 }
 
 body:not(.is-mobile) .mod-root .workspace-tab-header .workspace-tab-header-inner {
-	height: calc(2 * var(--softspace-pill-radius));
+	height: calc(2 * var(--linen-pill-radius));
 }
 
 /* stylelint-disable-next-line no-descending-specificity -- sets padding; the hover rule above sets a shadow */
@@ -134,20 +134,20 @@ body:not(.is-mobile) .mod-root .workspace-tab-header {
  * unselected tab's does.
  */
 body:not(.is-mobile) .mod-root .workspace-tab-header .workspace-tab-header-inner {
-	--softspace-close-button: calc(var(--icon-s) + 2 * var(--size-2-2));
+	--linen-close-button: calc(var(--icon-s) + 2 * var(--size-2-2));
 
-	padding-inline: var(--softspace-tab-text-inset) calc(var(--softspace-pill-radius) - var(--softspace-close-button) / 2);
+	padding-inline: var(--linen-tab-text-inset) calc(var(--linen-pill-radius) - var(--linen-close-button) / 2);
 }
 
 /* The inactive tabs' pills (Obsidian only colours a tab's inner box on hover) */
 body:not(.is-mobile) .mod-root .workspace-tab-header:not(.is-active) .workspace-tab-header-inner {
-	border-radius: var(--softspace-pill-radius);
-	background-color: var(--softspace-tab);
-	transition: background-color var(--softspace-motion);
+	border-radius: var(--linen-pill-radius);
+	background-color: var(--linen-tab);
+	transition: background-color var(--linen-motion);
 }
 
 body:not(.is-mobile) .mod-root .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner {
-	background-color: var(--softspace-tab-hover);
+	background-color: var(--linen-tab-hover);
 }
 
 /*
@@ -158,10 +158,10 @@ body:not(.is-mobile) .mod-root .workspace-tab-header:not(.is-active):hover .work
  */
 body:not(.is-mobile) .mod-root .workspace-tab-header-container .workspace-tab-header.is-active::before,
 body:not(.is-mobile) .mod-root .workspace-tab-header-container .workspace-tab-header.is-active::after {
-	--softspace-curve-fill: transparent var(--softspace-tab-curve), var(--softspace-card) calc(var(--softspace-tab-curve) + 0.5px);
+	--linen-curve-fill: transparent var(--linen-tab-curve), var(--linen-card) calc(var(--linen-tab-curve) + 0.5px);
 
-	width: var(--softspace-tab-curve);
-	height: var(--softspace-tab-curve);
+	width: var(--linen-tab-curve);
+	height: var(--linen-tab-curve);
 	border-radius: 0;
 	box-shadow: none;
 	clip-path: none;
@@ -170,13 +170,13 @@ body:not(.is-mobile) .mod-root .workspace-tab-header-container .workspace-tab-he
 body:not(.is-mobile) .mod-root .workspace-tab-header-container .workspace-tab-header.is-active::before {
 	right: 100%;
 	left: auto;
-	background: radial-gradient(circle at 0 0, var(--softspace-curve-fill));
+	background: radial-gradient(circle at 0 0, var(--linen-curve-fill));
 }
 
 body:not(.is-mobile) .mod-root .workspace-tab-header-container .workspace-tab-header.is-active::after {
 	right: auto;
 	left: 100%;
-	background: radial-gradient(circle at 100% 0, var(--softspace-curve-fill));
+	background: radial-gradient(circle at 100% 0, var(--linen-curve-fill));
 }
 
 /* The first tab's left curve would point into the card's edge (see above) */
@@ -208,9 +208,9 @@ body:not(.is-mobile) .workspace .mod-root .workspace-tabs.mod-stacked .workspace
 	 * Physical corners: the strip's text runs vertically, which turns the
 	 * logical corner names (start/end) round to other corners
 	 */
-	border-top-left-radius: var(--softspace-tab-radius);
-	border-bottom-left-radius: var(--softspace-tab-radius);
-	background-color: var(--softspace-card);
+	border-top-left-radius: var(--linen-tab-radius);
+	border-bottom-left-radius: var(--linen-tab-radius);
+	background-color: var(--linen-card);
 	corner-shape: round;
 }
 

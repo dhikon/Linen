@@ -13,37 +13,37 @@
 
 body {
 	/* The code blocks' radius */
-	--callout-radius: var(--softspace-card-radius);
+	--callout-radius: var(--linen-card-radius);
 	--callout-border-width: 1px;
 	--callout-title-weight: 600;
 }
 
 .callout {
-	--softspace-callout: var(--callout-color);
+	--linen-callout: var(--callout-color);
 
-	border: var(--callout-border-width) solid color-mix(in srgb, var(--softspace-callout) 45%, var(--background-primary));
+	border: var(--callout-border-width) solid color-mix(in srgb, var(--linen-callout) 45%, var(--background-primary));
 	border-radius: var(--callout-radius);
-	background-color: color-mix(in srgb, var(--softspace-callout) 6%, var(--background-primary));
-	transition: box-shadow var(--softspace-motion), border-color var(--softspace-motion);
+	background-color: color-mix(in srgb, var(--linen-callout) 6%, var(--background-primary));
+	transition: box-shadow var(--linen-motion), border-color var(--linen-motion);
 }
 
 .callout:hover {
-	border-color: color-mix(in srgb, var(--softspace-callout) 65%, var(--background-primary));
+	border-color: color-mix(in srgb, var(--linen-callout) 65%, var(--background-primary));
 	box-shadow:
-		0 0 0 3px color-mix(in srgb, var(--softspace-callout) 20%, transparent),
-		0 6px 22px -6px color-mix(in srgb, var(--softspace-callout) 55%, transparent);
+		0 0 0 3px color-mix(in srgb, var(--linen-callout) 20%, transparent),
+		0 6px 22px -6px color-mix(in srgb, var(--linen-callout) 55%, transparent);
 }
 
 .callout-title {
-	color: color-mix(in srgb, var(--softspace-callout) 40%, var(--text-normal));
+	color: color-mix(in srgb, var(--linen-callout) 40%, var(--text-normal));
 }
 
 .callout-icon {
-	color: color-mix(in srgb, var(--softspace-callout) 85%, var(--text-normal));
+	color: color-mix(in srgb, var(--linen-callout) 85%, var(--text-normal));
 }
 
 .callout-content {
-	color: color-mix(in srgb, var(--softspace-callout) 12%, var(--text-normal));
+	color: color-mix(in srgb, var(--linen-callout) 12%, var(--text-normal));
 }
 
 /*
@@ -55,7 +55,7 @@ body {
 }
 
 .callout-content {
-	margin-inline-start: calc(var(--softspace-callout-tile) + var(--softspace-callout-gap));
+	margin-inline-start: calc(var(--linen-callout-tile) + var(--linen-callout-gap));
 }
 
 .callout-content > :first-child {
@@ -92,15 +92,15 @@ body {
  * is the callout's less that padding.
  */
 body {
-	--softspace-callout-tile: var(--softspace-button);
-	--softspace-callout-gap: var(--size-4-3);
-	--softspace-callout-pad: var(--size-4-3);
-	--callout-padding: var(--softspace-callout-pad);
+	--linen-callout-tile: var(--linen-button);
+	--linen-callout-gap: var(--size-4-3);
+	--linen-callout-pad: var(--size-4-3);
+	--callout-padding: var(--linen-callout-pad);
 }
 
 .callout-title {
 	align-items: center;
-	gap: var(--softspace-callout-gap);
+	gap: var(--linen-callout-gap);
 }
 
 .callout-icon {
@@ -108,10 +108,10 @@ body {
 	flex: 0 0 auto;
 	align-items: center;
 	justify-content: center;
-	width: var(--softspace-callout-tile);
-	height: var(--softspace-callout-tile);
-	border: 1px solid color-mix(in srgb, var(--softspace-callout) 25%, var(--background-primary));
-	border-radius: calc(var(--callout-radius) - var(--softspace-callout-pad));
-	background-color: color-mix(in srgb, var(--softspace-callout) 12%, var(--background-primary));
+	width: var(--linen-callout-tile);
+	height: var(--linen-callout-tile);
+	border: 1px solid color-mix(in srgb, var(--linen-callout) 25%, var(--background-primary));
+	border-radius: calc(var(--callout-radius) - var(--linen-callout-pad));
+	background-color: color-mix(in srgb, var(--linen-callout) 12%, var(--background-primary));
 	corner-shape: round;
 }
