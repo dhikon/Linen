@@ -8,16 +8,16 @@
  */
 
 .theme-light {
-	--bento-tag-fill: #bcd2fb;
-	--bento-tag-text: #173c7a;
-	--bento-tag-ring: #4270f6;
+	--softspace-tag-fill: #bcd2fb;
+	--softspace-tag-text: #173c7a;
+	--softspace-tag-ring: #4270f6;
 }
 
 /* Dark mode: the same blues, with the fill and text swapped to light-on-dark; the fill is solid, so no seam shows where live preview's two spans meet */
 .theme-dark {
-	--bento-tag-fill: color-mix(in srgb, #4270f6 30%, var(--background-primary));
-	--bento-tag-text: #bcd2fb;
-	--bento-tag-ring: #4270f6;
+	--softspace-tag-fill: color-mix(in srgb, #4270f6 30%, var(--background-primary));
+	--softspace-tag-text: #bcd2fb;
+	--softspace-tag-ring: #4270f6;
 }
 
 /*
@@ -25,13 +25,13 @@
  * line
  */
 body {
-	--tag-background: var(--bento-tag-fill);
-	--tag-background-hover: color-mix(in srgb, var(--bento-tag-fill), var(--bento-tag-ring) 15%);
-	--tag-color: var(--bento-tag-text);
-	--tag-color-hover: var(--bento-tag-text);
+	--tag-background: var(--softspace-tag-fill);
+	--tag-background-hover: color-mix(in srgb, var(--softspace-tag-fill), var(--softspace-tag-ring) 15%);
+	--tag-color: var(--softspace-tag-text);
+	--tag-color-hover: var(--softspace-tag-text);
 	--tag-border-width: 1px;
-	--tag-border-color: var(--bento-tag-ring);
-	--tag-border-color-hover: var(--bento-tag-ring);
+	--tag-border-color: var(--softspace-tag-ring);
+	--tag-border-color-hover: var(--softspace-tag-ring);
 	--tag-radius: 2em;
 	--tag-padding-x: 0.7em;
 	--tag-padding-y: 0.1em;
