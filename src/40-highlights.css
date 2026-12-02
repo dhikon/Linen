@@ -15,17 +15,17 @@
 /* stylelint-disable no-descending-specificity */
 
 body {
-	--bento-highlight-radius: 0.3em;
+	--softspace-highlight-radius: 0.3em;
 
 	/* About one character of the text font */
-	--bento-highlight-pad: 0.6em;
+	--softspace-highlight-pad: 0.6em;
 }
 
 /* ── Reading view: one <mark> per highlight ────────────────────────────── */
 
 .markdown-rendered mark {
-	padding-inline: var(--bento-highlight-pad);
-	border-radius: var(--bento-highlight-radius);
+	padding-inline: var(--softspace-highlight-pad);
+	border-radius: var(--softspace-highlight-radius);
 	box-decoration-break: clone;
 }
 
@@ -44,10 +44,10 @@ body {
 /* .cm-line outranks Obsidian's own inline-code padding, which the joins below rely on being this */
 .markdown-source-view.mod-cm6 .cm-line > span.cm-highlight {
 	/* The colour outside a rounded corner, for filling corners back in at joins (below) */
-	--bento-highlight-corner-fill: transparent var(--bento-highlight-radius), var(--highlight-background) calc(var(--bento-highlight-radius) + 0.5px);
+	--softspace-highlight-corner-fill: transparent var(--softspace-highlight-radius), var(--highlight-background) calc(var(--softspace-highlight-radius) + 0.5px);
 
-	padding-inline: var(--bento-highlight-pad);
-	border-radius: var(--bento-highlight-radius);
+	padding-inline: var(--softspace-highlight-pad);
+	border-radius: var(--softspace-highlight-radius);
 	box-decoration-break: clone;
 }
 
@@ -66,7 +66,7 @@ body {
  * them. Only the join itself, which is on one line, must be flush and square.
  * The second span's ::before does that: it exists only on that line, so its
  * negative margin pulls the text back over both spans' room at the join
- * (both are --bento-highlight-pad wide: the code font's ems are scaled to
+ * (both are --softspace-highlight-pad wide: the code font's ems are scaled to
  * the same width), and it fills in the four rounded-off corners there with
  * the highlight colour, painting only the corner pieces so nothing is
  * coloured twice.
@@ -78,19 +78,19 @@ body {
 .markdown-source-view.mod-cm6 .cm-line > span.cm-highlight:not(.cm-formatting-highlight) + span.cm-highlight::before,
 .markdown-source-view.mod-cm6 .cm-line > span.cm-highlight + span.cm-highlight:not(.cm-formatting-highlight)::before,
 .markdown-source-view.mod-cm6 .cm-line > span.cm-highlight:not(.cm-formatting-highlight) + .cm-widgetBuffer + span + .cm-widgetBuffer + span.cm-highlight:not(.cm-formatting-highlight)::before {
-	--bento-join-reach: calc(var(--bento-highlight-pad) + var(--bento-highlight-radius));
+	--softspace-join-reach: calc(var(--softspace-highlight-pad) + var(--softspace-highlight-radius));
 
 	content: "";
 
 	/* From one radius before the join to one radius after it; then the text starts where the first span's text ended */
-	margin-inline: calc(-1 * var(--bento-join-reach));
+	margin-inline: calc(-1 * var(--softspace-join-reach));
 	padding-block: inherit;
-	padding-inline-start: calc(2 * var(--bento-highlight-radius));
+	padding-inline-start: calc(2 * var(--softspace-highlight-radius));
 	background:
-		radial-gradient(circle at 0 100%, var(--bento-highlight-corner-fill)) left top / var(--bento-highlight-radius) var(--bento-highlight-radius) no-repeat,
-		radial-gradient(circle at 0 0, var(--bento-highlight-corner-fill)) left bottom / var(--bento-highlight-radius) var(--bento-highlight-radius) no-repeat,
-		radial-gradient(circle at 100% 100%, var(--bento-highlight-corner-fill)) right top / var(--bento-highlight-radius) var(--bento-highlight-radius) no-repeat,
-		radial-gradient(circle at 100% 0, var(--bento-highlight-corner-fill)) right bottom / var(--bento-highlight-radius) var(--bento-highlight-radius) no-repeat;
+		radial-gradient(circle at 0 100%, var(--softspace-highlight-corner-fill)) left top / var(--softspace-highlight-radius) var(--softspace-highlight-radius) no-repeat,
+		radial-gradient(circle at 0 0, var(--softspace-highlight-corner-fill)) left bottom / var(--softspace-highlight-radius) var(--softspace-highlight-radius) no-repeat,
+		radial-gradient(circle at 100% 100%, var(--softspace-highlight-corner-fill)) right top / var(--softspace-highlight-radius) var(--softspace-highlight-radius) no-repeat,
+		radial-gradient(circle at 100% 0, var(--softspace-highlight-corner-fill)) right bottom / var(--softspace-highlight-radius) var(--softspace-highlight-radius) no-repeat;
 }
 
 /*
@@ -105,23 +105,23 @@ body {
  * paints the band but moves nothing) can line it up again.
  */
 body {
-	--bento-highlight-code-scale: calc(1 / 0.875);
-	--bento-highlight-code-pad-top: 0;
+	--softspace-highlight-code-scale: calc(1 / 0.875);
+	--softspace-highlight-code-pad-top: 0;
 }
 
 .markdown-source-view.mod-cm6 .cm-line > span.cm-highlight.cm-inline-code {
 	/* No code border, whichever of Obsidian's rules would draw it */
 	--code-border-width: 0;
-	--bento-highlight-pad: calc(0.6em * var(--bento-highlight-code-scale));
-	--bento-highlight-radius: calc(0.3em * var(--bento-highlight-code-scale));
+	--softspace-highlight-pad: calc(0.6em * var(--softspace-highlight-code-scale));
+	--softspace-highlight-radius: calc(0.3em * var(--softspace-highlight-code-scale));
 
 	/*
 	 * Set again here: on the line with the cursor, Obsidian strips the side
 	 * padding and rounding from any code after a visible backtick on that
 	 * line, with a rule that outranks the general highlight rule above
 	 */
-	padding: var(--bento-highlight-code-pad-top) var(--bento-highlight-pad) 0;
+	padding: var(--softspace-highlight-code-pad-top) var(--softspace-highlight-pad) 0;
 	border: none;
-	border-radius: var(--bento-highlight-radius);
+	border-radius: var(--softspace-highlight-radius);
 	background-color: var(--highlight-background);
 }

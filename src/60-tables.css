@@ -12,33 +12,33 @@
  */
 
 body {
-	--bento-table-line: 0.5px;
-	--bento-table-radius: var(--bento-card-radius);
-	--table-border-width: var(--bento-table-line);
-	--table-border-color: var(--bento-code-block-border);
-	--table-header-background: var(--bento-code-block-bg);
-	--table-header-background-hover: var(--bento-code-block-bg);
+	--softspace-table-line: 0.5px;
+	--softspace-table-radius: var(--softspace-card-radius);
+	--table-border-width: var(--softspace-table-line);
+	--table-border-color: var(--softspace-code-block-border);
+	--table-header-background: var(--softspace-code-block-bg);
+	--table-header-background-hover: var(--softspace-code-block-bg);
 	--table-header-weight: var(--font-semibold);
-	--table-header-border-width: var(--bento-table-line);
-	--table-header-border-color: var(--bento-code-block-border);
+	--table-header-border-width: var(--softspace-table-line);
+	--table-header-border-color: var(--softspace-code-block-border);
 }
 
 /* Reading view, and live preview's table editor */
 .markdown-rendered table,
 .markdown-source-view.mod-cm6 .cm-table-widget table {
-	--bento-table-inner-radius: calc(var(--bento-table-radius) - var(--bento-table-line));
+	--softspace-table-inner-radius: calc(var(--softspace-table-radius) - var(--softspace-table-line));
 
-	border: var(--bento-table-line) solid var(--table-border-color);
+	border: var(--softspace-table-line) solid var(--table-border-color);
 	border-collapse: separate;
 	border-spacing: 0;
-	border-radius: var(--bento-table-radius);
+	border-radius: var(--softspace-table-radius);
 }
 
 .markdown-rendered table :is(th, td),
 .markdown-source-view.mod-cm6 .cm-table-widget table :is(th, td) {
 	border: none;
-	border-inline-end: var(--bento-table-line) solid var(--table-border-color);
-	border-block-end: var(--bento-table-line) solid var(--table-border-color);
+	border-inline-end: var(--softspace-table-line) solid var(--table-border-color);
+	border-block-end: var(--softspace-table-line) solid var(--table-border-color);
 }
 
 .markdown-rendered table th,
@@ -65,20 +65,20 @@ body {
 /* Corner cells follow the table's rounded corners */
 .markdown-rendered table > :first-child > tr:first-child > :first-child,
 .markdown-source-view.mod-cm6 .cm-table-widget table > :first-child > tr:first-child > :first-child {
-	border-start-start-radius: var(--bento-table-inner-radius);
+	border-start-start-radius: var(--softspace-table-inner-radius);
 }
 
 .markdown-rendered table > :first-child > tr:first-child > :last-child,
 .markdown-source-view.mod-cm6 .cm-table-widget table > :first-child > tr:first-child > :last-child {
-	border-start-end-radius: var(--bento-table-inner-radius);
+	border-start-end-radius: var(--softspace-table-inner-radius);
 }
 
 .markdown-rendered table > :last-child > tr:last-child > :first-child,
 .markdown-source-view.mod-cm6 .cm-table-widget table > :last-child > tr:last-child > :first-child {
-	border-end-start-radius: var(--bento-table-inner-radius);
+	border-end-start-radius: var(--softspace-table-inner-radius);
 }
 
 .markdown-rendered table > :last-child > tr:last-child > :last-child,
 .markdown-source-view.mod-cm6 .cm-table-widget table > :last-child > tr:last-child > :last-child {
-	border-end-end-radius: var(--bento-table-inner-radius);
+	border-end-end-radius: var(--softspace-table-inner-radius);
 }

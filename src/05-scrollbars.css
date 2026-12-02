@@ -47,9 +47,9 @@ body:not(.is-mobile) ::-webkit-scrollbar-thumb:active {
  * card radius, so the same inset suits their scrollbars too.
  */
 body:not(.is-mobile) .workspace ::-webkit-scrollbar-track:vertical {
-	margin-block: var(--bento-card-radius);
+	margin-block: var(--softspace-card-radius);
 }
 
 body:not(.is-mobile) .workspace ::-webkit-scrollbar-track:horizontal {
-	margin-inline: var(--bento-card-radius);
+	margin-inline: var(--softspace-card-radius);
 }

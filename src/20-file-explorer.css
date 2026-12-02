@@ -13,8 +13,8 @@
  *
  * Obsidian writes each row's left padding and margin as inline !important
  * styles to build the indentation, so the left padding can't be widened from
- * CSS. Instead every label is shifted right by --bento-tree-shift, and the
- * folder icon sits in the gap that opens up, --bento-tree-icon-gap from the label.
+ * CSS. Instead every label is shifted right by --softspace-tree-shift, and the
+ * folder icon sits in the gap that opens up, --softspace-tree-icon-gap from the label.
  */
 body:not(.is-mobile) .nav-files-container {
 	--nav-item-padding: 6px var(--size-4-2) 6px var(--size-4-6);
@@ -32,9 +32,9 @@ body:not(.is-mobile) .nav-files-container {
 
 	/* One step smaller than Obsidian's sidebar text (13px), so rows and the selected card stay compact */
 	--nav-item-size: calc(var(--font-ui-small) - 1px);
-	--bento-tree-icon: 15px;
-	--bento-tree-icon-gap: 10px;
-	--bento-tree-shift: 12px;
+	--softspace-tree-icon: 15px;
+	--softspace-tree-icon-gap: 10px;
+	--softspace-tree-shift: 12px;
 
 	padding-inline: var(--size-4-2);
 }
@@ -44,7 +44,7 @@ body:not(.is-mobile) .nav-files-container .tree-item-self {
 }
 
 body:not(.is-mobile) .nav-files-container .tree-item-inner {
-	margin-inline-start: var(--bento-tree-shift);
+	margin-inline-start: var(--softspace-tree-shift);
 }
 
 /*
@@ -66,8 +66,8 @@ body:not(.is-mobile) .nav-files-container .tree-item-inner {
  * parent line.
  */
 body:not(.is-mobile) .nav-files-container .nav-folder:not(.mod-root) > .tree-item-children {
-	--bento-guide-color: color-mix(in oklch, var(--mono-100) 12%, var(--background-secondary));
-	--bento-guide-overlap: 1px;
+	--softspace-guide-color: color-mix(in oklch, var(--mono-100) 12%, var(--background-secondary));
+	--softspace-guide-overlap: 1px;
 
 	border-inline-start-color: transparent;
 }
@@ -79,20 +79,20 @@ body:not(.is-mobile) .nav-files-container .nav-folder:not(.mod-root) > .tree-ite
 	 *   − the children block's margin, guide border and padding.
 	 * Each level indents by the same amount, so one offset fits every depth.
 	 */
-	--bento-guide-x: round(down, calc(
+	--softspace-guide-x: round(down, calc(
 		var(--size-4-6)
-		+ var(--bento-tree-shift) - var(--bento-tree-icon-gap) - var(--bento-tree-icon) / 2
+		+ var(--softspace-tree-shift) - var(--softspace-tree-icon-gap) - var(--softspace-tree-icon) / 2
 		- var(--nav-item-children-margin-start)
 		- var(--nav-indentation-guide-width)
 		- var(--nav-item-children-padding-start)
 	), 1px);
 
 	/* Where the branch stops: 3px before this row's highlight begins */
-	--bento-branch-end: calc(var(--size-4-6) + var(--bento-tree-shift) - var(--bento-row-lead) - 3px);
+	--softspace-branch-end: calc(var(--size-4-6) + var(--softspace-tree-shift) - var(--softspace-row-lead) - 3px);
 
 	/* The row's vertical middle, where the branch meets it */
-	--bento-branch-mid: 14px;
-	--bento-branch-radius: 6px;
+	--softspace-branch-mid: 14px;
+	--softspace-branch-radius: 6px;
 
 	position: relative;
 }
@@ -101,38 +101,38 @@ body:not(.is-mobile) .nav-files-container .nav-folder:not(.mod-root) > .tree-ite
 body:not(.is-mobile) .nav-files-container .nav-folder:not(.mod-root) > .tree-item-children > .tree-item::after {
 	content: "";
 	position: absolute;
-	inset-inline-start: var(--bento-guide-x);
-	border: 0 solid var(--bento-guide-color);
+	inset-inline-start: var(--softspace-guide-x);
+	border: 0 solid var(--softspace-guide-color);
 	border-inline-start-width: var(--nav-indentation-guide-width);
 	pointer-events: none;
 }
 
 /* Straight line beside the row, overlapping the rows above and below by 1px */
 body:not(.is-mobile) .nav-files-container .nav-folder:not(.mod-root) > .tree-item-children > .tree-item::after {
-	top: calc(var(--bento-guide-overlap) * -1);
-	bottom: calc(var(--bento-guide-overlap) * -1);
+	top: calc(var(--softspace-guide-overlap) * -1);
+	bottom: calc(var(--softspace-guide-overlap) * -1);
 }
 
 body:not(.is-mobile) .nav-files-container .nav-folder:not(.mod-root) > .tree-item-children > .tree-item:last-child::after {
 	bottom: auto;
 
 	/* Down to where the last curve starts, overlapping it by 1px */
-	height: calc(var(--bento-branch-mid) - var(--bento-branch-radius) + var(--bento-guide-overlap) * 2);
+	height: calc(var(--softspace-branch-mid) - var(--softspace-branch-radius) + var(--softspace-guide-overlap) * 2);
 }
 
 /* Branch: a quarter-curve off the line, then a short horizontal into the row */
 body:not(.is-mobile) .nav-files-container .nav-folder:not(.mod-root) > .tree-item-children > .tree-item::before {
-	top: calc(var(--bento-branch-mid) - var(--bento-branch-radius));
-	width: calc(var(--bento-branch-end) - var(--bento-guide-x));
-	height: var(--bento-branch-radius);
+	top: calc(var(--softspace-branch-mid) - var(--softspace-branch-radius));
+	width: calc(var(--softspace-branch-end) - var(--softspace-guide-x));
+	height: var(--softspace-branch-radius);
 	border-block-end-width: var(--nav-indentation-guide-width);
-	border-end-start-radius: var(--bento-branch-radius);
+	border-end-start-radius: var(--softspace-branch-radius);
 }
 
 /* Folder icon replaces the disclosure arrow, in the gap left of the label */
 body:not(.is-mobile) .nav-files-container .nav-folder-title .collapse-icon {
-	margin-inline-start: calc(var(--bento-tree-shift) - var(--bento-tree-icon) - var(--bento-tree-icon-gap));
-	width: var(--bento-tree-icon);
+	margin-inline-start: calc(var(--softspace-tree-shift) - var(--softspace-tree-icon) - var(--softspace-tree-icon-gap));
+	width: var(--softspace-tree-icon);
 	opacity: 1;
 	color: var(--text-faint);
 }
@@ -149,8 +149,8 @@ body:not(.is-mobile) .nav-files-container .nav-folder-title .collapse-icon svg.s
 /* Lucide "folder-open" (expanded) and "folder" (collapsed), drawn as masks so they take currentColor */
 body:not(.is-mobile) .nav-files-container .nav-folder-title .collapse-icon::after {
 	content: "";
-	width: var(--bento-tree-icon);
-	height: var(--bento-tree-icon);
+	width: var(--softspace-tree-icon);
+	height: var(--softspace-tree-icon);
 	background-color: currentcolor;
 
 	/* stylelint-disable-next-line plugin/no-unsupported-browser-features -- mask-image is unprefixed in Chromium 120+ */
@@ -168,17 +168,17 @@ body:not(.is-mobile) .nav-files-container .nav-folder-title .collapse-icon.is-co
  * The lead-in is how far left of the label a row's icon area begins.
  */
 body:not(.is-mobile) .nav-files-container {
-	--bento-row-lead: calc(var(--bento-tree-icon-gap) + var(--bento-tree-icon) + 6px);
+	--softspace-row-lead: calc(var(--softspace-tree-icon-gap) + var(--softspace-tree-icon) + 6px);
 }
 
 body:not(.is-mobile) .nav-files-container .tree-item-self {
 	position: relative;
 	isolation: isolate;
-	anchor-scope: --bento-row-label;
+	anchor-scope: --softspace-row-label;
 }
 
 body:not(.is-mobile) .nav-files-container .tree-item-inner {
-	anchor-name: --bento-row-label;
+	anchor-name: --softspace-row-label;
 }
 
 /*
@@ -191,9 +191,9 @@ body:not(.is-mobile) .nav-files-container .tree-item-inner {
  */
 body:not(.is-mobile) {
 	/* Obsidian's highlight colours, read before the rows' own are cleared below */
-	--bento-row-hover: var(--nav-item-background-hover);
-	--bento-row-active: var(--nav-item-background-active);
-	--bento-row-selected: var(--nav-item-background-selected);
+	--softspace-row-hover: var(--nav-item-background-hover);
+	--softspace-row-active: var(--nav-item-background-active);
+	--softspace-row-selected: var(--nav-item-background-selected);
 }
 
 body:not(.is-mobile) .nav-files-container {
@@ -207,21 +207,21 @@ body:not(.is-mobile) .nav-files-container .tree-item-self::before {
 	position: absolute;
 	z-index: -1;
 	inset-block: 0;
-	inset-inline: calc(anchor(--bento-row-label start) - var(--bento-row-lead)) 0;
+	inset-inline: calc(anchor(--softspace-row-label start) - var(--softspace-row-lead)) 0;
 	border-radius: var(--nav-item-radius);
-	transition: background-color var(--bento-motion);
+	transition: background-color var(--softspace-motion);
 }
 
 body:not(.is-mobile, .is-grabbing) .nav-files-container .tree-item-self.is-clickable:hover::before {
-	background-color: var(--bento-row-hover);
+	background-color: var(--softspace-row-hover);
 }
 
 body:not(.is-mobile) .nav-files-container .tree-item-self.is-selected::before {
-	background-color: var(--bento-row-selected);
+	background-color: var(--softspace-row-selected);
 }
 
 body:not(.is-mobile) .nav-files-container .tree-item-self.is-active::before {
-	background-color: var(--bento-row-active);
+	background-color: var(--softspace-row-active);
 }
 
 /*
@@ -235,15 +235,15 @@ body:not(.is-mobile) .nav-files-container .nav-file-title::after {
 	content: "";
 	position: absolute;
 	inset-block: 0;
-	inset-inline-start: calc(anchor(--bento-row-label start) - var(--bento-tree-icon-gap) - var(--bento-tree-icon));
-	width: var(--bento-tree-icon);
+	inset-inline-start: calc(anchor(--softspace-row-label start) - var(--softspace-tree-icon-gap) - var(--softspace-tree-icon));
+	width: var(--softspace-tree-icon);
 	color: var(--text-faint);
 	background-color: currentcolor;
-	transition: color var(--bento-motion);
+	transition: color var(--softspace-motion);
 
 	/* Lucide "file-text": a page with a folded corner and text lines */
 	/* stylelint-disable-next-line plugin/no-unsupported-browser-features -- mask-image is unprefixed in Chromium 120+ */
-	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M10 9H8'/%3E%3Cpath d='M16 13H8'/%3E%3Cpath d='M16 17H8'/%3E%3C/svg%3E") center / var(--bento-tree-icon) no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M10 9H8'/%3E%3Cpath d='M16 13H8'/%3E%3Cpath d='M16 17H8'/%3E%3C/svg%3E") center / var(--softspace-tree-icon) no-repeat;
 }
 
 body:not(.is-mobile) .nav-files-container .nav-file-title:is(

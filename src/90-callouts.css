@@ -18,31 +18,31 @@ body {
 }
 
 .callout {
-	--bento-callout: var(--callout-color);
+	--softspace-callout: var(--callout-color);
 
-	border: var(--callout-border-width) solid color-mix(in srgb, var(--bento-callout) 45%, var(--background-primary));
+	border: var(--callout-border-width) solid color-mix(in srgb, var(--softspace-callout) 45%, var(--background-primary));
 	border-radius: var(--callout-radius);
-	background-color: color-mix(in srgb, var(--bento-callout) 6%, var(--background-primary));
-	transition: box-shadow var(--bento-motion), border-color var(--bento-motion);
+	background-color: color-mix(in srgb, var(--softspace-callout) 6%, var(--background-primary));
+	transition: box-shadow var(--softspace-motion), border-color var(--softspace-motion);
 }
 
 .callout:hover {
-	border-color: color-mix(in srgb, var(--bento-callout) 65%, var(--background-primary));
+	border-color: color-mix(in srgb, var(--softspace-callout) 65%, var(--background-primary));
 	box-shadow:
-		0 0 0 3px color-mix(in srgb, var(--bento-callout) 20%, transparent),
-		0 6px 22px -6px color-mix(in srgb, var(--bento-callout) 55%, transparent);
+		0 0 0 3px color-mix(in srgb, var(--softspace-callout) 20%, transparent),
+		0 6px 22px -6px color-mix(in srgb, var(--softspace-callout) 55%, transparent);
 }
 
 .callout-title {
-	color: color-mix(in srgb, var(--bento-callout) 40%, var(--text-normal));
+	color: color-mix(in srgb, var(--softspace-callout) 40%, var(--text-normal));
 }
 
 .callout-icon {
-	color: color-mix(in srgb, var(--bento-callout) 85%, var(--text-normal));
+	color: color-mix(in srgb, var(--softspace-callout) 85%, var(--text-normal));
 }
 
 .callout-content {
-	color: color-mix(in srgb, var(--bento-callout) 12%, var(--text-normal));
+	color: color-mix(in srgb, var(--softspace-callout) 12%, var(--text-normal));
 }
 
 /*

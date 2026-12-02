@@ -16,13 +16,13 @@
 
 body:not(.is-mobile) {
 	/* A menu row's height, so its round ends and the menu's corners can be related */
-	--bento-menu-row: 28px;
-	--nav-item-radius: var(--bento-round);
-	--vault-profile-radius: var(--bento-round);
+	--softspace-menu-row: 28px;
+	--nav-item-radius: var(--softspace-round);
+	--vault-profile-radius: var(--softspace-round);
 }
 
 body:not(.is-mobile) :is(.tree-item-self, .menu-item, .suggestion-item, .vertical-tab-nav-item, .workspace-drawer-vault-switcher) {
-	border-radius: var(--bento-round);
+	border-radius: var(--softspace-round);
 
 	/* Plain round ends: macOS gives these squircle corners */
 	corner-shape: round;
@@ -37,42 +37,42 @@ body:not(.is-mobile) :is(.tree-item-self, .menu-item, .suggestion-item, .vertica
  * concentric with the card's corners.
  */
 body:not(.is-mobile) .workspace-split.mod-left-split > .workspace-sidedock-vault-profile {
-	gap: var(--bento-gap);
-	padding: calc(var(--bento-card-radius) - var(--bento-button) / 2);
+	gap: var(--softspace-gap);
+	padding: calc(var(--softspace-card-radius) - var(--softspace-button) / 2);
 }
 
 body:not(.is-mobile) .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher {
-	height: var(--bento-button);
+	height: var(--softspace-button);
 	padding-block: 0;
-	padding-inline: calc(var(--bento-button) / 2 - var(--size-4-1)) var(--size-4-3);
+	padding-inline: calc(var(--softspace-button) / 2 - var(--size-4-1)) var(--size-4-3);
 }
 
 /* ── Menus ─────────────────────────────────────────────────────────────── */
 
 body:not(.is-mobile) .menu-item {
-	min-height: var(--bento-menu-row);
+	min-height: var(--softspace-menu-row);
 	padding-inline: var(--size-4-3);
 }
 
 body:not(.is-mobile) .menu {
-	border-radius: calc(var(--bento-menu-row) / 2 + var(--size-2-3));
+	border-radius: calc(var(--softspace-menu-row) / 2 + var(--size-2-3));
 	corner-shape: round;
 }
 
 /* ── Command palette, quick switcher and other prompts ─────────────────── */
 
 body:not(.is-mobile) .suggestion-item {
-	min-height: var(--bento-button);
+	min-height: var(--softspace-button);
 }
 
 body:not(.is-mobile) .prompt {
-	border-radius: calc(var(--bento-button) / 2 + var(--size-4-3));
+	border-radius: calc(var(--softspace-button) / 2 + var(--size-4-3));
 	corner-shape: round;
 }
 
 /* Autocomplete (links, tags…) in the editor */
 body:not(.is-mobile) .suggestion-container {
-	border-radius: calc(var(--bento-button) / 2 + var(--size-2-3));
+	border-radius: calc(var(--softspace-button) / 2 + var(--size-2-3));
 	corner-shape: round;
 }
 
