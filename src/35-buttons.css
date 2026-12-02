@@ -1,14 +1,15 @@
 /*
  * Icon buttons
  * ---------------------------------------------------------------------------
- * One button shape across the app: every icon button is a circle, with one
- * hover shade for the surface it sits on.
+ * One button shape across the app: every icon button's hover and selected
+ * background is a rounded square, with one hover shade for the surface it
+ * sits on. The corners scale with the button (12px on a 32px button, 9px
+ * on the smaller ones), so every button has the same shape.
  *
- * - Everywhere (the ribbon, the file explorer's toolbar, the note header,
- *   the vault footer, settings…): a circle the height Obsidian already gives
- *   the button, so nothing moves.
- * - On the header row: pill-height circles on the tabs' centre line, a gap
- *   from the cards, like the tabs.
+ * - The chrome (the header row, ribbon, sidebar toolbars, vault footer and
+ *   note header): 32px buttons, the tabs' height, on the tabs' centre line.
+ * - Everywhere else (settings, tab close buttons…): the size Obsidian
+ *   already gives the button, so nothing moves.
  *
  * Hover shade: on the grey frame (ribbon, header row) the inactive tabs'
  * lighter grey, so every hover on the frame matches the pills; on the white
@@ -23,9 +24,9 @@
 
 body:not(.is-mobile) .clickable-icon,
 body:not(.is-mobile) .workspace-tab-header-inner-close-button {
-	/* Equal padding round a square icon: a circle, not a capsule */
+	/* Equal padding round a square icon: a square, not a capsule */
 	padding: var(--size-2-2);
-	border-radius: var(--bento-round);
+	border-radius: var(--bento-button-radius-small);
 
 	/* Plain round corners: macOS gives buttons squircles */
 	corner-shape: round;
@@ -37,6 +38,10 @@ body {
 
 	/* The chrome's buttons: pill height, like the tabs */
 	--bento-button: calc(2 * var(--bento-pill-radius));
+
+	/* Button corners: the same proportion (3/8 of the side) at both sizes */
+	--bento-button-radius: 12px;
+	--bento-button-radius-small: 9px;
 }
 
 /* ── One hover shade per surface ───────────────────────────────────────── */
@@ -65,7 +70,7 @@ body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container-inner {
 body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container .workspace-tab-header {
 	width: var(--bento-button);
 	height: var(--bento-button);
-	border-radius: var(--bento-round);
+	border-radius: var(--bento-button-radius);
 	corner-shape: round;
 	transition: background-color var(--bento-motion);
 }
@@ -96,6 +101,7 @@ body:not(.is-mobile) .sidebar-toggle-button .clickable-icon {
 	width: var(--bento-button);
 	height: var(--bento-button);
 	padding: 0;
+	border-radius: var(--bento-button-radius);
 }
 
 /*
@@ -141,6 +147,7 @@ body:not(.is-mobile) :is(.workspace-ribbon, .nav-buttons-container, .workspace-s
 	width: var(--bento-button);
 	height: var(--bento-button);
 	padding: 0;
+	border-radius: var(--bento-button-radius);
 }
 
 body:not(.is-mobile) :is(.side-dock-actions, .side-dock-settings, .nav-buttons-container, .view-actions, .view-header-nav-buttons, .workspace-drawer-vault-actions) {
@@ -150,6 +157,35 @@ body:not(.is-mobile) :is(.side-dock-actions, .side-dock-settings, .nav-buttons-c
 /* New tab, the tab list and the right toggle: a gap apart, like the tabs */
 body:not(.is-mobile) .mod-root :is(.workspace-tab-header-new-tab, .workspace-tab-header-tab-list) {
 	margin-inline-start: var(--bento-gap);
+}
+
+/* ── Selected buttons ──────────────────────────────────────────────────── */
+
+/*
+ * A selected button (the open sidebar view, a toggled option, a button whose
+ * menu is open) has a blue icon. Its shape, size and background are every
+ * button's.
+ */
+.theme-light {
+	--bento-selected-icon: #3c5db2;
+}
+
+.theme-dark {
+	--bento-selected-icon: color-mix(in srgb, #3c5db2, #fff 40%);
+}
+
+body:not(.is-mobile) :is(.clickable-icon.is-active, .clickable-icon.has-active-menu),
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container .workspace-tab-header:is(.is-active, .has-active-menu) {
+	--icon-color: var(--bento-selected-icon);
+	--icon-color-hover: var(--bento-selected-icon);
+	--icon-color-active: var(--bento-selected-icon);
+	--icon-color-focused: var(--bento-selected-icon);
+
+	color: var(--bento-selected-icon);
+}
+
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container .workspace-tab-header:is(.is-active, .has-active-menu) .workspace-tab-header-inner-icon {
+	color: var(--bento-selected-icon);
 }
 
 /* stylelint-enable no-descending-specificity */
