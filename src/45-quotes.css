@@ -76,7 +76,7 @@ body {
  * by exactly that width, so every line's text starts at the padding,
  * whether the marker is hidden or showing.
  */
-.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote-1 {
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote-1:not(.HyperMD-callout) {
 	--softspace-quote-marker: 0.75em;
 
 	/* stylelint-disable-next-line declaration-no-important -- beats Obsidian's inline style */
@@ -85,13 +85,27 @@ body {
 	text-indent: calc(-1 * var(--softspace-quote-marker)) !important;
 }
 
-.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote-1 > .cm-formatting-quote-1 {
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote-1:not(.HyperMD-callout) > .cm-formatting-quote-1 {
 	display: inline-block;
 	overflow: hidden;
 	width: var(--softspace-quote-marker);
 	text-indent: 0;
 	white-space: pre;
 	vertical-align: top;
+}
+
+/*
+ * A callout being edited: its first line (> [!type] title) lines up with
+ * its body lines, the > hanging out into the padding as on a quote's lines.
+ * The > and its space share one span with the [!type] there, so they can't
+ * be given a fixed width; the indent is their width in the text font
+ * (Google Sans: 0.67em).
+ */
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote-1.HyperMD-callout {
+	/* stylelint-disable-next-line declaration-no-important -- beats Obsidian's inline style */
+	padding-inline-start: var(--softspace-quote-pad-x) !important;
+	/* stylelint-disable-next-line declaration-no-important -- beats Obsidian's inline style */
+	text-indent: -0.67em !important;
 }
 
 /* A quote's first line: the top border and corners */
