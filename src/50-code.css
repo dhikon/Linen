@@ -73,3 +73,58 @@ body {
 	border-radius: var(--code-radius);
 	box-decoration-break: clone;
 }
+
+/*
+ * The code block's corner controls: the copy button (reading view) and the
+ * language label (live preview). Each is inset from the block's top-right
+ * corner by the block's radius less its own, so its rounded corner is
+ * concentric with the block's; Obsidian set them 6px in, nearly touching
+ * the curve. Their hover shape is the theme's small rounded square.
+ */
+.markdown-rendered pre > button.copy-code-button,
+.markdown-source-view.mod-cm6 .code-block-flair {
+	--softspace-code-control-inset: calc(var(--code-radius) - var(--softspace-button-radius-small));
+
+	top: var(--softspace-code-control-inset);
+	inset-inline-end: var(--softspace-code-control-inset);
+	margin: 0;
+	border-radius: var(--softspace-button-radius-small);
+	corner-shape: round;
+}
+
+/* Obsidian places the label with right, which inset-inline-end doesn't replace */
+.markdown-source-view.mod-cm6 .code-block-flair {
+	right: var(--softspace-code-control-inset);
+}
+
+/* An icon button: square, so the hover shape is a square too */
+.markdown-rendered pre > button.copy-code-button {
+	padding: var(--size-2-2);
+}
+
+/*
+ * A code block with no language shows a copy icon in the label's place. The
+ * label is an inline text box, so the icon sat on the text baseline (a little
+ * high) in a box wider than tall. As an icon it's a square button instead,
+ * the same size as the reading view's copy button, with the icon centred.
+ */
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- :has is the only way to tell the icon label from a language name */
+.markdown-source-view.mod-cm6 .code-block-flair:has(> svg),
+.markdown-rendered pre > button.copy-code-button {
+	--icon-size: var(--icon-s);
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: var(--size-2-2);
+	line-height: 0;
+}
+
+.markdown-rendered pre > button.copy-code-button > svg {
+	display: block;
+}
+
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- see above */
+.markdown-source-view.mod-cm6 .code-block-flair:has(> svg) > svg {
+	display: block;
+}

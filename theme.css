@@ -109,6 +109,42 @@ body {
 	--softspace-tab-hover: #2b2b2b;
 }
 
+/*
+ * Royal Blue: the theme's one accent colour, as a scale from lightest (50)
+ * to darkest (950). 600 is the base. Obsidian's accent (links, selections,
+ * checkboxes, focus rings, table selection, accent buttons…) is set to it
+ * below; the theme's own blue parts (tags, selected buttons) take their
+ * shades from the scale. An accent colour chosen in Settings → Appearance
+ * still wins.
+ */
+body {
+	--softspace-blue-50: #f1f4fd;
+	--softspace-blue-100: #dee6fb;
+	--softspace-blue-200: #c5d6f8;
+	--softspace-blue-300: #9dbbf3;
+	--softspace-blue-400: #6e97ec;
+	--softspace-blue-500: #4d73e4;
+	--softspace-blue-600: #4561db;
+	--softspace-blue-700: #2f43c6;
+	--softspace-blue-800: #2c38a1;
+	--softspace-blue-900: #283480;
+	--softspace-blue-950: #1d224e;
+}
+
+/* Light mode: 600, #4561db */
+.theme-light {
+	--accent-h: 229;
+	--accent-s: 68%;
+	--accent-l: 56%;
+}
+
+/* Dark mode: 400, #6e97ec, a step lighter so it reads on the dark background */
+.theme-dark {
+	--accent-h: 221;
+	--accent-s: 77%;
+	--accent-l: 68%;
+}
+
 /* ── src/02-typography.css ── */
 
 /*
@@ -1009,11 +1045,11 @@ body:not(.is-mobile) .mod-root :is(.workspace-tab-header-new-tab, .workspace-tab
  * button's.
  */
 .theme-light {
-	--softspace-selected-icon: #3c5db2;
+	--softspace-selected-icon: var(--softspace-blue-600);
 }
 
 .theme-dark {
-	--softspace-selected-icon: color-mix(in srgb, #3c5db2, #fff 40%);
+	--softspace-selected-icon: var(--softspace-blue-400);
 }
 
 body:not(.is-mobile) :is(.clickable-icon.is-active, .clickable-icon.has-active-menu),
@@ -1322,6 +1358,61 @@ body {
 	box-decoration-break: clone;
 }
 
+/*
+ * The code block's corner controls: the copy button (reading view) and the
+ * language label (live preview). Each is inset from the block's top-right
+ * corner by the block's radius less its own, so its rounded corner is
+ * concentric with the block's; Obsidian set them 6px in, nearly touching
+ * the curve. Their hover shape is the theme's small rounded square.
+ */
+.markdown-rendered pre > button.copy-code-button,
+.markdown-source-view.mod-cm6 .code-block-flair {
+	--softspace-code-control-inset: calc(var(--code-radius) - var(--softspace-button-radius-small));
+
+	top: var(--softspace-code-control-inset);
+	inset-inline-end: var(--softspace-code-control-inset);
+	margin: 0;
+	border-radius: var(--softspace-button-radius-small);
+	corner-shape: round;
+}
+
+/* Obsidian places the label with right, which inset-inline-end doesn't replace */
+.markdown-source-view.mod-cm6 .code-block-flair {
+	right: var(--softspace-code-control-inset);
+}
+
+/* An icon button: square, so the hover shape is a square too */
+.markdown-rendered pre > button.copy-code-button {
+	padding: var(--size-2-2);
+}
+
+/*
+ * A code block with no language shows a copy icon in the label's place. The
+ * label is an inline text box, so the icon sat on the text baseline (a little
+ * high) in a box wider than tall. As an icon it's a square button instead,
+ * the same size as the reading view's copy button, with the icon centred.
+ */
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- :has is the only way to tell the icon label from a language name */
+.markdown-source-view.mod-cm6 .code-block-flair:has(> svg),
+.markdown-rendered pre > button.copy-code-button {
+	--icon-size: var(--icon-s);
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: var(--size-2-2);
+	line-height: 0;
+}
+
+.markdown-rendered pre > button.copy-code-button > svg {
+	display: block;
+}
+
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- see above */
+.markdown-source-view.mod-cm6 .code-block-flair:has(> svg) > svg {
+	display: block;
+}
+
 /* ── src/60-tables.css ── */
 
 /*
@@ -1421,16 +1512,16 @@ body {
  */
 
 .theme-light {
-	--softspace-tag-fill: #bcd2fb;
-	--softspace-tag-text: #173c7a;
-	--softspace-tag-ring: #4270f6;
+	--softspace-tag-fill: var(--softspace-blue-200);
+	--softspace-tag-text: var(--softspace-blue-900);
+	--softspace-tag-ring: var(--softspace-blue-500);
 }
 
 /* Dark mode: the same blues, with the fill and text swapped to light-on-dark; the fill is solid, so no seam shows where live preview's two spans meet */
 .theme-dark {
-	--softspace-tag-fill: color-mix(in srgb, #4270f6 30%, var(--background-primary));
-	--softspace-tag-text: #bcd2fb;
-	--softspace-tag-ring: #4270f6;
+	--softspace-tag-fill: color-mix(in srgb, var(--softspace-blue-500) 30%, var(--background-primary));
+	--softspace-tag-text: var(--softspace-blue-200);
+	--softspace-tag-ring: var(--softspace-blue-500);
 }
 
 /*
