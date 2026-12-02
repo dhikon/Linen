@@ -2,27 +2,30 @@
 
 A calm, soft theme for [Obsidian](https://obsidian.md). Your notes sit on clean white cards over a light grey frame. Corners are round, spacing is even, and nothing is louder than your writing.
 
-![Softspace: a table, coloured highlights and a callout](images/notes.jpg)
+![Softspace: a table, coloured highlights and a callout](images/notes.webp)
 
 ## What it looks like
 
 - **Cards, not lines.** The editor and sidebars are rounded cards. There are no divider lines.
-- **Simple tabs.** The open tab is white and flows into the note below it.
 - **Soft callouts.** Each callout has a light tint of its own colour and a small icon tile.
 - **Clear quotes.** Quotes sit in a rounded box with a blue bar on the left.
 - **Friendly links.** Links to other notes are blue, with a small chain icon.
 - **Easy tables.** Rounded corners, a light header and a thin grid.
 - **Colourful highlights** that stay rounded, even across lines.
 
-![Softspace: callouts and a quote in Reading view](images/callouts-quotes.jpg)
+![Softspace: callouts and a quote in Reading view](images/callouts-quotes.webp)
+
+- **Pill tabs.** Other tabs are soft grey pills. The open tab is white and curves into the note.
+
+![Softspace: pill tabs with the open tab flowing into the note](images/tabs.webp)
 
 - **Tidy file explorer.** Folder and file icons, curved guide lines, and a pill shape for the open note.
 
-![Softspace: the file explorer](images/file-explorer.jpg)
+![Softspace: the file explorer](images/file-explorer.webp)
 
 - **Stacked tabs** look like a neat pile of cards.
 
-![Softspace: stacked tabs as overlapping cards](images/stacked-tabs.jpg)
+![Softspace: stacked tabs as overlapping cards](images/stacked-tabs.webp)
 
 Code blocks, inline code, tags and embedded notes are styled to match.
 
