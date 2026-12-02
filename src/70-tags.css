@@ -1,23 +1,18 @@
 /*
  * Tags
  * ---------------------------------------------------------------------------
- * A light blue pill with dark blue text and a thin blue border on its edge.
- * Obsidian draws the border itself from --tag-border-width and
- * --tag-border-color, in both views (in live preview a tag is two spans, the
- * # and the rest, each bordered on its outer sides only).
+ * A light blue pill with dark blue text, no border.
  */
 
 .theme-light {
 	--softspace-tag-fill: var(--softspace-blue-200);
 	--softspace-tag-text: var(--softspace-blue-900);
-	--softspace-tag-ring: var(--softspace-blue-500);
 }
 
 /* Dark mode: the same blues, with the fill and text swapped to light-on-dark; the fill is solid, so no seam shows where live preview's two spans meet */
 .theme-dark {
 	--softspace-tag-fill: color-mix(in srgb, var(--softspace-blue-500) 30%, var(--background-primary));
 	--softspace-tag-text: var(--softspace-blue-200);
-	--softspace-tag-ring: var(--softspace-blue-500);
 }
 
 /*
@@ -26,13 +21,11 @@
  */
 body {
 	--tag-background: var(--softspace-tag-fill);
-	--tag-background-hover: color-mix(in srgb, var(--softspace-tag-fill), var(--softspace-tag-ring) 15%);
+	--tag-background-hover: color-mix(in srgb, var(--softspace-tag-fill), var(--softspace-blue-500) 15%);
 	--tag-color: var(--softspace-tag-text);
 	--tag-color-hover: var(--softspace-tag-text);
-	--tag-border-width: 1px;
-	--tag-border-color: var(--softspace-tag-ring);
-	--tag-border-color-hover: var(--softspace-tag-ring);
+	--tag-border-width: 0;
 	--tag-radius: 2em;
 	--tag-padding-x: 0.7em;
-	--tag-padding-y: 0.1em;
+	--tag-padding-y: calc(0.1em + 1px);
 }

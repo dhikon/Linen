@@ -1334,6 +1334,133 @@ body {
 	background-color: var(--highlight-background);
 }
 
+/* ── src/45-quotes.css ── */
+
+/*
+ * Quotes
+ * ---------------------------------------------------------------------------
+ * A rounded box with a thin blue border and a thicker bar in the same blue
+ * down its left side, which curves round the box's left corners. A short quote's
+ * box is only as wide as its text; a quote that wraps, or runs to several
+ * lines, takes the note's width. Colours from the Royal Blue scale.
+ *
+ * In reading view a quote is one element. In live preview each line of a
+ * quote is its own line element, so the box is drawn in pieces: every line
+ * has the side borders, the first line the top border and top corners, the
+ * last line the bottom border and bottom corners.
+ */
+
+/* Obsidian's CodeMirror classes (HyperMD-*) aren't kebab-case */
+/* stylelint-disable selector-class-pattern */
+
+/* The first/last line rules set different sides, so their order doesn't matter */
+/* stylelint-disable no-descending-specificity */
+
+.theme-light {
+	--blockquote-border-color: var(--softspace-blue-400);
+	--softspace-quote-border: var(--blockquote-border-color);
+}
+
+.theme-dark {
+	--blockquote-border-color: var(--softspace-blue-400);
+	--softspace-quote-border: var(--blockquote-border-color);
+}
+
+body {
+	--blockquote-border-thickness: 4px;
+	--softspace-quote-radius: 12px;
+	--softspace-quote-pad-y: var(--size-4-2);
+	--softspace-quote-pad-x: var(--size-4-4);
+}
+
+/* ── Reading view ──────────────────────────────────────────────────────── */
+
+.markdown-rendered blockquote {
+	width: fit-content;
+	max-width: 100%;
+	padding: var(--softspace-quote-pad-y) var(--softspace-quote-pad-x);
+	border: 1px solid var(--softspace-quote-border);
+	border-inline-start: var(--blockquote-border-thickness) solid var(--blockquote-border-color);
+	border-radius: var(--softspace-quote-radius);
+}
+
+/* A quote of several lines (line breaks, or more than one paragraph) takes the note's width, as in live preview */
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- :has is the only way to tell a multi-line quote */
+.markdown-rendered blockquote:has(br, > * + *) {
+	width: auto;
+}
+
+/* ── Live preview ──────────────────────────────────────────────────────── */
+
+/* Every line of a quote: the side borders; Obsidian's bar is replaced by the left border */
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote {
+	width: fit-content;
+	max-width: 100%;
+	padding-inline: var(--softspace-quote-pad-x);
+	border-inline: 1px solid var(--softspace-quote-border);
+	border-inline-start: var(--blockquote-border-thickness) solid var(--blockquote-border-color);
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote::before {
+	display: none;
+}
+
+/*
+ * Wrapped lines start where the first line's text does. Obsidian gives each
+ * quote line a hanging indent as an inline style (so only !important
+ * overrides it) sized for its own font, not the width the hidden > marker
+ * actually takes, so a quote's wrapped lines started further in than its
+ * first. The marker gets a fixed width here and hangs out into the padding
+ * by exactly that width, so every line's text starts at the padding,
+ * whether the marker is hidden or showing.
+ */
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote-1 {
+	--softspace-quote-marker: 0.75em;
+
+	/* stylelint-disable-next-line declaration-no-important -- beats Obsidian's inline style */
+	padding-inline-start: var(--softspace-quote-pad-x) !important;
+	/* stylelint-disable-next-line declaration-no-important -- beats Obsidian's inline style */
+	text-indent: calc(-1 * var(--softspace-quote-marker)) !important;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote-1 > .cm-formatting-quote-1 {
+	display: inline-block;
+	overflow: hidden;
+	width: var(--softspace-quote-marker);
+	text-indent: 0;
+	white-space: pre;
+	vertical-align: top;
+}
+
+/* A quote's first line: the top border and corners */
+.markdown-source-view.mod-cm6.is-live-preview .cm-content > .cm-line.HyperMD-quote:first-child,
+.markdown-source-view.mod-cm6.is-live-preview .cm-line:not(.HyperMD-quote) + .cm-line.HyperMD-quote {
+	padding-top: var(--softspace-quote-pad-y);
+	border-top: 1px solid var(--softspace-quote-border);
+	border-start-start-radius: var(--softspace-quote-radius);
+	border-start-end-radius: var(--softspace-quote-radius);
+}
+
+/*
+ * A quote's last line: the bottom border and corners. :has() is the only way
+ * to tell a line from the one after it; it's used for this outline only,
+ * never for anything that moves text.
+ */
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- see above */
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote:not(:has(+ .cm-line.HyperMD-quote)) {
+	padding-bottom: var(--softspace-quote-pad-y);
+	border-bottom: 1px solid var(--softspace-quote-border);
+	border-end-start-radius: var(--softspace-quote-radius);
+	border-end-end-radius: var(--softspace-quote-radius);
+}
+
+/* A quote of several lines is one box the note's width, not a stack of lines of different widths */
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote + .cm-line.HyperMD-quote,
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- see above */
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote:has(+ .cm-line.HyperMD-quote) {
+	width: auto;
+}
+
 /* ── src/50-code.css ── */
 
 /*
@@ -1559,23 +1686,18 @@ body {
 /*
  * Tags
  * ---------------------------------------------------------------------------
- * A light blue pill with dark blue text and a thin blue border on its edge.
- * Obsidian draws the border itself from --tag-border-width and
- * --tag-border-color, in both views (in live preview a tag is two spans, the
- * # and the rest, each bordered on its outer sides only).
+ * A light blue pill with dark blue text, no border.
  */
 
 .theme-light {
 	--softspace-tag-fill: var(--softspace-blue-200);
 	--softspace-tag-text: var(--softspace-blue-900);
-	--softspace-tag-ring: var(--softspace-blue-500);
 }
 
 /* Dark mode: the same blues, with the fill and text swapped to light-on-dark; the fill is solid, so no seam shows where live preview's two spans meet */
 .theme-dark {
 	--softspace-tag-fill: color-mix(in srgb, var(--softspace-blue-500) 30%, var(--background-primary));
 	--softspace-tag-text: var(--softspace-blue-200);
-	--softspace-tag-ring: var(--softspace-blue-500);
 }
 
 /*
@@ -1584,15 +1706,13 @@ body {
  */
 body {
 	--tag-background: var(--softspace-tag-fill);
-	--tag-background-hover: color-mix(in srgb, var(--softspace-tag-fill), var(--softspace-tag-ring) 15%);
+	--tag-background-hover: color-mix(in srgb, var(--softspace-tag-fill), var(--softspace-blue-500) 15%);
 	--tag-color: var(--softspace-tag-text);
 	--tag-color-hover: var(--softspace-tag-text);
-	--tag-border-width: 1px;
-	--tag-border-color: var(--softspace-tag-ring);
-	--tag-border-color-hover: var(--softspace-tag-ring);
+	--tag-border-width: 0;
 	--tag-radius: 2em;
 	--tag-padding-x: 0.7em;
-	--tag-padding-y: 0.1em;
+	--tag-padding-y: calc(0.1em + 1px);
 }
 
 /* ── src/80-images.css ── */
@@ -1676,7 +1796,8 @@ body {
  */
 
 body {
-	--callout-radius: 12px;
+	/* The code blocks' radius */
+	--callout-radius: var(--softspace-card-radius);
 	--callout-border-width: 1.5px;
 	--callout-title-weight: 600;
 }
