@@ -61,3 +61,39 @@ body {
 	--softspace-tab: #242424;
 	--softspace-tab-hover: #2b2b2b;
 }
+
+/*
+ * Royal Blue: the theme's one accent colour, as a scale from lightest (50)
+ * to darkest (950). 600 is the base. Obsidian's accent (links, selections,
+ * checkboxes, focus rings, table selection, accent buttons…) is set to it
+ * below; the theme's own blue parts (tags, selected buttons) take their
+ * shades from the scale. An accent colour chosen in Settings → Appearance
+ * still wins.
+ */
+body {
+	--softspace-blue-50: #f1f4fd;
+	--softspace-blue-100: #dee6fb;
+	--softspace-blue-200: #c5d6f8;
+	--softspace-blue-300: #9dbbf3;
+	--softspace-blue-400: #6e97ec;
+	--softspace-blue-500: #4d73e4;
+	--softspace-blue-600: #4561db;
+	--softspace-blue-700: #2f43c6;
+	--softspace-blue-800: #2c38a1;
+	--softspace-blue-900: #283480;
+	--softspace-blue-950: #1d224e;
+}
+
+/* Light mode: 600, #4561db */
+.theme-light {
+	--accent-h: 229;
+	--accent-s: 68%;
+	--accent-l: 56%;
+}
+
+/* Dark mode: 400, #6e97ec, a step lighter so it reads on the dark background */
+.theme-dark {
+	--accent-h: 221;
+	--accent-s: 77%;
+	--accent-l: 68%;
+}

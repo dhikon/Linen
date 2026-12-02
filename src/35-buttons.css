@@ -167,11 +167,11 @@ body:not(.is-mobile) .mod-root :is(.workspace-tab-header-new-tab, .workspace-tab
  * button's.
  */
 .theme-light {
-	--softspace-selected-icon: #3c5db2;
+	--softspace-selected-icon: var(--softspace-blue-600);
 }
 
 .theme-dark {
-	--softspace-selected-icon: color-mix(in srgb, #3c5db2, #fff 40%);
+	--softspace-selected-icon: var(--softspace-blue-400);
 }
 
 body:not(.is-mobile) :is(.clickable-icon.is-active, .clickable-icon.has-active-menu),

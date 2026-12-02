@@ -8,16 +8,16 @@
  */
 
 .theme-light {
-	--softspace-tag-fill: #bcd2fb;
-	--softspace-tag-text: #173c7a;
-	--softspace-tag-ring: #4270f6;
+	--softspace-tag-fill: var(--softspace-blue-200);
+	--softspace-tag-text: var(--softspace-blue-900);
+	--softspace-tag-ring: var(--softspace-blue-500);
 }
 
 /* Dark mode: the same blues, with the fill and text swapped to light-on-dark; the fill is solid, so no seam shows where live preview's two spans meet */
 .theme-dark {
-	--softspace-tag-fill: color-mix(in srgb, #4270f6 30%, var(--background-primary));
-	--softspace-tag-text: #bcd2fb;
-	--softspace-tag-ring: #4270f6;
+	--softspace-tag-fill: color-mix(in srgb, var(--softspace-blue-500) 30%, var(--background-primary));
+	--softspace-tag-text: var(--softspace-blue-200);
+	--softspace-tag-ring: var(--softspace-blue-500);
 }
 
 /*
