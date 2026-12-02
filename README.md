@@ -1,27 +1,30 @@
 # Softspace
 
-A calm, card-based theme for [Obsidian](https://obsidian.md). The sidebars and the editor sit as rounded white cards on a soft grey frame, tabs are pills that flow into the note below, and every corner, gap and shadow is drawn to one consistent geometry.
+A calm, soft theme for [Obsidian](https://obsidian.md). Your notes sit on clean white cards over a light grey frame. Corners are round, spacing is even, and nothing is louder than your writing.
 
-![Softspace: the file explorer, pill tabs, note links, a highlight with inline code, tags, a quote and callouts](images/overview.png)
+![Softspace: a table, coloured highlights and a callout](images/notes.jpg)
 
-## Highlights
+## What it looks like
 
-- **Cards and a clean frame.** The file explorer, the editor and the right sidebar are rounded cards on a grey frame, with no divider lines.
-- **Clean tabs.** Unselected tabs are pills; the open tab is white and curves into the note below it.
-- **Stacked tabs** read as overlapping cards with rounded edges.
-- **File explorer** with folder and file icons and curved indentation guides.
-- **Callouts** in a soft tint of their own colour, each with a rounded icon tile.
-- **Quotes** in a rounded box with a blue bar that curves round its corners; short quotes fit their text.
-- **Code blocks and inline code** set in JetBrains Mono, with soft grey fills and hairline borders.
-- **Tables** with rounded corners, a light header row and a thin grid.
-- **Tags** as light blue pills.
-- **Note links** in Royal Blue with a chain-link icon.
-- **Highlights** as rounded pills that stay rounded on every line they wrap onto, with inline code inside them lining up exactly.
-- **Embedded notes** as cards with a soft shadow.
+- **Cards, not lines.** The editor and sidebars are rounded cards. There are no divider lines.
+- **Simple tabs.** The open tab is white and flows into the note below it.
+- **Soft callouts.** Each callout has a light tint of its own colour and a small icon tile.
+- **Clear quotes.** Quotes sit in a rounded box with a blue bar on the left.
+- **Friendly links.** Links to other notes are blue, with a small chain icon.
+- **Easy tables.** Rounded corners, a light header and a thin grid.
+- **Colourful highlights** that stay rounded, even across lines.
 
-![Softspace: a table, a long quote, a code block and inline code](images/tables-quotes-code.png)
+![Softspace: callouts and a quote in Reading view](images/callouts-quotes.jpg)
 
-![Softspace: stacked tabs as overlapping cards](images/stacked-tabs.png)
+- **Tidy file explorer.** Folder and file icons, curved guide lines, and a pill shape for the open note.
+
+![Softspace: the file explorer](images/file-explorer.jpg)
+
+- **Stacked tabs** look like a neat pile of cards.
+
+![Softspace: stacked tabs as overlapping cards](images/stacked-tabs.jpg)
+
+Code blocks, inline code, tags and embedded notes are styled to match.
 
 ## Compatibility
 
