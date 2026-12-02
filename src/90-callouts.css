@@ -14,7 +14,7 @@
 body {
 	/* The code blocks' radius */
 	--callout-radius: var(--softspace-card-radius);
-	--callout-border-width: 1.5px;
+	--callout-border-width: 1px;
 	--callout-title-weight: 600;
 }
 

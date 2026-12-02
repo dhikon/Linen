@@ -500,6 +500,14 @@ body:not(.is-mobile) .workspace ::-webkit-scrollbar-track:horizontal {
  */
 body:not(.is-mobile) {
 	--workspace-background-translucent: var(--softspace-frame);
+
+	/*
+	 * Obsidian paints its title bar colour behind the window buttons (the
+	 * ribbon's top corner) and behind the right sidebar toggle, which showed
+	 * as lighter blocks in the frame's top corners
+	 */
+	--titlebar-background: var(--softspace-frame);
+	--titlebar-background-focused: var(--softspace-frame);
 }
 
 body:not(.is-mobile, .is-translucent) :is(.workspace-ribbon.mod-primary, .workspace-split.mod-sidedock, .workspace-split.mod-root, .workspace-tab-header-container, .workspace-sidedock-vault-profile) {
@@ -1929,7 +1937,7 @@ body {
  * Tables
  * ---------------------------------------------------------------------------
  * Rounded corners, a light grey header row (the code block's background) in
- * semi-bold, and a thin grid in the code block's border colour.
+ * medium weight (500), and a thin grid in the code block's border colour.
  *
  * Rounded corners need the table's borders kept separate (with collapsed
  * borders a table can't be rounded), so the grid is drawn once: the table
@@ -1945,7 +1953,7 @@ body {
 	--table-border-color: var(--softspace-code-block-border);
 	--table-header-background: var(--softspace-code-block-bg);
 	--table-header-background-hover: var(--softspace-code-block-bg);
-	--table-header-weight: var(--font-semibold);
+	--table-header-weight: 500;
 	--table-header-border-width: var(--softspace-table-line);
 	--table-header-border-color: var(--softspace-code-block-border);
 }
@@ -2294,7 +2302,7 @@ body {
 body {
 	/* The code blocks' radius */
 	--callout-radius: var(--softspace-card-radius);
-	--callout-border-width: 1.5px;
+	--callout-border-width: 1px;
 	--callout-title-weight: 600;
 }
 
