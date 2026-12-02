@@ -12,3 +12,17 @@ body {
 	--font-text-theme: "Google Sans";
 	--font-monospace-theme: "JetBrains Mono";
 }
+
+/*
+ * Headings: all six levels in semi-bold (600), like the table headers and
+ * callout titles; the levels differ by size. Obsidian's defaults ran from
+ * 700 for H1 down to 600 for H6. The note's title at the top follows H1.
+ */
+body {
+	--h1-weight: var(--font-semibold);
+	--h2-weight: var(--font-semibold);
+	--h3-weight: var(--font-semibold);
+	--h4-weight: var(--font-semibold);
+	--h5-weight: var(--font-semibold);
+	--h6-weight: var(--font-semibold);
+}
