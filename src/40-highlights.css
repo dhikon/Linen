@@ -125,3 +125,5 @@ body {
 	border-radius: var(--linen-highlight-radius);
 	background-color: var(--highlight-background);
 }
+
+/* stylelint-enable no-descending-specificity, selector-class-pattern */

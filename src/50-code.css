@@ -128,3 +128,5 @@ body {
 .markdown-source-view.mod-cm6 .code-block-flair:has(> svg) > svg {
 	display: block;
 }
+
+/* stylelint-enable selector-class-pattern */

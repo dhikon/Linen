@@ -208,3 +208,5 @@ body {
 	width: auto;
 	background-color: var(--linen-callout-edit-fill);
 }
+
+/* stylelint-enable no-descending-specificity, selector-class-pattern */

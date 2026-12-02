@@ -60,3 +60,5 @@ body {
 .markdown-source-view.mod-cm6 .cm-content .image-embed {
 	max-width: 100%;
 }
+
+/* stylelint-enable no-descending-specificity, selector-class-pattern */
