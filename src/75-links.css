@@ -1,0 +1,56 @@
+/*
+ * Links
+ * ---------------------------------------------------------------------------
+ * Links in the Royal Blue scale, a shade deeper than the accent so they
+ * read as text, with their letters spaced a little apart and a soft
+ * underline. Links to other notes start with a chain-link icon.
+ */
+
+/* Obsidian's CodeMirror classes (cm-*) are fine as they are */
+/* stylelint-disable selector-class-pattern */
+
+.theme-light {
+	--link-color: var(--softspace-blue-700);
+	--link-color-hover: var(--softspace-blue-800);
+	--link-unresolved-color: var(--softspace-blue-700);
+	--link-external-color: var(--softspace-blue-700);
+	--link-external-color-hover: var(--softspace-blue-800);
+}
+
+.theme-dark {
+	--link-color: var(--softspace-blue-300);
+	--link-color-hover: var(--softspace-blue-200);
+	--link-unresolved-color: var(--softspace-blue-300);
+	--link-external-color: var(--softspace-blue-300);
+	--link-external-color-hover: var(--softspace-blue-200);
+}
+
+body {
+	--softspace-link-spacing: 0.03em;
+
+	/* Lucide "link": a diagonal chain link */
+	--softspace-link-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71'/%3E%3Cpath d='M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71'/%3E%3C/svg%3E");
+}
+
+.markdown-rendered a:is(.internal-link, .external-link),
+.markdown-source-view.mod-cm6 :is(.cm-hmd-internal-link, .cm-link, .cm-url) .cm-underline {
+	letter-spacing: var(--softspace-link-spacing);
+	/* stylelint-disable-next-line plugin/no-unsupported-browser-features -- supported in Obsidian's Chromium */
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+}
+
+/* The chain icon before a link to a note, in the icons' grey (not underlined: it's its own box) */
+.markdown-rendered a.internal-link::before,
+.markdown-source-view.mod-cm6 .cm-hmd-internal-link .cm-underline::before {
+	content: "";
+	display: inline-block;
+	width: 0.95em;
+	height: 0.95em;
+	margin-inline-end: 0.3em;
+	background-color: var(--icon-color);
+	vertical-align: -0.12em;
+
+	/* stylelint-disable-next-line plugin/no-unsupported-browser-features -- mask is unprefixed in Chromium 120+ */
+	mask: var(--softspace-link-icon) center / contain no-repeat;
+}
