@@ -131,3 +131,10 @@ body:not(.is-mobile) .workspace-leaf-content:is([data-type="outline"], [data-typ
 body:not(.is-mobile) .workspace-leaf-content:is([data-type="outline"], [data-type="tag"]) .tree-item-self.is-active::before {
 	background-color: var(--linen-row-active);
 }
+
+/* Older engines without per-row anchors: the pill covers the whole row. */
+@supports not (anchor-scope: --linen-pane-row-label) {
+	body:not(.is-mobile) .workspace-leaf-content:is([data-type="outline"], [data-type="tag"]) .tree-item-self::before {
+		inset-inline: 0;
+	}
+}

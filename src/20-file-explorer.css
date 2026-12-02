@@ -266,6 +266,22 @@ body:not(.is-mobile) .nav-files-container .nav-file-title:is(:hover, .is-active)
 }
 
 /*
+ * Older engines (Chromium before 131, from older Obsidian installers) can't
+ * anchor to each row's label. There the highlight covers the whole row, as in
+ * Obsidian's own theme, and the extra file icons are left out rather than
+ * drawn in the wrong place.
+ */
+@supports not (anchor-scope: --linen-row-label) {
+	body:not(.is-mobile) .nav-files-container .tree-item-self::before {
+		inset-inline: 0;
+	}
+
+	body:not(.is-mobile) .nav-files-container .nav-file-title::after {
+		display: none;
+	}
+}
+
+/*
  * Focus ring (after clicking a row, or moving through the list with the
  * keyboard): Obsidian outlines the row's full width, so it's moved onto the
  * highlight above and hugs the same shape. Same colours as Obsidian's.
