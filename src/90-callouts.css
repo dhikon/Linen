@@ -55,7 +55,7 @@ body {
 }
 
 .callout-content {
-	margin-inline-start: calc(var(--icon-size) + var(--size-4-1));
+	margin-inline-start: calc(var(--softspace-callout-tile) + var(--softspace-callout-gap));
 }
 
 .callout-content > :first-child {
@@ -81,4 +81,37 @@ body {
 	overflow: visible;
 	border-radius: var(--callout-radius);
 	box-shadow: none;
+}
+
+/*
+ * The icon sits on a small rounded tile in a deeper tint of the callout's
+ * colour, with a hairline border, a gap before the title, and the title
+ * centred on it. The tile is the buttons' size. The callout has even
+ * padding, so the tile sits the same distance from the callout's top and
+ * left edges, and its corners are concentric with the callout's: its radius
+ * is the callout's less that padding.
+ */
+body {
+	--softspace-callout-tile: var(--softspace-button);
+	--softspace-callout-gap: var(--size-4-3);
+	--softspace-callout-pad: var(--size-4-3);
+	--callout-padding: var(--softspace-callout-pad);
+}
+
+.callout-title {
+	align-items: center;
+	gap: var(--softspace-callout-gap);
+}
+
+.callout-icon {
+	display: flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	width: var(--softspace-callout-tile);
+	height: var(--softspace-callout-tile);
+	border: 1px solid color-mix(in srgb, var(--softspace-callout) 25%, var(--background-primary));
+	border-radius: calc(var(--callout-radius) - var(--softspace-callout-pad));
+	background-color: color-mix(in srgb, var(--softspace-callout) 12%, var(--background-primary));
+	corner-shape: round;
 }
