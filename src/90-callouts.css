@@ -12,7 +12,8 @@
  */
 
 body {
-	--callout-radius: 12px;
+	/* The code blocks' radius */
+	--callout-radius: var(--softspace-card-radius);
 	--callout-border-width: 1.5px;
 	--callout-title-weight: 600;
 }
