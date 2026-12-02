@@ -17,6 +17,14 @@
  */
 body:not(.is-mobile) {
 	--workspace-background-translucent: var(--softspace-frame);
+
+	/*
+	 * Obsidian paints its title bar colour behind the window buttons (the
+	 * ribbon's top corner) and behind the right sidebar toggle, which showed
+	 * as lighter blocks in the frame's top corners
+	 */
+	--titlebar-background: var(--softspace-frame);
+	--titlebar-background-focused: var(--softspace-frame);
 }
 
 body:not(.is-mobile, .is-translucent) :is(.workspace-ribbon.mod-primary, .workspace-split.mod-sidedock, .workspace-split.mod-root, .workspace-tab-header-container, .workspace-sidedock-vault-profile) {
