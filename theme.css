@@ -1150,6 +1150,60 @@ body:not(.is-mobile) .suggestion-container {
 
 /* stylelint-enable no-descending-specificity */
 
+/* ── Outline and tags panes ────────────────────────────────────────────── */
+
+/*
+ * Obsidian stretches every row back to the pane's left edge, so a row's pill
+ * covered the indentation guides of the levels above it. Here the pill is
+ * drawn as the row's ::before, starting at the row's own level: just before
+ * its collapse arrow, or for a row without one, a little before its text,
+ * so it clears the guide line it hangs from. The row's text is the anchor.
+ */
+body:not(.is-mobile) .workspace-leaf-content:is([data-type="outline"], [data-type="tag"]) {
+	--nav-item-background-hover: transparent;
+	--nav-item-background-active: transparent;
+	--nav-item-background-selected: transparent;
+}
+
+body:not(.is-mobile) .workspace-leaf-content:is([data-type="outline"], [data-type="tag"]) .tree-item-self {
+	/* From the text to the pill's start: the arrow sits 20px before the text */
+	--softspace-row-lead: 16px;
+
+	position: relative;
+	isolation: isolate;
+	anchor-scope: --softspace-pane-row-label;
+}
+
+body:not(.is-mobile) .workspace-leaf-content:is([data-type="outline"], [data-type="tag"]) .tree-item-self.mod-collapsible {
+	--softspace-row-lead: 24px;
+}
+
+body:not(.is-mobile) .workspace-leaf-content:is([data-type="outline"], [data-type="tag"]) .tree-item-self > .tree-item-inner {
+	anchor-name: --softspace-pane-row-label;
+}
+
+body:not(.is-mobile) .workspace-leaf-content:is([data-type="outline"], [data-type="tag"]) .tree-item-self::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset-block: 0;
+	inset-inline: calc(anchor(--softspace-pane-row-label start) - var(--softspace-row-lead)) 0;
+	border-radius: var(--softspace-round);
+	transition: background-color var(--softspace-motion);
+}
+
+body:not(.is-mobile, .is-grabbing) .workspace-leaf-content:is([data-type="outline"], [data-type="tag"]) .tree-item-self.is-clickable:hover::before {
+	background-color: var(--softspace-row-hover);
+}
+
+body:not(.is-mobile) .workspace-leaf-content:is([data-type="outline"], [data-type="tag"]) .tree-item-self.is-selected::before {
+	background-color: var(--softspace-row-selected);
+}
+
+body:not(.is-mobile) .workspace-leaf-content:is([data-type="outline"], [data-type="tag"]) .tree-item-self.is-active::before {
+	background-color: var(--softspace-row-active);
+}
+
 /* ── src/40-highlights.css ── */
 
 /*
