@@ -42,7 +42,7 @@ Linen is designed for Obsidian on **macOS**, and has been built and tested on ma
 
 Once Linen is listed in the community directory: in Obsidian, open **Settings → Appearance → Themes → Manage**, search for **Linen**, then select **Install and use**.
 
-To install it by hand, download `manifest.json` and `theme.css` from the [latest release](https://github.com/dhikonda-ramakrishna/Linen/releases/latest) into a folder named `Linen` inside your vault's `.obsidian/themes/` folder, then choose Linen in **Settings → Appearance → Themes**.
+To install it by hand, download `manifest.json` and `theme.css` from the [latest release](https://github.com/dhikon/Linen/releases/latest) into a folder named `Linen` inside your vault's `.obsidian/themes/` folder, then choose Linen in **Settings → Appearance → Themes**.
 
 ## Privacy
 
