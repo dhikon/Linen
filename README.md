@@ -2,19 +2,13 @@
 
 A calm, soft theme for [Obsidian](https://obsidian.md). Your notes sit on clean white cards over a light grey frame. Corners are round, spacing is even, and nothing is louder than your writing.
 
-![Softspace: a table, coloured highlights and a callout](images/notes.webp)
+![Softspace in light and dark mode](images/overview.webp)
+
+Softspace comes in light and dark.
 
 ## What it looks like
 
 - **Cards, not lines.** The editor and sidebars are rounded cards. There are no divider lines.
-- **Soft callouts.** Each callout has a light tint of its own colour and a small icon tile.
-- **Clear quotes.** Quotes sit in a rounded box with a blue bar on the left.
-- **Friendly links.** Links to other notes are blue, with a small chain icon.
-- **Easy tables.** Rounded corners, a light header and a thin grid.
-- **Colourful highlights** that stay rounded, even across lines.
-
-![Softspace: callouts and a quote in Reading view](images/callouts-quotes.webp)
-
 - **Pill tabs.** Other tabs are soft grey pills. The open tab is white and curves into the note.
 
 ![Softspace: pill tabs with the open tab flowing into the note](images/tabs.webp)
@@ -26,6 +20,17 @@ A calm, soft theme for [Obsidian](https://obsidian.md). Your notes sit on clean 
 - **Stacked tabs** look like a neat pile of cards.
 
 ![Softspace: stacked tabs as overlapping cards](images/stacked-tabs.webp)
+
+- **Easy tables.** Rounded corners, a light header and a thin grid.
+- **Colourful highlights** that stay rounded, even across lines.
+
+![Softspace: a table, coloured highlights and a callout](images/notes.webp)
+
+- **Soft callouts.** Each callout has a light tint of its own colour and a small icon tile.
+- **Clear quotes.** Quotes sit in a rounded box with a blue bar on the left.
+- **Friendly links.** Links to other notes are blue, with a small chain icon.
+
+![Softspace: callouts and a quote in Reading view](images/callouts-quotes.webp)
 
 Code blocks, inline code, tags and embedded notes are styled to match.
 
