@@ -1,5 +1,8 @@
 # Linen
 
+> [!NOTE]
+> I'm actively working on Linen, and there's more coming. My goal is to make it so beautiful that you won't have to waste time hunting for themes anymore 🙂
+
 A calm, soft theme for [Obsidian](https://obsidian.md). Your notes sit on clean white cards over a light grey frame. Corners are round, spacing is even, and nothing is louder than your writing.
 
 ![Linen in light and dark mode](images/overview.webp)
