@@ -1,0 +1,423 @@
+/*
+ * Canvas
+ * ---------------------------------------------------------------------------
+ * A canvas is a page of the same pieces as a note: its cards are content
+ * blocks, with the callouts' and embeds' radius, a hairline border and a
+ * soft shadow tinted from the text colour, so they sit just above the
+ * dotted page. Coloured cards and groups are tinted like callouts (a light
+ * wash of their colour, a softer border and a title in a deeper shade);
+ * groups are areas, with a dashed border and a small pill for their name.
+ *
+ * Inside the cards the writing is set for small cards: smaller headings,
+ * body text in the muted colour, and a note shown from its first line of
+ * content (without its inline title and properties). An image sits inside
+ * its card with a margin round it, its file name written under it.
+ *
+ * A selected card gets a 2px accent outline and a square handle at each
+ * corner. Arrows are thin, and their labels are small outlined pills.
+ *
+ * The controls (top right) are one panel, its sections divided by short
+ * lines; the toolbar for adding cards (bottom), the menu over a selection
+ * and its colour picker are the same kind of floating surface: white, a
+ * hairline, a soft shadow. Each one's corners are concentric with the
+ * buttons or swatches inside it: its radius is theirs plus the padding.
+ *
+ * Sizes inside the canvas are in canvas units, so they scale with the zoom
+ * like the cards themselves; outlines, handles, arrows and labels are
+ * multiplied by Obsidian's --zoom-multiplier so they keep their size on
+ * screen when zoomed out.
+ */
+
+/* These rules restyle the canvas only, unrelated to earlier files' rules on shared classes */
+/* stylelint-disable no-descending-specificity */
+
+body:not(.is-mobile) {
+	--linen-canvas-radius: var(--linen-card-radius);
+
+	/* Floating surfaces: the controls, toolbar and menus */
+	--linen-canvas-float-border: var(--linen-code-block-border);
+	--linen-canvas-pad: var(--size-2-2);
+
+	/* An image's margin inside its card, and the line under it for its name */
+	--linen-canvas-media-pad: var(--size-4-2);
+	--linen-canvas-caption: calc(var(--font-ui-small) * var(--line-height-tight));
+}
+
+.theme-light {
+	--linen-canvas-shadow:
+		0 1px 2px color-mix(in srgb, var(--text-normal) 4%, transparent),
+		0 8px 24px -10px color-mix(in srgb, var(--text-normal) 14%, transparent);
+	--linen-canvas-shadow-lifted:
+		0 2px 4px color-mix(in srgb, var(--text-normal) 5%, transparent),
+		0 18px 40px -12px color-mix(in srgb, var(--text-normal) 24%, transparent);
+}
+
+.theme-dark {
+	--linen-canvas-shadow:
+		0 1px 2px rgb(0 0 0 / 30%),
+		0 8px 24px -10px rgb(0 0 0 / 55%);
+	--linen-canvas-shadow-lifted:
+		0 2px 4px rgb(0 0 0 / 35%),
+		0 18px 40px -12px rgb(0 0 0 / 70%);
+}
+
+/*
+ * Obsidian's shadows for a resting card, a dragged one and the selection.
+ * The selection is a second pixel round the card's own 1px border, in the
+ * accent (or the card's own colour), so the outline is 2px.
+ */
+body:not(.is-mobile) .canvas-wrapper {
+	--linen-canvas-px: calc(1px * var(--zoom-multiplier));
+	--shadow-stationary: var(--linen-canvas-shadow);
+	--shadow-drag: var(--linen-canvas-shadow-lifted);
+	--shadow-border-accent: 0 0 0 var(--linen-canvas-px) var(--color-accent);
+}
+
+body:not(.is-mobile) .canvas-node {
+	--linen-canvas-tint-border: color-mix(in srgb, var(--canvas-color) 45%, var(--background-primary));
+	--shadow-border-themed: 0 0 0 var(--linen-canvas-px) var(--canvas-color);
+}
+
+/* ── Cards ─────────────────────────────────────────────────────────────── */
+
+body:not(.is-mobile) .canvas-node-container {
+	border-radius: var(--linen-canvas-radius);
+	corner-shape: round;
+}
+
+/* An uncoloured card's border: the hairline round code blocks and embeds */
+body:not(.is-mobile) .canvas-node:not(.is-themed) .canvas-node-container {
+	border-color: var(--linen-embed-border);
+}
+
+/* A coloured card: the callouts' wash and border */
+body:not(.is-mobile) .canvas-node.is-themed .canvas-node-container {
+	border-color: var(--linen-canvas-tint-border);
+	box-shadow: var(--shadow-stationary);
+}
+
+body:not(.is-mobile) .canvas-node.is-themed .canvas-node-content {
+	background-color: color-mix(in srgb, var(--canvas-color) 6%, var(--background-primary));
+}
+
+/* Selected: the border in the accent (or the card's colour), doubled by the shadow above */
+body:not(.is-mobile) .canvas-node:is(.is-selected, .is-focused):not(.is-themed) .canvas-node-container {
+	border-color: var(--color-accent);
+}
+
+body:not(.is-mobile) .canvas-node:is(.is-selected, .is-focused).is-themed .canvas-node-container {
+	border-color: var(--canvas-color);
+	box-shadow: var(--shadow-stationary), var(--shadow-border-themed);
+}
+
+body:not(.is-mobile) .canvas-node:is(.is-selected, .is-focused).is-themed.is-dragging .canvas-node-container {
+	box-shadow: var(--shadow-drag), var(--shadow-border-themed);
+}
+
+/*
+ * A selected card's corner handles: small rounded squares centred on its
+ * corners, an accent square with a smaller card-coloured one on it. Each
+ * layer is one box over the card, masked to four squares at its corners.
+ * (Obsidian's own resize handles only appear while the pointer is over the
+ * card, so these are drawn on the card itself.)
+ */
+body:not(.is-mobile) .canvas-node {
+	--linen-canvas-handle: calc(9px * var(--zoom-multiplier));
+	--linen-canvas-handle-stroke: calc(1.5px * var(--zoom-multiplier));
+	--linen-canvas-handle-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect width='10' height='10' rx='2.5'/%3E%3C/svg%3E");
+}
+
+body:not(.is-mobile) .canvas-node:is(.is-selected, .is-focused)::before,
+body:not(.is-mobile) .canvas-node:is(.is-selected, .is-focused)::after {
+	--linen-canvas-square: var(--linen-canvas-handle);
+
+	content: "";
+	position: absolute;
+	inset: calc(var(--linen-canvas-square) / -2);
+	z-index: 1;
+	pointer-events: none;
+	background-color: var(--color-accent);
+	mask-image: var(--linen-canvas-handle-shape), var(--linen-canvas-handle-shape), var(--linen-canvas-handle-shape), var(--linen-canvas-handle-shape);
+	mask-position: left top, right top, left bottom, right bottom;
+	mask-size: var(--linen-canvas-square) var(--linen-canvas-square);
+	mask-repeat: no-repeat;
+}
+
+body:not(.is-mobile) .canvas-node:is(.is-selected, .is-focused)::after {
+	--linen-canvas-square: calc(var(--linen-canvas-handle) - 2 * var(--linen-canvas-handle-stroke));
+
+	background-color: var(--canvas-background);
+}
+
+body:not(.is-mobile) .canvas-node:is(.is-selected, .is-focused).is-themed::before {
+	background-color: var(--canvas-color);
+}
+
+/* ── Writing inside cards ──────────────────────────────────────────────── */
+
+/* A note's card starts at its content: its inline title and properties are the file's, not the card's */
+body:not(.is-mobile) .canvas-node-content.markdown-embed .mod-header {
+	display: none;
+}
+
+/* Headings sized for a card, and the body in the muted colour */
+body:not(.is-mobile) .canvas-node-content.markdown-embed .markdown-rendered {
+	--h1-size: 1.35em;
+	--h2-size: 1.2em;
+	--h3-size: 1.1em;
+	--h4-size: 1em;
+	--h5-size: 1em;
+	--h6-size: 1em;
+}
+
+body:not(.is-mobile) .canvas-node-content.markdown-embed .markdown-rendered :is(p, li) {
+	color: var(--text-muted);
+}
+
+/* A coloured card's headings: a deeper shade of its colour, like a callout's title */
+body:not(.is-mobile) .canvas-node.is-themed .canvas-node-content.markdown-embed .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+	color: color-mix(in srgb, var(--canvas-color) 45%, var(--text-normal));
+}
+
+/*
+ * An image: inset in its card by a margin, with corners concentric with
+ * the card's, and its file name (Obsidian's label above the card) moved
+ * inside, under the image
+ */
+body:not(.is-mobile) .canvas-node-content.image-embed {
+	padding: var(--linen-canvas-media-pad) var(--linen-canvas-media-pad) calc(2 * var(--linen-canvas-media-pad) + var(--linen-canvas-caption));
+}
+
+body:not(.is-mobile) .canvas-node-content.image-embed img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	border-radius: calc(var(--linen-canvas-radius) - var(--linen-canvas-media-pad));
+	corner-shape: round;
+}
+
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- Obsidian marks an image card only on its content, so the label (outside it) is found through the card; the :has() is anchored to two direct children, so it stays cheap */
+body:not(.is-mobile) .canvas-node:has(> .canvas-node-container > .image-embed) > .canvas-node-label {
+	top: auto;
+	bottom: var(--linen-canvas-media-pad);
+	left: calc(var(--linen-canvas-media-pad) + var(--size-2-2));
+	max-width: calc(100% - 2 * (var(--linen-canvas-media-pad) + var(--size-2-2)));
+	z-index: 1;
+	transform: none;
+	font-size: var(--font-ui-small);
+	line-height: var(--line-height-tight);
+	color: var(--text-muted);
+}
+
+/* ── Groups ────────────────────────────────────────────────────────────── */
+
+/* A group is an area, not a card: a dashed border, no shadow, and a fainter wash */
+body:not(.is-mobile) .canvas-node-group .canvas-node-container,
+body:not(.is-mobile) .canvas-node-group.is-themed .canvas-node-container {
+	border-style: dashed;
+	border-width: calc(1.5px * var(--zoom-multiplier));
+	box-shadow: none;
+}
+
+body:not(.is-mobile) .canvas-node-group.is-themed .canvas-node-container {
+	border-color: color-mix(in srgb, var(--canvas-color) 60%, var(--background-primary));
+}
+
+body:not(.is-mobile) .canvas-node-group:is(.is-selected, .is-focused) .canvas-node-container {
+	border-style: solid;
+	box-shadow: var(--shadow-border-accent);
+}
+
+body:not(.is-mobile) .canvas-node-group:is(.is-selected, .is-focused).is-themed .canvas-node-container {
+	box-shadow: var(--shadow-border-themed);
+}
+
+body:not(.is-mobile) .canvas-node-group .canvas-node-content {
+	background-color: color-mix(in srgb, var(--text-normal) 2%, transparent);
+}
+
+body:not(.is-mobile) .canvas-node-group.is-themed .canvas-node-content {
+	background-color: color-mix(in srgb, var(--canvas-color) 5%, transparent);
+}
+
+/* The group's name: a small pill, tinted like a tag in the group's colour */
+body:not(.is-mobile) .canvas-group-label {
+	top: calc(-1 * var(--size-4-2) * var(--zoom-multiplier));
+	padding: var(--size-4-1) var(--size-4-3);
+	border-radius: var(--linen-round);
+	corner-shape: round;
+	font-size: var(--font-ui-medium);
+	font-weight: var(--font-medium);
+	line-height: var(--line-height-tight);
+	color: var(--text-muted);
+	background-color: var(--linen-tab);
+}
+
+body:not(.is-mobile) .canvas-node-group.is-themed .canvas-group-label:not([contenteditable="true"]),
+body:not(.is-mobile) .canvas-node-group.is-themed .canvas-group-label:not([contenteditable="true"]):is(.mod-foreground-light, .mod-foreground-dark) {
+	color: color-mix(in srgb, var(--canvas-color) 45%, var(--text-normal));
+	background-color: color-mix(in srgb, var(--canvas-color) 18%, var(--background-primary));
+}
+
+/* ── Arrows ────────────────────────────────────────────────────────────── */
+
+/* Thin lines and small heads; a hovered or selected arrow thickens */
+body:not(.is-mobile) .canvas-edges path.canvas-display-path {
+	stroke-width: calc(1.5px * var(--zoom-multiplier));
+}
+
+body:not(.is-mobile) .canvas-edges g.is-focused path.canvas-display-path,
+body:not(.is-mobile) .canvas:not(.is-connecting) .canvas-edges g:hover path.canvas-display-path {
+	stroke-width: calc(3px * var(--zoom-multiplier));
+}
+
+body:not(.is-mobile) .canvas-edges polygon.canvas-path-end {
+	transform: scale(calc(0.75 * var(--zoom-multiplier)));
+}
+
+/*
+ * An arrow's label: a small outlined pill on one line, and a round-cornered
+ * box when it wraps, with corners of half a line plus the padding
+ */
+body:not(.is-mobile) .canvas-path-label {
+	padding: calc(var(--size-2-2) * var(--zoom-multiplier)) calc(var(--size-4-3) * var(--zoom-multiplier));
+	border: var(--linen-canvas-px) solid var(--linen-canvas-float-border);
+	border-radius: calc(var(--line-height-tight) * 0.5em + var(--size-2-2) * var(--zoom-multiplier));
+	corner-shape: round;
+	font-size: calc(var(--font-ui-small) * var(--zoom-multiplier));
+	color: var(--text-muted);
+}
+
+/* ── Floating surfaces ─────────────────────────────────────────────────── */
+
+body:not(.is-mobile) :is(.canvas-controls, .canvas-card-menu, .canvas-menu, .canvas-submenu) {
+	border: 1px solid var(--linen-canvas-float-border);
+	corner-shape: round;
+	background-color: var(--linen-card);
+	box-shadow: var(--linen-canvas-shadow);
+}
+
+/*
+ * The controls (top right): one panel of 32px buttons, its sections (settings;
+ * zoom; undo and redo; help) divided by short lines
+ */
+body:not(.is-mobile) .canvas-controls {
+	gap: 0;
+	padding: var(--linen-canvas-pad);
+	border-radius: calc(var(--linen-button-radius) + var(--linen-canvas-pad));
+}
+
+body:not(.is-mobile) .canvas-control-group {
+	gap: var(--size-2-1);
+	border: none;
+	border-radius: 0;
+	background-color: transparent;
+	box-shadow: none;
+}
+
+body:not(.is-mobile) .canvas-control-group + .canvas-control-group::before {
+	content: "";
+	height: 1px;
+	margin: var(--linen-canvas-pad) var(--size-4-2);
+	background-color: var(--linen-canvas-float-border);
+}
+
+body:not(.is-mobile) .canvas-control-item,
+body:not(.is-mobile) .canvas-control-item:last-child {
+	width: var(--linen-button);
+	height: var(--linen-button);
+	padding: 0;
+	border: none;
+	border-radius: var(--linen-button-radius);
+	corner-shape: round;
+	background-color: transparent;
+	transition: background-color var(--linen-motion), color var(--linen-motion);
+}
+
+body:not(.is-mobile) .canvas-control-item:hover {
+	background-color: var(--background-modifier-hover);
+}
+
+/* The toolbar for adding cards (bottom): 32px buttons with plain icons, a grey square on hover */
+body:not(.is-mobile) .canvas-card-menu {
+	gap: var(--size-2-1);
+	padding: var(--linen-canvas-pad);
+	border-radius: calc(var(--linen-button-radius) + var(--linen-canvas-pad));
+}
+
+body:not(.is-mobile) .canvas-card-menu .canvas-card-menu-button {
+	--icon-size: var(--icon-m);
+	--icon-stroke: var(--icon-m-stroke-width);
+
+	width: var(--linen-button);
+	height: var(--linen-button);
+	padding: 0;
+	border-radius: var(--linen-button-radius);
+	corner-shape: round;
+	transition: background-color var(--linen-motion), color var(--linen-motion);
+}
+
+body:not(.is-mobile) .canvas-card-menu .canvas-card-menu-button:hover {
+	color: var(--text-normal);
+	background-color: var(--background-modifier-hover);
+}
+
+/* Obsidian lifts the icon on hover, to show it can be dragged out; the grey square says that here */
+body:not(.is-mobile) .canvas-card-menu .canvas-card-menu-button.mod-draggable:hover svg {
+	transform: none;
+	filter: none;
+}
+
+body:not(.is-mobile) .canvas-card-menu .canvas-card-menu-button svg,
+body:not(.is-mobile).theme-dark .canvas-card-menu .canvas-card-menu-button svg {
+	fill: none;
+}
+
+body:not(.is-mobile) .canvas-card-menu .canvas-card-menu-divider {
+	margin: var(--size-4-2) var(--size-2-1);
+	background-color: var(--linen-canvas-float-border);
+}
+
+/*
+ * The menu over a selection: round 32px buttons in a pill, so the
+ * pill's ends are concentric with the end buttons
+ */
+body:not(.is-mobile) .canvas-menu {
+	gap: var(--size-2-1);
+	padding: var(--linen-canvas-pad);
+	border-radius: var(--linen-round);
+}
+
+body:not(.is-mobile) .canvas-menu .clickable-icon {
+	width: var(--linen-button);
+	height: var(--linen-button);
+	padding: 0;
+	justify-content: center;
+	border-radius: var(--linen-round);
+}
+
+/* The colour picker: the swatches are circles 2px apart from its padding, so its corners share their centres */
+body:not(.is-mobile) .canvas-submenu {
+	border-radius: calc(12px + 2px + var(--size-4-2));
+}
+
+body:not(.is-mobile) .canvas-color-picker-item {
+	border-color: var(--linen-card);
+}
+
+/* ── Hints and previews ────────────────────────────────────────────────── */
+
+/* The hint on an empty canvas, and a canvas's minimap where it's embedded in a note: the cards' corners */
+body:not(.is-mobile) .canvas-placeholder-message {
+	border-radius: var(--linen-canvas-radius);
+	corner-shape: round;
+}
+
+body:not(.is-mobile) .canvas-minimap rect {
+	rx: var(--linen-canvas-radius);
+}
+
+/* The minimap's coloured cards: a wash, like the cards themselves, not half-strength colour */
+body:not(.is-mobile) .canvas-minimap rect.is-themed {
+	fill-opacity: 0.25;
+}
