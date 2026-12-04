@@ -1,6 +1,6 @@
 # Linen
 
-> I'm actively working on Linen, and there's more coming. My goal is to make it so beautiful that you won't have to waste time hunting for themes anymore 🙂
+> I'm actively working on Linen, and there's more coming.
 
 A calm, soft theme for [Obsidian](https://obsidian.md). Your notes sit on clean white cards over a light grey frame. Corners are round, spacing is even, and nothing is louder than your writing.
 
@@ -42,7 +42,7 @@ Linen is designed for Obsidian on **macOS**, and has been built and tested on ma
 
 ## Installation
 
-Once Linen is listed in the community directory: in Obsidian, open **Settings → Appearance → Themes → Manage**, search for **Linen**, then select **Install and use**.
+In Obsidian, open **Settings → Appearance → Themes → Manage**, search for **Linen**, then select **Install and use**.
 
 To install it by hand, download `manifest.json` and `theme.css` from the [latest release](https://github.com/dhikon/Linen/releases/latest) into a folder named `Linen` inside your vault's `.obsidian/themes/` folder, then choose Linen in **Settings → Appearance → Themes**.
 
@@ -70,6 +70,18 @@ npm run check   # lint, then build theme.css
 npm run dev     # rebuild on every change
 ```
 
+## Support
+
+Linen is free, and I build it in my spare time. If it makes your notes nicer to live in, you can [buy me a coffee](https://buymeacoffee.com/dhikon) ☕. It's never expected, but it's always appreciated, and it helps me keep improving the theme.
+
 ## License
 
-Linen is released under the [MIT License](LICENSE). The bundled fonts and icons keep their own licences, listed under [Credits](#credits).
+Linen is released under the [MIT License](LICENSE). You're free to use, change and share it, as long as the copyright and licence notice stay with the CSS, including in any snippets you take from it. The bundled fonts and icons keep their own licences, listed under [Credits](#credits).
+
+If you publish a fork or build on Linen's code, I'd be grateful if you kept the [buy me a coffee](https://buymeacoffee.com/dhikon) link in your README.
+
+## Disclaimer
+
+Linen is shared as is, without any warranty. I design it for the way I use Obsidian on macOS, so it hasn't been checked against every system, setup or workflow.
+
+Linen restyles large parts of Obsidian's interface. A future Obsidian update may break parts of it until the theme catches up, and it may not play well with other CSS snippets or with plugins that bring their own styling. If something looks wrong, please [open an issue](https://github.com/dhikon/Linen/issues).
