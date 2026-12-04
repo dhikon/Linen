@@ -23,6 +23,9 @@ body {
 	 */
 	--code-border-width: 0.5px;
 	--code-border-color: var(--linen-code-block-border);
+
+	/* Inline code's corners (code blocks set their own below) */
+	--code-radius: 6px;
 }
 
 .theme-light {
@@ -45,6 +48,19 @@ body {
 
 	/* The editor card's corner radius */
 	--code-radius: var(--linen-card-radius);
+}
+
+/*
+ * Room inside a code block: 16px above and below the code, 20px either
+ * side. Live preview draws the block line by line, so only the sides can
+ * be set there; its top and bottom are the fence lines'.
+ */
+.markdown-rendered pre {
+	padding: var(--size-4-4) var(--size-4-5);
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock:not(.HyperMD-list-line) {
+	padding-inline-start: var(--size-4-5);
 }
 
 /*
@@ -78,12 +94,14 @@ body {
  * The code block's corner controls: the copy button (reading view) and the
  * language label (live preview). Each is inset from the block's top-right
  * corner by the block's radius less its own, so its rounded corner is
- * concentric with the block's; Obsidian set them 6px in, nearly touching
- * the curve. Their hover shape is the theme's small rounded square.
+ * concentric with the block's (measured from the block's outer edge, so the
+ * border is taken off: the controls are placed inside it); Obsidian set
+ * them 6px in, nearly touching the curve. Their hover shape is the theme's
+ * small rounded square. The label is 24px tall, its text 6px from its sides.
  */
 .markdown-rendered pre > button.copy-code-button,
 .markdown-source-view.mod-cm6 .code-block-flair {
-	--linen-code-control-inset: calc(var(--code-radius) - var(--linen-button-radius-small));
+	--linen-code-control-inset: calc(var(--code-radius) - var(--code-border-width) - var(--linen-button-radius-small));
 
 	top: var(--linen-code-control-inset);
 	inset-inline-end: var(--linen-code-control-inset);
@@ -95,6 +113,9 @@ body {
 /* Obsidian places the label with right, which inset-inline-end doesn't replace */
 .markdown-source-view.mod-cm6 .code-block-flair {
 	right: var(--linen-code-control-inset);
+
+	/* 24px tall: the label's 18px line, 3px above and below */
+	padding: 3px var(--size-2-3);
 }
 
 /* An icon button: square, so the hover shape is a square too */

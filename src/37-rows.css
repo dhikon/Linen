@@ -41,10 +41,35 @@ body:not(.is-mobile) .workspace-split.mod-left-split > .workspace-sidedock-vault
 	padding: calc(var(--linen-card-radius) - var(--linen-button) / 2);
 }
 
-body:not(.is-mobile) .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher {
+/*
+ * The switcher is a grey pill like an inactive tab, as wide as the vault's
+ * name (Obsidian stretches it across the footer): a 14px up-down chevron,
+ * then the name, and the pill's hover is the tabs' hover. A long name is
+ * cut short with an ellipsis before it reaches the buttons.
+ */
+body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher {
+	flex: 0 1 auto;
+	min-width: 0;
 	height: var(--linen-button);
+	gap: 8px;
 	padding-block: 0;
-	padding-inline: calc(var(--linen-button) / 2 - var(--size-4-1)) var(--size-4-3);
+	padding-inline: 10px 14px;
+	border-radius: var(--linen-pill-radius);
+	background-color: var(--linen-tab);
+	transition: background-color var(--linen-motion);
+
+	/* Obsidian's own rule here gives it squircle corners */
+	corner-shape: round;
+}
+
+body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher:is(:hover, .has-active-menu) {
+	background-color: var(--linen-tab-hover);
+}
+
+body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher-icon {
+	--icon-size: 14px;
+
+	color: var(--text-muted);
 }
 
 /* ── Menus ─────────────────────────────────────────────────────────────── */
@@ -78,32 +103,152 @@ body:not(.is-mobile) .suggestion-container {
 
 /* stylelint-enable no-descending-specificity */
 
+/* ── Right sidebar: pane titles ─────────────────────────────────────── */
+
+/*
+ * Each pane in the right sidebar's card opens with its name (Outline, Tags,
+ * Backlinks…), small and muted, where Obsidian shows a row of centred
+ * buttons. The name is Obsidian's own view title (hidden in sidebars), so it
+ * follows the app's language. Panes that have buttons (outline, tags, all
+ * properties) keep them, on the same row at the right: 24px buttons, the
+ * last one inset from the card's corner by the card's radius less its own,
+ * so their corners are concentric. The title is centred on the buttons and
+ * starts as far into the pane as a tab's title does into its pill.
+ *
+ * The pane becomes a grid: title and buttons, then whatever Obsidian shows
+ * below its buttons (the search filter), then the content. Anything else a
+ * pane puts at the top level runs across the full width below.
+ */
+body:not(.is-mobile) .workspace-split.mod-right-split .workspace-leaf-content {
+	--linen-pane-button: 24px;
+	--linen-pane-button-inset: calc(var(--linen-card-radius) - var(--linen-button-radius-small));
+	--linen-pane-title-size: 16px;
+
+	display: grid;
+	grid-template:
+		"title buttons" auto
+		"content content" minmax(0, 1fr)
+		/ minmax(0, 1fr) auto;
+}
+
+body:not(.is-mobile) .workspace-split.mod-right-split .workspace-leaf-content > * {
+	grid-column: 1 / -1;
+}
+
+body:not(.is-mobile) .workspace-split.mod-right-split .workspace-leaf-content > .nav-header {
+	/* stylelint-disable-next-line plugin/no-unsupported-browser-features -- a plain div; the partial support concerns buttons and other interactive elements */
+	display: contents;
+}
+
+body:not(.is-mobile) .workspace-split.mod-right-split .workspace-leaf-content > .nav-header > .nav-buttons-container {
+	grid-area: buttons;
+	justify-content: flex-end;
+	padding-block: var(--linen-pane-button-inset) 0;
+	padding-inline: var(--size-4-2) var(--linen-pane-button-inset);
+}
+
+body:not(.is-mobile) .workspace-split.mod-right-split .workspace-leaf-content > .nav-header > :not(.nav-buttons-container) {
+	grid-column: 1 / -1;
+}
+
+body:not(.is-mobile) .workspace-split.mod-right-split .nav-buttons-container .clickable-icon {
+	width: var(--linen-pane-button);
+	height: var(--linen-pane-button);
+	border-radius: var(--linen-button-radius-small);
+}
+
+body:not(.is-mobile) .workspace-split.mod-right-split .workspace-leaf-content > .view-header {
+	display: flex;
+	grid-area: title;
+	height: auto;
+	padding-block: calc(var(--linen-pane-button-inset) + (var(--linen-pane-button) - var(--linen-pane-title-size)) / 2) var(--size-4-2);
+	padding-inline: calc(var(--linen-card-radius) - var(--linen-pill-radius) + var(--linen-tab-text-inset)) 0;
+	border: 0;
+	background-color: transparent;
+}
+
+body:not(.is-mobile) .workspace-split.mod-right-split .workspace-leaf-content > .view-header > :not(.view-header-title-container),
+body:not(.is-mobile) .workspace-split.mod-right-split .workspace-leaf-content > .view-header .view-header-title-parent {
+	display: none;
+}
+
+body:not(.is-mobile) .workspace-split.mod-right-split .workspace-leaf-content > .view-header .view-header-title-container {
+	padding: 0;
+	mask-image: none;
+}
+
+body:not(.is-mobile) .workspace-split.mod-right-split .workspace-leaf-content > .view-header .view-header-title {
+	overflow: hidden;
+	padding: 0;
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+	font-weight: var(--font-medium);
+	line-height: var(--linen-pane-title-size);
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	pointer-events: none;
+}
+
+body:not(.is-mobile) .workspace-split.mod-right-split .workspace-leaf-content > .view-content {
+	grid-area: content;
+	height: auto;
+	min-height: 0;
+}
+
 /* ── Outline and tags panes ────────────────────────────────────────────── */
 
 /*
- * Obsidian stretches every row back to the pane's left edge, so a row's pill
- * covered the indentation guides of the levels above it. Here the pill is
- * drawn as the row's ::before, starting at the row's own level: just before
- * its collapse arrow, or for a row without one, a little before its text,
- * so it clears the guide line it hangs from. The row's text is the anchor.
+ * Rows 28px tall and 2px apart, in the interface's small size, 6px in from
+ * the card's sides like the file explorer's. Each row starts with a 14px
+ * arrow 6px in, then the text 6px after it; rows without an arrow keep their
+ * text in line with their siblings'. Each level is indented 24px, with no
+ * guide lines.
+ *
+ * Obsidian stretches every row back to the pane's left edge, so a row's
+ * pill covered the levels above it. Here the pill is drawn as the row's
+ * ::before, starting at the row's own level, just before its arrow. The
+ * row's text is the anchor.
  */
+/* stylelint-disable-next-line no-descending-specificity -- sets the rows' sizes and colours; the pane titles above set its layout */
 body:not(.is-mobile) .workspace-leaf-content:is([data-type="outline"], [data-type="tag"]) {
+	--linen-pane-row: 28px;
+	--linen-pane-arrow: 14px;
+	--linen-pane-arrow-inset: 6px;
+	--linen-pane-row-text: calc(2 * var(--linen-pane-arrow-inset) + var(--linen-pane-arrow));
+	--nav-item-size: var(--font-ui-smaller);
+	--nav-item-padding: 0 var(--size-4-3) 0 var(--linen-pane-row-text);
+	--nav-item-parent-padding: var(--nav-item-padding);
+	--nav-item-margin-bottom: 2px;
+	--nav-item-children-padding-start: 24px;
+	--nav-item-children-margin-start: 0;
+	--nav-indentation-guide-width: 0;
 	--nav-item-background-hover: transparent;
 	--nav-item-background-active: transparent;
 	--nav-item-background-selected: transparent;
 }
 
+/* stylelint-disable-next-line no-descending-specificity -- sets padding; the pane titles above set its grid area */
+body:not(.is-mobile) .workspace-leaf-content:is([data-type="outline"], [data-type="tag"]) > .view-content {
+	padding-block-start: 0;
+	padding-inline: calc(var(--linen-card-radius) - var(--linen-pill-radius));
+}
+
 body:not(.is-mobile) .workspace-leaf-content:is([data-type="outline"], [data-type="tag"]) .tree-item-self {
-	/* From the text to the pill's start: the arrow sits 20px before the text */
-	--linen-row-lead: 16px;
+	/* From the text back to the pill's start: the row's own lead-in */
+	--linen-row-lead: var(--linen-pane-row-text);
 
 	position: relative;
 	isolation: isolate;
+	align-items: center;
+	min-height: var(--linen-pane-row);
 	anchor-scope: --linen-pane-row-label;
 }
 
-body:not(.is-mobile) .workspace-leaf-content:is([data-type="outline"], [data-type="tag"]) .tree-item-self.mod-collapsible {
-	--linen-row-lead: 24px;
+body:not(.is-mobile) .workspace-leaf-content:is([data-type="outline"], [data-type="tag"]) .tree-item-self > .tree-item-icon {
+	--icon-size: var(--linen-pane-arrow);
+
+	width: var(--linen-pane-arrow);
+	margin-inline-start: calc(var(--linen-pane-arrow-inset) - var(--linen-pane-row-text));
 }
 
 body:not(.is-mobile) .workspace-leaf-content:is([data-type="outline"], [data-type="tag"]) .tree-item-self > .tree-item-inner {

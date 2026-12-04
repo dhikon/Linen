@@ -32,6 +32,7 @@ body:not(.is-mobile) .nav-files-container {
 
 	/* One step smaller than Obsidian's sidebar text (13px), so rows and the selected card stay compact */
 	--nav-item-size: calc(var(--font-ui-small) - 1px);
+	--linen-tree-row: 28px;
 	--linen-tree-icon: 15px;
 	--linen-tree-icon-gap: 10px;
 	--linen-tree-shift: 12px;
@@ -39,8 +40,10 @@ body:not(.is-mobile) .nav-files-container {
 	padding-inline: var(--size-4-2);
 }
 
+/* Every row is 28px tall, 2px apart (Obsidian's own rows were 27.6px) */
 body:not(.is-mobile) .nav-files-container .tree-item-self {
 	align-items: center;
+	min-height: var(--linen-tree-row);
 }
 
 body:not(.is-mobile) .nav-files-container .tree-item-inner {
@@ -61,7 +64,9 @@ body:not(.is-mobile) .nav-files-container .tree-item-inner {
  * colour (Obsidian's 12% guide tint pre-mixed with the sidebar colour), and
  * each straight segment overlaps its neighbours by 1px. Overlaps are then
  * invisible and rounding can never open a gap: the result is one seamless line.
- * The line hangs from the centre of the parent folder's icon. The tree's
+ * The line hangs from the centre of the parent folder's icon, starting just
+ * below the icon (so the first child's line reaches up into the folder's
+ * row). The tree's
  * invisible top-level folder (.mod-root) is excluded: top-level items have no
  * parent line.
  */
@@ -91,7 +96,13 @@ body:not(.is-mobile) .nav-files-container .nav-folder:not(.mod-root) > .tree-ite
 	--linen-branch-end: calc(var(--size-4-6) + var(--linen-tree-shift) - var(--linen-row-lead) - 3px);
 
 	/* The row's vertical middle, where the branch meets it */
-	--linen-branch-mid: 14px;
+	--linen-branch-mid: calc(var(--linen-tree-row) / 2);
+
+	/*
+	 * How far the line reaches up from the first child into the folder's row:
+	 * the row gap, then from the folder row's foot up to 1.5px below its icon
+	 */
+	--linen-guide-hang: calc(var(--nav-item-margin-bottom) + (var(--linen-tree-row) - var(--linen-tree-icon)) / 2 - 1.5px);
 	--linen-branch-radius: 6px;
 
 	position: relative;
@@ -118,6 +129,15 @@ body:not(.is-mobile) .nav-files-container .nav-folder:not(.mod-root) > .tree-ite
 
 	/* Down to where the last curve starts, overlapping it by 1px */
 	height: calc(var(--linen-branch-mid) - var(--linen-branch-radius) + var(--linen-guide-overlap) * 2);
+}
+
+/* The first child's line starts up under the folder's icon (Obsidian puts an empty spacer before the first row) */
+body:not(.is-mobile) .nav-files-container .nav-folder:not(.mod-root) > .tree-item-children > .tree-item:nth-child(1 of .tree-item)::after {
+	top: calc(-1 * (var(--linen-guide-overlap) + var(--linen-guide-hang)));
+}
+
+body:not(.is-mobile) .nav-files-container .nav-folder:not(.mod-root) > .tree-item-children > .tree-item:nth-child(1 of .tree-item):last-child::after {
+	height: calc(var(--linen-branch-mid) - var(--linen-branch-radius) + var(--linen-guide-overlap) * 2 + var(--linen-guide-hang));
 }
 
 /* Branch: a quarter-curve off the line, then a short horizontal into the row */

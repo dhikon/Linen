@@ -54,7 +54,7 @@ Linen makes **no network calls**. Its fonts and icons are embedded in `theme.css
 
 Linen bundles these fonts and icons, each under its own licence. Their notices are included at the top of `theme.css`, and the full licence texts are in this repository.
 
-- **Google Sans**: the interface and text font. Copyright 2017 Google, Inc. Licensed under the [SIL Open Font License 1.1](fonts/LICENSE-google-sans.txt).
+- **[Google Sans Flex](https://github.com/googlefonts/googlesans-flex)**: the interface and text font. Copyright 2015 The Google Sans Flex Authors. Licensed under the [SIL Open Font License 1.1](fonts/LICENSE-google-sans-flex.txt).
 - **[JetBrains Mono](https://github.com/JetBrains/JetBrainsMono)**: the code font. Copyright 2020 The JetBrains Mono Project Authors. Licensed under the [SIL Open Font License 1.1](fonts/LICENSE-jetbrains-mono.txt).
 - **[Lucide](https://lucide.dev)**: the file-explorer icons and the note-link icon. Copyright Lucide Icons and Contributors, licensed under the [ISC License](licenses/LICENSE-lucide.txt). The link icon is derived from [Feather](https://feathericons.com), copyright Cole Bemis, licensed under the MIT License (included in the same file).
 

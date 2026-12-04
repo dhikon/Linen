@@ -151,17 +151,47 @@ body:not(.is-mobile) .mod-root .workspace-tab-header:not(.is-active):hover .work
 }
 
 /*
+ * The open tab's outline (dark mode): a hairline round its top and sides,
+ * just inside its edge, that runs on round the foot curves into the card's
+ * own. The tab bar is raised above the card's outline (10-frame.css) so the
+ * open tab, which Obsidian runs 1px down into the card, covers the card's
+ * top hairline beneath it. The border is drawn inside the tab's own box
+ * and its inner box is pulled out over it by the same width, so the title
+ * and close button don't move.
+ */
+/* stylelint-disable-next-line no-descending-specificity -- sets the stacking order only; the rule above sets padding */
+body:not(.is-mobile) .mod-root .workspace-tab-header-container {
+	z-index: 2;
+}
+
+body:not(.is-mobile) .mod-root .workspace-tab-header-container .workspace-tab-header.is-active {
+	border: var(--linen-hairline-width) solid var(--linen-hairline);
+	border-bottom: 0;
+}
+
+body:not(.is-mobile) .mod-root .workspace-tab-header-container .workspace-tab-header.is-active .workspace-tab-header-inner {
+	width: calc(100% + 2 * var(--linen-hairline-width));
+	margin: calc(-1 * var(--linen-hairline-width)) calc(-1 * var(--linen-hairline-width)) 0;
+}
+
+/*
  * The open tab's foot curves. Obsidian draws them with a huge white shadow,
  * which at this radius painted over the tab's own title and close button;
  * here each is a small square just outside the tab's foot, filled white
- * outside a quarter circle centred on the neighbouring pill's round end.
+ * outside a quarter circle centred on the neighbouring pill's round end, so
+ * the grey channel round the pill is one gap wide all the way. The square
+ * starts level with that centre and runs on 1px past the card's top edge,
+ * as the tab does, so the hairline just outside the curve meets the card's
+ * top hairline. It also overlaps the tab's own edge by the hairline's width,
+ * where the tab's side hairline gives way to the curve's.
  */
 body:not(.is-mobile) .mod-root .workspace-tab-header-container .workspace-tab-header.is-active::before,
 body:not(.is-mobile) .mod-root .workspace-tab-header-container .workspace-tab-header.is-active::after {
-	--linen-curve-fill: transparent var(--linen-tab-curve), var(--linen-card) calc(var(--linen-tab-curve) + 0.5px);
+	--linen-curve-line: transparent calc(var(--linen-tab-curve) - 0.125px), var(--linen-hairline) calc(var(--linen-tab-curve) + 0.125px), var(--linen-hairline) calc(var(--linen-tab-curve) + var(--linen-hairline-width) - 0.125px), transparent calc(var(--linen-tab-curve) + var(--linen-hairline-width) + 0.125px);
+	--linen-curve-fill: transparent calc(var(--linen-tab-curve) - 0.125px), var(--linen-card) calc(var(--linen-tab-curve) + 0.125px);
 
-	width: var(--linen-tab-curve);
-	height: var(--linen-tab-curve);
+	width: calc(var(--linen-tab-curve) + var(--linen-hairline-width));
+	height: calc(var(--linen-tab-curve) + 1px);
 	border-radius: 0;
 	box-shadow: none;
 	clip-path: none;
@@ -170,13 +200,17 @@ body:not(.is-mobile) .mod-root .workspace-tab-header-container .workspace-tab-he
 body:not(.is-mobile) .mod-root .workspace-tab-header-container .workspace-tab-header.is-active::before {
 	right: 100%;
 	left: auto;
-	background: radial-gradient(circle at 0 0, var(--linen-curve-fill));
+	background:
+		radial-gradient(circle at 0 0, var(--linen-curve-line)),
+		radial-gradient(circle at 0 0, var(--linen-curve-fill));
 }
 
 body:not(.is-mobile) .mod-root .workspace-tab-header-container .workspace-tab-header.is-active::after {
 	right: auto;
 	left: 100%;
-	background: radial-gradient(circle at 100% 0, var(--linen-curve-fill));
+	background:
+		radial-gradient(circle at 100% 0, var(--linen-curve-line)),
+		radial-gradient(circle at 100% 0, var(--linen-curve-fill));
 }
 
 /* The first tab's left curve would point into the card's edge (see above) */

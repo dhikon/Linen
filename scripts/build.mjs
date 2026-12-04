@@ -21,15 +21,23 @@ const fontDir = join(root, "fonts");
  * JetBrains Mono's ascent and descent are overridden so that inline code's
  * box (its background) has the same top and bottom as the text around it:
  * Obsidian's code is 0.875 of the text size, and at that size these values
- * line its box up with Google Sans's text box (measured in Obsidian). Glyphs
- * don't move; code blocks set their own line height, so they're unaffected.
+ * line its box up with Google Sans Flex's text box (measured in Obsidian;
+ * Flex has the same vertical metrics as Google Sans, for which they were
+ * first measured). Glyphs don't move; code blocks set their own line height,
+ * so they're unaffected.
+ *
+ * Every font is cut down to what the theme uses, to keep theme.css small:
+ * Latin only, and weights 400 to 700 (regular to bold). Google Sans Flex is
+ * one file: its width, roundness and optical size are fixed at the defaults
+ * (optical size at 14, between the 12-13px interface and the 16px text),
+ * and its slant axis makes the italics, so it's declared as an oblique
+ * range: the browser draws italic text by slanting it up to 10 degrees.
  */
 const monoMetrics = { "ascent-override": "110%", "descent-override": "32%", "line-gap-override": "0%" };
 const fonts = [
-	["JetBrains Mono", "jetbrains-mono-latin-wght-normal.woff2", "100 800", "normal", monoMetrics],
-	["JetBrains Mono", "jetbrains-mono-latin-wght-italic.woff2", "100 800", "italic", monoMetrics],
-	["Google Sans", "google-sans-latin-wght-normal.woff2", "400 700", "normal"],
-	["Google Sans", "google-sans-latin-wght-italic.woff2", "400 700", "italic"],
+	["JetBrains Mono", "jetbrains-mono-latin-wght-normal.woff2", "400 700", "normal", monoMetrics],
+	["JetBrains Mono", "jetbrains-mono-latin-wght-italic.woff2", "400 700", "italic", monoMetrics],
+	["Google Sans Flex", "google-sans-flex-latin-wght-slnt.woff2", "400 700", "oblique 0deg 10deg"],
 ];
 
 function fontFaces() {
@@ -49,7 +57,7 @@ function fontFaces() {
  * derived icons) are copied, verbatim, into a comment at the top of it.
  */
 const notices = [
-	["Google Sans (SIL Open Font License 1.1)", "fonts/LICENSE-google-sans.txt"],
+	["Google Sans Flex (SIL Open Font License 1.1)", "fonts/LICENSE-google-sans-flex.txt"],
 	["JetBrains Mono (SIL Open Font License 1.1)", "fonts/LICENSE-jetbrains-mono.txt"],
 	["Lucide icons (ISC License; Feather-derived icons: MIT License)", "licenses/LICENSE-lucide.txt"],
 ];

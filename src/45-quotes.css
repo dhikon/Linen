@@ -110,10 +110,10 @@ body {
  * its body lines, the > hanging out into the padding as on a quote's lines.
  * The > and its space share one span with the [!type] there, so they can't
  * be given a fixed width; the indent is their width in the text font
- * (Google Sans: 0.67em).
+ * (Google Sans Flex: 0.823em, measured in Obsidian).
  */
 .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote-1.HyperMD-callout {
-	--linen-quote-indent: 0.67em;
+	--linen-quote-indent: 0.823em;
 }
 
 /* A quote's first line: the top border and corners */

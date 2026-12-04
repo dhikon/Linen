@@ -66,6 +66,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split::before {
 	inset: var(--header-height) var(--linen-gap) var(--linen-gap) 0;
 	border-radius: var(--linen-card-radius);
 	background-color: var(--linen-card);
+	box-shadow: inset 0 0 0 var(--linen-hairline-width) var(--linen-hairline);
 	pointer-events: none;
 }
 
@@ -126,4 +127,173 @@ body:not(.is-mobile) .mod-root .workspace-leaf-resize-handle:hover,
 body:not(.is-mobile) .mod-root .workspace-leaf-resize-handle.is-active {
 	border-color: transparent;
 	background-color: transparent;
+}
+
+/* ── Hairlines ─────────────────────────────────────────────────────────── */
+
+/*
+ * In dark mode each card is outlined by a hairline just inside its edge (the
+ * left sidebar's is its ::before's inset shadow, above). The editor's and the
+ * right sidebar's cards hold their panes, whose own backgrounds would cover
+ * an inset shadow, so their outline is a separate box laid over the card,
+ * anchored to it: the tab group's ::after. Drawn on the tab group rather
+ * than the card, it stays put while stacked tabs scroll the card sideways.
+ * The tab group is isolated so the tab bar can be raised above the outline,
+ * where the open tab covers it (see 30-tabs.css).
+ */
+body:not(.is-mobile) :is(.mod-root, .mod-right-split) .workspace-tabs {
+	isolation: isolate;
+	anchor-scope: --linen-card;
+}
+
+/* stylelint-disable-next-line no-descending-specificity -- names the card as an anchor; the rules above set its box */
+body:not(.is-mobile) :is(.mod-root, .mod-right-split) .workspace-tabs > .workspace-tab-container {
+	anchor-name: --linen-card;
+}
+
+body:not(.is-mobile) :is(.mod-root, .mod-right-split) .workspace-tabs::after {
+	content: "";
+	position: absolute;
+	z-index: 1;
+	inset: anchor(--linen-card top) anchor(--linen-card right) anchor(--linen-card bottom) anchor(--linen-card left);
+	border: var(--linen-hairline-width) solid var(--linen-hairline);
+	border-radius: var(--linen-card-radius);
+	pointer-events: none;
+}
+
+/* The card's square corner under an open first tab (see 30-tabs.css) */
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- :has is the only way to tell from the card which tab is open */
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-top-left-space):has(> .workspace-tab-header-container .workspace-tab-header.is-active:first-child)::after {
+	border-start-start-radius: 0;
+}
+
+/* ── Status bar ────────────────────────────────────────────────────────── */
+
+/*
+ * The status bar sits in a notch cut into the bottom-right corner of the
+ * window: a frame-coloured box against the window's right and bottom edges,
+ * with its top-left corner rounded, holding a row of button-height items one
+ * gap in from its edges. The cards it cuts into turn their corners down onto
+ * it, each rounded with the notch's radius:
+ *
+ *   - beside the notch, on the card's bottom edge (the bar's ::before);
+ *   - above it, on the right-hand card's right edge (the bar's ::before);
+ *   - where the notch's top edge crosses the gap between the editor and the
+ *     right sidebar, on both cards (the bar's ::after). The bar's width
+ *     follows its contents and the sidebar can be any width, so these are
+ *     anchored to the right sidebar's card, and drawn only while the gap
+ *     lies over the bar.
+ *
+ * Each of these corners is a square filled with the frame's colour outside a
+ * quarter circle centred inside the card, and in dark mode carries the
+ * card's hairline round its curve, joining the cards' own and the notch's.
+ */
+body:not(.is-mobile) {
+	--linen-notch-radius: 14px;
+	--linen-status-row: 28px;
+	--status-bar-background: var(--linen-frame);
+	--status-bar-border-width: 0;
+	--status-bar-radius: var(--linen-notch-radius) 0 0 0;
+}
+
+body:not(.is-mobile) .status-bar {
+	anchor-name: --linen-status;
+	height: calc(var(--linen-status-row) + 2 * var(--linen-gap));
+	padding: var(--linen-gap);
+	gap: 0;
+	corner-shape: round;
+}
+
+/*
+ * The items are button-height rows whose hover shape is concentric with the
+ * notch's corner (its radius less the gap); their text sits 12px apart, as
+ * do the segments within one item (words, characters)
+ */
+body:not(.is-mobile) .status-bar-item {
+	--linen-status-item-pad: 6px;
+
+	height: var(--linen-status-row);
+	padding: 0 var(--linen-status-item-pad);
+	border-radius: calc(var(--linen-notch-radius) - var(--linen-gap));
+	corner-shape: round;
+}
+
+body:not(.is-mobile) .status-bar-item-segment {
+	margin-inline-end: calc(2 * var(--linen-status-item-pad));
+}
+
+body:not(.is-mobile) .status-bar::before,
+body:not(.is-mobile) .status-bar::after {
+	/*
+	 * A card corner, in two layers: the hairline just inside the curve, over
+	 * the card's own colour inside it and the frame's outside. Filling the
+	 * inside too covers the card's straight hairline where the curve runs
+	 * along it, so the two don't double up. The colour steps are blurred by
+	 * an eighth of a pixel each way, enough to smooth the curve without
+	 * thinning the line.
+	 */
+	--linen-ear-line: radial-gradient(circle at var(--linen-ear-at), transparent calc(var(--linen-notch-radius) - var(--linen-hairline-width) - 0.125px), var(--linen-hairline) calc(var(--linen-notch-radius) - var(--linen-hairline-width) + 0.125px), var(--linen-hairline) calc(var(--linen-notch-radius) - 0.125px), transparent calc(var(--linen-notch-radius) + 0.125px));
+	--linen-ear-fill: radial-gradient(circle at var(--linen-ear-at), var(--linen-card) calc(var(--linen-notch-radius) - 0.125px), var(--linen-frame) calc(var(--linen-notch-radius) + 0.125px));
+	--linen-ear-at: 0 0;
+	--linen-ear-size: var(--linen-notch-radius) var(--linen-notch-radius);
+
+	content: "";
+	z-index: -1;
+	pointer-events: none;
+}
+
+/*
+ * One box reaching a notch radius out beyond the bar's top and left edges,
+ * down to the cards' bottom edge: the corners beside and above the notch,
+ * and the hairline round the notch itself (outside its edge, on the cards'
+ * side, so it lines up with theirs)
+ */
+body:not(.is-mobile) .status-bar::before {
+	--linen-notch-line: transparent calc(var(--linen-notch-radius) - 0.125px), var(--linen-hairline) calc(var(--linen-notch-radius) + 0.125px), var(--linen-hairline) calc(var(--linen-notch-radius) + var(--linen-hairline-width) - 0.125px), transparent calc(var(--linen-notch-radius) + var(--linen-hairline-width) + 0.125px);
+
+	position: absolute;
+	inset: calc(-1 * var(--linen-notch-radius)) 0 var(--linen-gap) calc(-1 * var(--linen-notch-radius));
+	background:
+		radial-gradient(circle at 100% 100%, var(--linen-notch-line)) left calc(var(--linen-notch-radius) - var(--linen-hairline-width)) top calc(var(--linen-notch-radius) - var(--linen-hairline-width)) / calc(var(--linen-notch-radius) + var(--linen-hairline-width)) calc(var(--linen-notch-radius) + var(--linen-hairline-width)) no-repeat,
+		linear-gradient(var(--linen-hairline), var(--linen-hairline)) left calc(2 * var(--linen-notch-radius)) top calc(var(--linen-notch-radius) - var(--linen-hairline-width)) / calc(100% - 3 * var(--linen-notch-radius) - var(--linen-gap)) var(--linen-hairline-width) no-repeat,
+		linear-gradient(var(--linen-hairline), var(--linen-hairline)) left calc(var(--linen-notch-radius) - var(--linen-hairline-width)) top calc(2 * var(--linen-notch-radius)) / var(--linen-hairline-width) calc(100% - 3 * var(--linen-notch-radius)) no-repeat,
+		var(--linen-ear-line) left 0 bottom 0 / var(--linen-ear-size) no-repeat,
+		var(--linen-ear-fill) left 0 bottom 0 / var(--linen-ear-size) no-repeat,
+		var(--linen-ear-line) right var(--linen-gap) top 0 / var(--linen-ear-size) no-repeat,
+		var(--linen-ear-fill) right var(--linen-gap) top 0 / var(--linen-ear-size) no-repeat;
+}
+
+/*
+ * The two corners where the notch's top edge crosses the gap between the
+ * editor's card and the right sidebar's, with the frame between them (over
+ * the notch's hairline, which would otherwise cross the gap). Pinned to the
+ * sidebar card's left edge; the box is cut off at the bar's left edge, so
+ * when the gap lies beyond the bar it has no width and nothing is drawn.
+ */
+/* stylelint-disable-next-line no-descending-specificity -- names the card as an anchor; the rules above set its box */
+body:not(.is-mobile) .mod-right-split .workspace-tabs > .workspace-tab-container {
+	anchor-name: --linen-card, --linen-right-card;
+}
+
+body:not(.is-mobile) .status-bar::after {
+	/* The sidebar card's corner: the same curve, centred to its right */
+	--linen-ear-line-end: radial-gradient(circle at 100% 0, transparent calc(var(--linen-notch-radius) - var(--linen-hairline-width) - 0.125px), var(--linen-hairline) calc(var(--linen-notch-radius) - var(--linen-hairline-width) + 0.125px), var(--linen-hairline) calc(var(--linen-notch-radius) - 0.125px), transparent calc(var(--linen-notch-radius) + 0.125px));
+	--linen-ear-fill-end: radial-gradient(circle at 100% 0, var(--linen-card) calc(var(--linen-notch-radius) - 0.125px), var(--linen-frame) calc(var(--linen-notch-radius) + 0.125px));
+
+	position: fixed;
+	inset-block: auto anchor(--linen-status top);
+	inset-inline: max(anchor(--linen-status left), calc(anchor(--linen-right-card left) - var(--linen-gap) - var(--linen-notch-radius))) calc(anchor(--linen-right-card left) - var(--linen-notch-radius));
+	height: var(--linen-notch-radius);
+	background:
+		var(--linen-ear-line) right calc(var(--linen-notch-radius) + var(--linen-gap)) top 0 / var(--linen-ear-size) no-repeat,
+		var(--linen-ear-fill) right calc(var(--linen-notch-radius) + var(--linen-gap)) top 0 / var(--linen-ear-size) no-repeat,
+		var(--linen-ear-line-end) right 0 top 0 / var(--linen-ear-size) no-repeat,
+		var(--linen-ear-fill-end) right 0 top 0 / var(--linen-ear-size) no-repeat,
+		linear-gradient(var(--linen-frame), var(--linen-frame)) right var(--linen-notch-radius) top 0 / var(--linen-gap) 100% no-repeat;
+}
+
+/* With the right sidebar closed there is no gap under the bar */
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- :has is the only way to tell from the bar whether the sidebar is open */
+body:not(.is-mobile):has(.workspace-split.mod-right-split.is-sidedock-collapsed) .status-bar::after {
+	display: none;
 }

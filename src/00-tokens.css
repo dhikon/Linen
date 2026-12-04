@@ -43,6 +43,13 @@ body {
 	--linen-tab-text-inset: 12px;
 	--linen-tab-curve: calc(var(--linen-pill-radius) + var(--linen-tab-gap));
 
+	/*
+	 * Hairlines: in dark mode the cards, the open tab and the status bar's
+	 * notch are outlined by a 1px line, drawn just inside each shape's edge
+	 * (in light mode the white cards on the grey need none)
+	 */
+	--linen-hairline-width: 1px;
+
 	/* Hover and state transitions */
 	--linen-motion: 120ms ease;
 }
@@ -53,6 +60,7 @@ body {
 	--linen-card: #fff;
 	--linen-tab: #eee;
 	--linen-tab-hover: #e7e7e7;
+	--linen-hairline: transparent;
 }
 
 .theme-dark {
@@ -60,6 +68,7 @@ body {
 	--linen-card: var(--background-primary);
 	--linen-tab: #242424;
 	--linen-tab-hover: #2b2b2b;
+	--linen-hairline: rgb(118 118 128 / 12%);
 }
 
 /*

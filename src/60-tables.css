@@ -3,6 +3,8 @@
  * ---------------------------------------------------------------------------
  * Rounded corners, a light grey header row (the code block's background) in
  * medium weight (500), and a thin grid in the code block's border colour.
+ * Cell text is a step smaller than the note's (14px beside 16px), with the
+ * note's own line height, so a table reads as a compact block.
  *
  * Rounded corners need the table's borders kept separate (with collapsed
  * borders a table can't be rounded), so the grid is drawn once: the table
@@ -21,6 +23,8 @@ body {
 	--table-header-weight: 500;
 	--table-header-border-width: var(--linen-table-line);
 	--table-header-border-color: var(--linen-code-block-border);
+	--table-text-size: calc(var(--font-text-size) * 0.875);
+	--table-line-height: var(--line-height-normal);
 }
 
 /* Reading view, and live preview's table editor */
@@ -45,6 +49,22 @@ body {
 .markdown-source-view.mod-cm6 .cm-table-widget table th {
 	background-color: var(--table-header-background);
 	font-weight: var(--table-header-weight);
+}
+
+/*
+ * Room in each cell: 8px above and below the text, 12px either side. In
+ * live preview a cell's text sits in its own wrapper, which takes the room.
+ */
+.markdown-rendered table :is(th, td) {
+	padding: var(--size-4-2) var(--size-4-3);
+}
+
+.markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper {
+	padding: var(--size-4-2) var(--size-4-3);
+}
+
+.markdown-source-view.mod-cm6 .cm-table-widget table :is(th, td) {
+	line-height: var(--table-line-height);
 }
 
 /*
