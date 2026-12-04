@@ -42,10 +42,6 @@ body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container {
 	border-bottom-color: transparent;
 }
 
-body:not(.is-mobile) .mod-sidedock > .workspace-leaf-resize-handle {
-	border-color: transparent;
-}
-
 /* ── Sidebar cards ─────────────────────────────────────────────────────── */
 
 /*
@@ -118,13 +114,14 @@ body:not(.is-mobile) .workspace-split.mod-left-split.is-sidedock-collapsed ~ .wo
 
 /*
  * Split panes: each is its own card, one gap from the next, with no line
- * between them. Obsidian draws the resize handle between split panes as a
- * hairline (and a band on hover); the handle still works, it's just not
- * drawn.
+ * between them. Obsidian draws every resize handle (between split panes,
+ * and on the sidebars' inner edges) as a hairline, a band on hover and an
+ * accent-coloured band while dragging; the gap between the cards already
+ * shows where to drag, so the handles still work but are never drawn.
  */
-body:not(.is-mobile) .mod-root .workspace-leaf-resize-handle,
-body:not(.is-mobile) .mod-root .workspace-leaf-resize-handle:hover,
-body:not(.is-mobile) .mod-root .workspace-leaf-resize-handle.is-active {
+body:not(.is-mobile) .workspace-leaf-resize-handle,
+body:not(.is-mobile) .workspace-leaf-resize-handle:hover,
+body:not(.is-mobile) .workspace-leaf-resize-handle.is-active {
 	border-color: transparent;
 	background-color: transparent;
 }
@@ -172,28 +169,85 @@ body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-top-left-space):has(> .w
 /*
  * The status bar sits in a notch cut into the bottom-right corner of the
  * window: a frame-coloured box against the window's right and bottom edges,
- * with its top-left corner rounded, holding a row of button-height items one
- * gap in from its edges. The cards it cuts into turn their corners down onto
- * it, each rounded with the notch's radius:
+ * holding a row of button-height items one gap in from its edges. The cards
+ * it cuts into turn their corners down onto it.
  *
- *   - beside the notch, on the card's bottom edge (the bar's ::before);
- *   - above it, on the right-hand card's right edge (the bar's ::before);
- *   - where the notch's top edge crosses the gap between the editor and the
- *     right sidebar, on both cards (the bar's ::after). The bar's width
- *     follows its contents and the sidebar can be any width, so these are
- *     anchored to the right sidebar's card, and drawn only while the gap
- *     lies over the bar.
+ * The bar's width follows its contents and the right sidebar can be any
+ * width, so the gap between the editor and the sidebar can land anywhere
+ * along the notch. The notch is drawn by the bar's pseudo-elements and two
+ * spare ones, anchored to the bar and to the sidebar's card, and takes one
+ * of three shapes:
  *
- * Each of these corners is a square filled with the frame's colour outside a
- * quarter circle centred inside the card, and in dark mode carries the
- * card's hairline round its curve, joining the cards' own and the notch's.
+ *   1. The gap lies well before the bar (a clearance or more): the notch is
+ *      the bar's own box, cut into the sidebar's card.
+ *   2. The gap is nearer than that, but still before the bar: the sidebar's
+ *      card lifts off the notch, which reaches back to the gap; the
+ *      editor's card is untouched.
+ *   3. The gap lies under the bar: the notch is the bar's box again, cut
+ *      into both cards, and the editor's part grows from nothing as the gap
+ *      moves on. While it is narrower than two notch radii, its two curves
+ *      (into the notch, and the editor's corner above it) are half its
+ *      width each, an S that starts flat; the editor's corner beside it
+ *      starts as the card's own corner and tightens to the notch's radius.
+ *
+ * Each corner is a box sized from those anchors (square, so its gradients
+ * can size themselves from it): the frame's colour outside a curve, the
+ * card's inside, and in dark mode the card's hairline round the curve,
+ * joining the cards' own. The steps between colours are blurred by an
+ * eighth of a pixel each way, enough to smooth the curve without thinning
+ * the line.
  */
 body:not(.is-mobile) {
 	--linen-notch-radius: 14px;
+	--linen-notch-clearance: calc(3 * var(--linen-notch-radius));
 	--linen-status-row: 28px;
-	--status-bar-background: var(--linen-frame);
+	--status-bar-font-size: 11px;
+	--status-bar-background: transparent;
 	--status-bar-border-width: 0;
 	--status-bar-radius: var(--linen-notch-radius) 0 0 0;
+
+	/*
+	 * The notch's geometry. anchor() measures from the side its property
+	 * sets, so each value is written twice: --linen-notch-l-* in distances
+	 * from the window's left edge, for `left`, and --linen-notch-r-* from its
+	 * right edge, for `right`.
+	 *
+	 *   x0     the bar's left edge
+	 *   card   the sidebar card's left edge (off-screen without one)
+	 *   step   100000px in shape 1, else 0: a clamp() of the distance past
+	 *          the threshold to 0 or 1px, scaled up, so min()/max() can
+	 *          switch on it
+	 *   edge   the notch's left edge
+	 *   cut    how far the notch cuts into the editor's card
+	 */
+	--linen-notch-l-x0: anchor(--linen-status left);
+	--linen-notch-l-card: anchor(--linen-right-card left, 100vw);
+	--linen-notch-l-step: calc(clamp(0px, (var(--linen-notch-l-x0) - var(--linen-notch-l-card) - var(--linen-notch-clearance) + 1px) * 10000, 1px) * 100000);
+	--linen-notch-l-edge: min(var(--linen-notch-l-x0), max(var(--linen-notch-l-card) - var(--linen-gap), var(--linen-notch-l-x0) - 100000px + var(--linen-notch-l-step)));
+	--linen-notch-l-cut: calc(var(--linen-notch-l-card) - var(--linen-gap) - var(--linen-notch-l-edge));
+	--linen-notch-r-x0: anchor(--linen-status left);
+	--linen-notch-r-card: anchor(--linen-right-card left, 0px);
+	--linen-notch-r-step: calc(clamp(0px, (var(--linen-notch-r-card) - var(--linen-notch-r-x0) - var(--linen-notch-clearance) + 1px) * 10000, 1px) * 100000);
+	--linen-notch-r-edge: max(var(--linen-notch-r-x0), min(var(--linen-notch-r-card) + var(--linen-gap), var(--linen-notch-r-x0) + 100000px - var(--linen-notch-r-step)));
+	--linen-notch-r-cut: calc(var(--linen-notch-r-edge) - var(--linen-notch-r-card) - var(--linen-gap));
+
+	/*
+	 * The S's radius (half the cut, up to the notch's; the notch's own in
+	 * shape 1), and the radius of the editor's corner beside the notch (the
+	 * card's own less the cut, down to the notch's)
+	 */
+	--linen-notch-l-s: clamp(0px, var(--linen-notch-l-cut) / 2, var(--linen-notch-radius));
+	--linen-notch-r-s-in: clamp(0px, var(--linen-notch-r-cut) / 2 + var(--linen-notch-r-step), var(--linen-notch-radius));
+	--linen-notch-l-beside: max(var(--linen-notch-radius), var(--linen-card-radius) - var(--linen-notch-l-cut) - var(--linen-notch-l-step));
+
+	/*
+	 * A convex corner: the hairline just inside the curve and the frame
+	 * outside it, clear inside, so the note scrolling under the corner
+	 * isn't covered. The notch's lines are the solid hairline, so where
+	 * they run over the cards' own they don't double up.
+	 */
+	--linen-curve-in: transparent calc(100% - var(--linen-hairline-width) - 0.125px), var(--linen-hairline-solid) calc(100% - var(--linen-hairline-width) + 0.125px), var(--linen-hairline-solid) calc(100% - 0.125px), transparent calc(100% + 0.125px);
+	--linen-curve-fill: transparent calc(100% - 0.125px), var(--linen-frame) calc(100% + 0.125px);
 }
 
 body:not(.is-mobile) .status-bar {
@@ -218,82 +272,114 @@ body:not(.is-mobile) .status-bar-item {
 	corner-shape: round;
 }
 
+/* Icons sized to the 11px text, as the sidebars' are to theirs */
+body:not(.is-mobile) .status-bar-item .svg-icon {
+	--icon-size: 14px;
+	--icon-stroke: 1.75px;
+}
+
 body:not(.is-mobile) .status-bar-item-segment {
 	margin-inline-end: calc(2 * var(--linen-status-item-pad));
 }
 
-body:not(.is-mobile) .status-bar::before,
-body:not(.is-mobile) .status-bar::after {
-	/*
-	 * A card corner, in two layers: the hairline just inside the curve, over
-	 * the card's own colour inside it and the frame's outside. Filling the
-	 * inside too covers the card's straight hairline where the curve runs
-	 * along it, so the two don't double up. The colour steps are blurred by
-	 * an eighth of a pixel each way, enough to smooth the curve without
-	 * thinning the line.
-	 */
-	--linen-ear-line: radial-gradient(circle at var(--linen-ear-at), transparent calc(var(--linen-notch-radius) - var(--linen-hairline-width) - 0.125px), var(--linen-hairline) calc(var(--linen-notch-radius) - var(--linen-hairline-width) + 0.125px), var(--linen-hairline) calc(var(--linen-notch-radius) - 0.125px), transparent calc(var(--linen-notch-radius) + 0.125px));
-	--linen-ear-fill: radial-gradient(circle at var(--linen-ear-at), var(--linen-card) calc(var(--linen-notch-radius) - 0.125px), var(--linen-frame) calc(var(--linen-notch-radius) + 0.125px));
-	--linen-ear-at: 0 0;
-	--linen-ear-size: var(--linen-notch-radius) var(--linen-notch-radius);
-
-	content: "";
-	z-index: -1;
-	pointer-events: none;
-}
-
-/*
- * One box reaching a notch radius out beyond the bar's top and left edges,
- * down to the cards' bottom edge: the corners beside and above the notch,
- * and the hairline round the notch itself (outside its edge, on the cards'
- * side, so it lines up with theirs)
- */
-body:not(.is-mobile) .status-bar::before {
-	--linen-notch-line: transparent calc(var(--linen-notch-radius) - 0.125px), var(--linen-hairline) calc(var(--linen-notch-radius) + 0.125px), var(--linen-hairline) calc(var(--linen-notch-radius) + var(--linen-hairline-width) - 0.125px), transparent calc(var(--linen-notch-radius) + var(--linen-hairline-width) + 0.125px);
-
-	position: absolute;
-	inset: calc(-1 * var(--linen-notch-radius)) 0 var(--linen-gap) calc(-1 * var(--linen-notch-radius));
-	background:
-		radial-gradient(circle at 100% 100%, var(--linen-notch-line)) left calc(var(--linen-notch-radius) - var(--linen-hairline-width)) top calc(var(--linen-notch-radius) - var(--linen-hairline-width)) / calc(var(--linen-notch-radius) + var(--linen-hairline-width)) calc(var(--linen-notch-radius) + var(--linen-hairline-width)) no-repeat,
-		linear-gradient(var(--linen-hairline), var(--linen-hairline)) left calc(2 * var(--linen-notch-radius)) top calc(var(--linen-notch-radius) - var(--linen-hairline-width)) / calc(100% - 3 * var(--linen-notch-radius) - var(--linen-gap)) var(--linen-hairline-width) no-repeat,
-		linear-gradient(var(--linen-hairline), var(--linen-hairline)) left calc(var(--linen-notch-radius) - var(--linen-hairline-width)) top calc(2 * var(--linen-notch-radius)) / var(--linen-hairline-width) calc(100% - 3 * var(--linen-notch-radius)) no-repeat,
-		var(--linen-ear-line) left 0 bottom 0 / var(--linen-ear-size) no-repeat,
-		var(--linen-ear-fill) left 0 bottom 0 / var(--linen-ear-size) no-repeat,
-		var(--linen-ear-line) right var(--linen-gap) top 0 / var(--linen-ear-size) no-repeat,
-		var(--linen-ear-fill) right var(--linen-gap) top 0 / var(--linen-ear-size) no-repeat;
-}
-
-/*
- * The two corners where the notch's top edge crosses the gap between the
- * editor's card and the right sidebar's, with the frame between them (over
- * the notch's hairline, which would otherwise cross the gap). Pinned to the
- * sidebar card's left edge; the box is cut off at the bar's left edge, so
- * when the gap lies beyond the bar it has no width and nothing is drawn.
- */
 /* stylelint-disable-next-line no-descending-specificity -- names the card as an anchor; the rules above set its box */
 body:not(.is-mobile) .mod-right-split .workspace-tabs > .workspace-tab-container {
 	anchor-name: --linen-card, --linen-right-card;
 }
 
-body:not(.is-mobile) .status-bar::after {
-	/* The sidebar card's corner: the same curve, centred to its right */
-	--linen-ear-line-end: radial-gradient(circle at 100% 0, transparent calc(var(--linen-notch-radius) - var(--linen-hairline-width) - 0.125px), var(--linen-hairline) calc(var(--linen-notch-radius) - var(--linen-hairline-width) + 0.125px), var(--linen-hairline) calc(var(--linen-notch-radius) - 0.125px), transparent calc(var(--linen-notch-radius) + 0.125px));
-	--linen-ear-fill-end: radial-gradient(circle at 100% 0, var(--linen-card) calc(var(--linen-notch-radius) - 0.125px), var(--linen-frame) calc(var(--linen-notch-radius) + 0.125px));
-
+body:not(.is-mobile) .status-bar::before,
+body:not(.is-mobile) .status-bar::after,
+body:not(.is-mobile) .app-container::after,
+body:not(.is-mobile)::after {
+	content: "";
 	position: fixed;
-	inset-block: auto anchor(--linen-status top);
-	inset-inline: max(anchor(--linen-status left), calc(anchor(--linen-right-card left) - var(--linen-gap) - var(--linen-notch-radius))) calc(anchor(--linen-right-card left) - var(--linen-notch-radius));
-	height: var(--linen-notch-radius);
+	pointer-events: none;
+}
+
+/*
+ * The notch: its frame-coloured box down to the cards' bottom edge, less a
+ * notch-radius square at its top-left corner (filled round the S's first
+ * curve by the bar's ::after, which also draws the hairline down its left
+ * edge), the hairline along its top edge from that square on, and the
+ * right-hand card's corner above it
+ */
+body:not(.is-mobile) .status-bar::before {
+	z-index: -1;
+	inset: calc(anchor(--linen-status top) - var(--linen-notch-radius)) anchor(--linen-status right) calc(anchor(--linen-status bottom) + var(--linen-gap)) calc(var(--linen-notch-l-edge) - var(--linen-hairline-width));
 	background:
-		var(--linen-ear-line) right calc(var(--linen-notch-radius) + var(--linen-gap)) top 0 / var(--linen-ear-size) no-repeat,
-		var(--linen-ear-fill) right calc(var(--linen-notch-radius) + var(--linen-gap)) top 0 / var(--linen-ear-size) no-repeat,
-		var(--linen-ear-line-end) right 0 top 0 / var(--linen-ear-size) no-repeat,
-		var(--linen-ear-fill-end) right 0 top 0 / var(--linen-ear-size) no-repeat,
-		linear-gradient(var(--linen-frame), var(--linen-frame)) right var(--linen-notch-radius) top 0 / var(--linen-gap) 100% no-repeat;
+		radial-gradient(circle farthest-side at 0 0, var(--linen-curve-in)) right var(--linen-gap) top 0 / var(--linen-notch-radius) var(--linen-notch-radius) no-repeat,
+		radial-gradient(circle farthest-side at 0 0, var(--linen-curve-fill)) right var(--linen-gap) top 0 / var(--linen-notch-radius) var(--linen-notch-radius) no-repeat,
+		linear-gradient(var(--linen-hairline-solid), var(--linen-hairline-solid)) left calc(var(--linen-hairline-width) + var(--linen-notch-radius)) top calc(var(--linen-notch-radius) - var(--linen-hairline-width)) / calc(100% - var(--linen-hairline-width) - 2 * var(--linen-notch-radius) - var(--linen-gap)) var(--linen-hairline-width) no-repeat,
+		linear-gradient(var(--linen-frame), var(--linen-frame)) left calc(var(--linen-hairline-width) + var(--linen-notch-radius)) top var(--linen-notch-radius) / calc(100% - var(--linen-hairline-width) - var(--linen-notch-radius)) calc(100% - var(--linen-notch-radius)) no-repeat,
+		linear-gradient(var(--linen-frame), var(--linen-frame)) left var(--linen-hairline-width) top calc(2 * var(--linen-notch-radius)) / var(--linen-notch-radius) calc(100% - 2 * var(--linen-notch-radius)) no-repeat;
+}
+
+/*
+ * Where the notch's top edge crosses the gap (shapes 2 and 3): the editor's
+ * corner (the S's second curve), the sidebar's corner, and the frame over
+ * the notch's hairline between them. A square box from the editor's corner
+ * to the sidebar's, standing on the notch, so the editor's corner can be
+ * sized from its width; pushed off-screen in shape 1.
+ */
+body:not(.is-mobile) .app-container::after {
+	--linen-notch-s-tile: calc(100% - var(--linen-gap) - var(--linen-notch-radius));
+
+	z-index: calc(var(--layer-status-bar) + 1);
+	inset: auto calc(var(--linen-notch-r-card) - var(--linen-notch-radius)) anchor(--linen-status top) calc(var(--linen-notch-l-card) - var(--linen-gap) - var(--linen-notch-l-s) + var(--linen-notch-l-step));
+	aspect-ratio: 1;
+	background:
+		radial-gradient(circle farthest-side at 0 0, var(--linen-curve-in)) left 0 bottom 0 / var(--linen-notch-s-tile) var(--linen-notch-s-tile) no-repeat,
+		radial-gradient(circle farthest-side at 0 0, var(--linen-curve-fill)) left 0 bottom 0 / var(--linen-notch-s-tile) var(--linen-notch-s-tile) no-repeat,
+		radial-gradient(circle farthest-side at 100% 0, var(--linen-curve-in)) right 0 bottom 0 / var(--linen-notch-radius) var(--linen-notch-radius) no-repeat,
+		radial-gradient(circle farthest-side at 100% 0, var(--linen-curve-fill)) right 0 bottom 0 / var(--linen-notch-radius) var(--linen-notch-radius) no-repeat,
+		linear-gradient(var(--linen-frame), var(--linen-frame)) right var(--linen-notch-radius) bottom 0 / var(--linen-gap) var(--linen-hairline-width) no-repeat;
+}
+
+/*
+ * The S's first curve, into the notch at its top-left corner: the frame
+ * inside the curve and the hairline just outside it, clear beyond, so the
+ * note shows through round the curve. Two shadows, which are never drawn
+ * under the box itself: the frame's, pushed right and down by a spread's
+ * worth, fills the rest of the corner the notch's box leaves open when the
+ * curve is smaller than the notch's radius; under it, the hairline's,
+ * pushed down only, shows as the line down the notch's left edge from
+ * where the curve ends. Under the items, like the notch's box.
+ */
+body:not(.is-mobile) .status-bar::after {
+	/*
+	 * Long enough for both shadows to reach the corner beside the notch at
+	 * the bottom (whose radius is at least the notch's), short enough not
+	 * to run below the cards: the notch's height less its radius and the
+	 * hairline, halved
+	 */
+	--linen-notch-fill-spread: calc((var(--linen-status-row) + var(--linen-gap) - var(--linen-notch-radius) - var(--linen-hairline-width)) / 2);
+
+	z-index: -1;
+	inset: calc(anchor(--linen-status top) - var(--linen-hairline-width)) calc(var(--linen-notch-r-edge) - var(--linen-notch-r-s-in)) auto calc(var(--linen-notch-l-edge) - var(--linen-hairline-width));
+	aspect-ratio: 1;
+	background:
+		radial-gradient(circle farthest-side at 100% 100%, var(--linen-curve-in)),
+		radial-gradient(circle farthest-side at 100% 100%, var(--linen-frame) calc(100% - var(--linen-hairline-width) - 0.125px), transparent calc(100% - var(--linen-hairline-width) + 0.125px));
+	box-shadow:
+		calc(var(--linen-notch-fill-spread) + var(--linen-hairline-width)) calc(var(--linen-notch-fill-spread) + var(--linen-hairline-width)) 0 var(--linen-notch-fill-spread) var(--linen-frame),
+		var(--linen-notch-fill-spread) calc(var(--linen-notch-fill-spread) + var(--linen-hairline-width)) 0 var(--linen-notch-fill-spread) var(--linen-hairline-solid);
+}
+
+/*
+ * The card's corner beside the notch, on its bottom edge: the card inside
+ * the curve, the frame outside it
+ */
+body:not(.is-mobile)::after {
+	z-index: calc(var(--layer-status-bar) + 1);
+	inset: auto var(--linen-notch-r-edge) calc(anchor(--linen-status bottom) + var(--linen-gap)) calc(var(--linen-notch-l-edge) - var(--linen-notch-l-beside));
+	aspect-ratio: 1;
+	background:
+		radial-gradient(circle farthest-side at 0 0, var(--linen-curve-in)),
+		radial-gradient(circle farthest-side at 0 0, var(--linen-curve-fill));
 }
 
 /* With the right sidebar closed there is no gap under the bar */
 /* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- :has is the only way to tell from the bar whether the sidebar is open */
-body:not(.is-mobile):has(.workspace-split.mod-right-split.is-sidedock-collapsed) .status-bar::after {
+body:not(.is-mobile):has(.workspace-split.mod-right-split.is-sidedock-collapsed) .app-container::after {
 	display: none;
 }

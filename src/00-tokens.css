@@ -54,13 +54,35 @@ body {
 	--linen-motion: 120ms ease;
 }
 
-/* The window frame, the white cards on it, and the inactive tabs' pills */
+/*
+ * The window frame, the white cards on it, the inactive tabs' pills, and
+ * the cards' hairline (dark mode only), and the same hairline mixed
+ * onto the card's colour, for lines that overlap the cards' own: two of
+ * those are no darker than one
+ */
 .theme-light {
 	--linen-frame: #e0e0e0;
 	--linen-card: #fff;
 	--linen-tab: #eee;
 	--linen-tab-hover: #e7e7e7;
 	--linen-hairline: transparent;
+	--linen-hairline-solid: transparent;
+}
+
+/*
+ * Scrollbar thumbs. On macOS Obsidian paints every thumb a flat 50% grey in
+ * both themes, which stands out on white cards and on dark ones alike; a
+ * translucent tint of the text colour sits back in each, and darkens (or
+ * lightens) a step on hover
+ */
+.theme-light {
+	--scrollbar-thumb-bg: rgb(0 0 0 / 24%);
+	--scrollbar-active-thumb-bg: rgb(0 0 0 / 36%);
+}
+
+.theme-dark {
+	--scrollbar-thumb-bg: rgb(255 255 255 / 12%);
+	--scrollbar-active-thumb-bg: rgb(255 255 255 / 20%);
 }
 
 .theme-dark {
@@ -69,6 +91,7 @@ body {
 	--linen-tab: #242424;
 	--linen-tab-hover: #2b2b2b;
 	--linen-hairline: rgb(118 118 128 / 12%);
+	--linen-hairline-solid: color-mix(in srgb, rgb(118 118 128) 12%, var(--linen-card));
 }
 
 /*
