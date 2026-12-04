@@ -1,0 +1,332 @@
+/*
+ * Settings and the community browsers
+ * ---------------------------------------------------------------------------
+ * Settings, the community plugins browser and the community themes browser
+ * are laid out like the main window: everything sits on the grey frame, and
+ * the content is white cards on it. In Obsidian 1.15 they open as their own
+ * windows (body.is-popout-modal), where the modal fills the window; when
+ * they open inside the main window they're a floating window of their own,
+ * with the window's radius.
+ *
+ * Settings: the sidebar (search and sections) sits on the frame, the open
+ * section is a white pill (like the open tab), and each group of settings
+ * is a white card. The controls inside are the app's 32px buttons.
+ */
+
+/* These rules only reach the modals, which no other file styles, so their order against each other is the only one that matters */
+/* stylelint-disable no-descending-specificity */
+
+/* ── The window ─────────────────────────────────────────────────────────── */
+
+/* Obsidian draws a line under the title bar of these windows; the frame runs on without one */
+body.is-popout-modal.is-frameless .titlebar {
+	border-bottom: none;
+}
+
+body.is-popout-modal {
+	/* The window title: semibold, not Obsidian's bold */
+	--titlebar-text-weight: var(--font-semibold);
+
+	background-color: var(--linen-frame);
+}
+
+.modal:is(.mod-settings, .mod-community-modal) {
+	--modal-background: var(--linen-frame);
+	--settings-background: var(--linen-frame);
+	--modal-sidebar-background: transparent;
+	--modal-border-color: var(--linen-hairline);
+	--modal-radius: var(--linen-window-radius);
+}
+
+/*
+ * The Settings window is a step lighter than the frame: the inactive tabs'
+ * grey, from the title bar down, so it reads as its own window with the
+ * white cards and the open section standing out on it
+ */
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- the title bar sits outside the modal, so only the window's body can tell a Settings window from a community browser; a direct-child test is cheap */
+body.is-popout-modal:has(> .modal.mod-settings) {
+	--titlebar-background: var(--linen-tab);
+	--titlebar-background-focused: var(--linen-tab);
+
+	background-color: var(--linen-tab);
+}
+
+.modal.mod-settings {
+	--modal-background: var(--linen-tab);
+	--settings-background: var(--linen-tab);
+}
+
+/* ── Settings: sidebar ──────────────────────────────────────────────────── */
+
+.modal.mod-settings .vertical-tab-header-group-title {
+	color: var(--text-muted);
+	font-weight: var(--font-medium);
+}
+
+/*
+ * Sections are menu-row pills (37-rows.css), close together: hover is the
+ * inactive tabs' hover grey, and the open section is white, as the open tab is
+ */
+.modal.mod-settings .vertical-tab-nav-item {
+	min-height: var(--linen-menu-row);
+	align-items: center;
+	padding-inline: var(--size-4-3);
+	transition: background-color var(--linen-motion);
+}
+
+body:not(.is-phone) .modal.mod-settings .vertical-tab-nav-item:hover {
+	background-color: var(--linen-tab-hover);
+}
+
+/* Obsidian's own rule for the open section is scoped to body:not(.is-phone) */
+body:not(.is-phone) .modal.mod-settings .vertical-tab-nav-item.is-active {
+	background-color: var(--linen-card);
+	box-shadow: inset 0 0 0 var(--linen-hairline-width) var(--linen-hairline);
+	color: var(--text-normal);
+}
+
+.modal.mod-settings .vertical-tab-nav-item.is-active .vertical-tab-nav-item-icon {
+	color: var(--linen-selected-icon);
+}
+
+
+/* ── Search fields on the frame ─────────────────────────────────────────── */
+
+/*
+ * The sidebar's search fields (Settings, and the community browsers) are
+ * white pills on the frame, the open section's colour, with no outline
+ * until they're focused
+ */
+:is(.modal.mod-settings .setting-search-container, .mod-community-modal .community-modal-search) .search-input-container input {
+	height: var(--linen-button);
+	border: none;
+	background-color: var(--linen-card);
+	box-shadow: inset 0 0 0 var(--linen-hairline-width) var(--linen-hairline);
+}
+
+:is(.modal.mod-settings .setting-search-container, .mod-community-modal .community-modal-search) .search-input-container input:focus {
+	box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
+}
+
+/* ── Settings: content ──────────────────────────────────────────────────── */
+
+/* The content area is the frame too: the cards are the groups of settings */
+.modal.mod-settings .vertical-tab-content {
+	background-color: transparent;
+	padding-top: var(--size-4-3);
+}
+
+/*
+ * A group of settings is a card. Obsidian's own lines between the rows
+ * stay, in the frame's grey, so each row still reads as one
+ */
+.modal.mod-settings {
+	--setting-items-background: var(--linen-card);
+	--setting-items-radius: var(--linen-card-radius);
+	--setting-items-border-width: 0;
+	--setting-items-divider-color: var(--background-modifier-border);
+
+	/* Rows a little tighter than Obsidian's 20px all round */
+	--setting-items-padding-y: var(--size-4-4);
+	--setting-group-heading-weight: var(--font-semibold);
+}
+
+/*
+ * A section heading (Font, Advanced…) sits close above its card, and its
+ * text lines up with the rows' text inside the card
+ */
+.modal.mod-settings .setting-group + .setting-group {
+	margin-top: var(--size-4-5);
+}
+
+.modal.mod-settings .setting-group .setting-item-heading {
+	margin-bottom: var(--size-4-2);
+	padding-inline: var(--setting-items-padding-x);
+}
+
+.modal.mod-settings .setting-group .setting-items {
+	box-shadow: inset 0 0 0 var(--linen-hairline-width) var(--linen-hairline);
+}
+
+/* A group's own search (hotkeys, community plugins) is the top of its card */
+.modal.mod-settings .setting-group .setting-group-search {
+	border: none;
+}
+
+/* ── Community plugins and themes browsers ──────────────────────────────── */
+
+/*
+ * The results are white cards on the frame, with the cards' radius and no
+ * outline. The screenshot's corners are concentric with the card's: the
+ * card's radius less its padding. Hovering lifts a card with the embeds'
+ * soft shadow; the open one is ringed in the accent, one gap outside it,
+ * like a selected canvas card.
+ */
+.mod-community-modal {
+	--linen-community-pad: var(--size-4-3);
+}
+
+/* No line between the search controls and the results */
+.mod-community-modal .community-modal-search-results-wrapper {
+	border-top: none;
+}
+
+.mod-community-modal .community-item {
+	padding: var(--linen-community-pad);
+	border: none;
+	border-radius: var(--linen-card-radius);
+	corner-shape: round;
+	background-color: var(--linen-card);
+	box-shadow: inset 0 0 0 var(--linen-hairline-width) var(--linen-hairline);
+	transition: box-shadow var(--linen-motion);
+}
+
+.mod-community-modal .community-item:hover {
+	box-shadow:
+		inset 0 0 0 var(--linen-hairline-width) var(--linen-hairline),
+		var(--linen-embed-shadow);
+}
+
+/* Obsidian greys the open card out; it stays white, ringed in the accent */
+body .mod-community-modal .community-item.is-selected {
+	background-color: var(--linen-card);
+	outline: 2px solid var(--interactive-accent);
+	outline-offset: var(--linen-gap);
+}
+
+.mod-community-modal .community-item-screenshot {
+	border-radius: calc(var(--linen-card-radius) - var(--linen-community-pad));
+	corner-shape: round;
+}
+
+/* The "load more" bar floating over the results: a pill */
+.mod-community-modal .community-modal-search-results-status-content {
+	border: none;
+	border-radius: var(--linen-round);
+	box-shadow: var(--linen-embed-shadow);
+}
+
+/*
+ * The open plugin or theme's details are a white card on the frame, a gap
+ * in from the window's edges, so its corners are concentric with the
+ * window's
+ */
+.mod-community-modal .community-modal-details {
+	/* Its sticky title bar (the back button) is painted in this colour */
+	--settings-background: var(--linen-card);
+
+	margin: var(--linen-gap) var(--linen-gap) var(--linen-gap) 0;
+	border-inline-start: none;
+	border-radius: var(--linen-card-radius);
+	corner-shape: round;
+	background-color: var(--linen-card);
+	box-shadow: inset 0 0 0 var(--linen-hairline-width) var(--linen-hairline);
+}
+
+/* ── Controls in Settings and dialogs ───────────────────────────────────── */
+
+/*
+ * Buttons, dropdowns and text fields are the app's 32px buttons: 12px
+ * corners, the inactive tabs' grey, darker on hover. The accent button
+ * keeps the accent. Inside the modals only, so nothing in the main window
+ * moves.
+ */
+:is(.modal, .prompt) {
+	--input-height: var(--linen-button);
+	--input-radius: var(--linen-button-radius);
+	--button-radius: var(--linen-button-radius);
+	--interactive-normal: var(--linen-tab);
+	--interactive-hover: var(--linen-tab-hover);
+	--dropdown-background: var(--linen-tab);
+	--dropdown-background-hover: var(--linen-tab-hover);
+}
+
+.theme-light :is(.modal, .prompt) {
+	--interactive-hover: #e2e2e2;
+	--dropdown-background-hover: #e2e2e2;
+}
+
+.theme-dark :is(.modal, .prompt) {
+	--interactive-hover: #303030;
+	--dropdown-background-hover: #303030;
+}
+
+.modal button:not(.clickable-icon) {
+	height: var(--linen-button);
+	padding-inline: var(--size-4-4);
+	border-radius: var(--linen-button-radius);
+	corner-shape: round;
+	transition: background-color var(--linen-motion);
+}
+
+.modal select.dropdown {
+	height: var(--linen-button);
+	border-radius: var(--linen-button-radius);
+	corner-shape: round;
+	background-color: var(--dropdown-background);
+	box-shadow: none;
+	transition: background-color var(--linen-motion);
+}
+
+.modal select.dropdown:hover {
+	background-color: var(--dropdown-background-hover);
+}
+
+/* Text fields: the same grey, no outline, the accent ring when focused */
+.modal :is(input[type="text"], input[type="search"], input[type="email"], input[type="password"], input[type="number"], textarea):not(.search-input-container input) {
+	border-color: transparent;
+	border-radius: var(--linen-button-radius);
+	corner-shape: round;
+	background-color: var(--linen-tab);
+}
+
+.modal :is(input[type="text"], input[type="search"], input[type="email"], input[type="password"], input[type="number"], textarea):not(.search-input-container input):hover {
+	border-color: transparent;
+	background-color: var(--linen-tab-hover);
+}
+
+.modal :is(input[type="text"], input[type="search"], input[type="email"], input[type="password"], input[type="number"], textarea):not(.search-input-container input):focus {
+	border-color: transparent;
+	background-color: var(--linen-card);
+	box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
+}
+
+/* Toggles: the off track is the tabs' grey, without Obsidian's inner shadow */
+.modal .checkbox-container {
+	background-color: var(--linen-tab-hover);
+	box-shadow: none;
+}
+
+.theme-light .modal .checkbox-container:not(.is-enabled) {
+	background-color: #d6d6d6;
+}
+
+.theme-dark .modal .checkbox-container:not(.is-enabled) {
+	background-color: #3a3a3a;
+}
+
+.modal .checkbox-container.is-enabled {
+	background-color: var(--interactive-accent);
+}
+
+/*
+ * A search field inside a card (the hotkeys filter, a group's own search) is
+ * a text field like the others: the tabs' grey, no outline until focused
+ */
+.modal .setting-group-search .search-input-container input {
+	border-color: transparent;
+	background-color: var(--linen-tab);
+}
+
+.modal .setting-group-search .search-input-container input:hover {
+	border-color: transparent;
+	background-color: var(--linen-tab-hover);
+}
+
+.modal .setting-group-search .search-input-container input:focus {
+	border-color: transparent;
+	background-color: var(--linen-card);
+	box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
+}
+
+/* stylelint-enable no-descending-specificity */

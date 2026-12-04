@@ -1,0 +1,121 @@
+/*
+ * Popups and overlays
+ * ---------------------------------------------------------------------------
+ * Everything that floats over the window (dialogs, the command palette and
+ * quick switcher, menus, link suggestions, page previews, notices and
+ * tooltips) is a white card lifted off the page. They share one outline
+ * (the code blocks' grey line in light mode, the cards' hairline in dark
+ * mode) and one soft shadow tinted from the text colour, instead of
+ * Obsidian's mix of greys.
+ *
+ * Corners: dialogs and page previews are cards (22px). The palette, menus
+ * and suggestions keep the concentric radii in 37-rows.css: their rows'
+ * round ends plus the padding around them.
+ */
+
+.theme-light {
+	--linen-float-border: var(--linen-code-block-border);
+	--linen-float-shadow:
+		0 1px 2px color-mix(in srgb, var(--text-normal) 5%, transparent),
+		0 16px 40px -12px color-mix(in srgb, var(--text-normal) 22%, transparent);
+}
+
+.theme-dark {
+	--linen-float-border: rgb(255 255 255 / 10%);
+	--linen-float-shadow:
+		0 1px 2px rgb(0 0 0 / 40%),
+		0 16px 40px -12px rgb(0 0 0 / 70%);
+}
+
+body:not(.is-mobile) {
+	--prompt-border-color: var(--linen-float-border);
+	--menu-border-color: var(--linen-float-border);
+	--menu-background: var(--linen-card);
+	--menu-shadow: var(--linen-float-shadow);
+	--tooltip-shadow: var(--linen-float-shadow);
+
+	/* The page behind a dialog: a light veil of the frame's colour */
+	--background-modifier-cover: color-mix(in srgb, var(--linen-frame) 55%, transparent);
+}
+
+/* ── Command palette, quick switcher ────────────────────────────────────── */
+
+body:not(.is-mobile) .prompt {
+	box-shadow: var(--linen-float-shadow);
+}
+
+/* No line between the search field and the results */
+body:not(.is-mobile) input.prompt-input,
+body:not(.is-mobile) input.prompt-input:is(:hover, :focus, :focus-visible) {
+	border-bottom: none;
+}
+
+/* ── Menus and suggestions ──────────────────────────────────────────────── */
+
+body:not(.is-mobile) .menu {
+	box-shadow: var(--linen-float-shadow);
+}
+
+body:not(.is-mobile) .suggestion-container {
+	border-color: var(--linen-float-border);
+	box-shadow: var(--linen-float-shadow);
+}
+
+/* ── Page previews ──────────────────────────────────────────────────────── */
+
+/* A hovered link's preview: an embed card, floating */
+body:not(.is-mobile) .popover.hover-popover {
+	border-color: var(--linen-float-border);
+	border-radius: var(--linen-card-radius);
+	corner-shape: round;
+	box-shadow: var(--linen-float-shadow);
+}
+
+/* ── Dialogs ────────────────────────────────────────────────────────────── */
+
+/*
+ * Dialogs (confirmations, rename, plugin settings dialogs…) are cards. The
+ * close button is the app's 32px icon button, set in from the corner by
+ * the card's radius less its own, so its corner is concentric with the
+ * dialog's.
+ */
+body:not(.is-mobile) .modal:not(.mod-settings, .mod-community-modal) {
+	--modal-radius: var(--linen-card-radius);
+	--modal-border-color: var(--linen-float-border);
+}
+
+body:not(.is-mobile) .modal-container.mod-dim .modal:not(.mod-settings, .mod-community-modal) {
+	box-shadow: var(--linen-float-shadow);
+}
+
+body:not(.is-mobile) .modal:not(.mod-settings, .mod-community-modal) :is(.modal-close-button, .modal-header-button) {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--linen-button);
+	height: var(--linen-button);
+	padding: 0;
+	top: calc(var(--linen-card-radius) - var(--linen-button-radius));
+	inset-inline-end: calc(var(--linen-card-radius) - var(--linen-button-radius));
+	border-radius: var(--linen-button-radius);
+	corner-shape: round;
+}
+
+/* ── Notices and tooltips ───────────────────────────────────────────────── */
+
+/*
+ * Notices: a toast with the buttons' corners. No shadow: Obsidian's notice
+ * container clips anything outside it a few pixels out, which would cut a
+ * soft shadow off square
+ */
+body:not(.is-mobile) {
+	--notice-radius: var(--linen-button-radius);
+}
+
+body:not(.is-mobile) .notice {
+	corner-shape: round;
+}
+
+body:not(.is-mobile) .tooltip {
+	corner-shape: round;
+}
