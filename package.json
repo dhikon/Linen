@@ -8,7 +8,7 @@
 		"dev": "node scripts/build.mjs --watch",
 		"lint": "stylelint \"src/**/*.css\"",
 		"check": "npm run lint && npm run build",
-		"version": "node version-bump.mjs && git add manifest.json versions.json"
+		"version": "node version-bump.mjs && npm run build && git add manifest.json versions.json theme.css"
 	},
 	"devDependencies": {
 		"stylelint": "^17.0.0",
