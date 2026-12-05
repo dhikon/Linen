@@ -4081,9 +4081,14 @@ body {
 }
 
 /*
- * The search row the button opens: a grey pill like the menus' search
- * fields, white with the focus ring while typing
+ * The search row the button opens: 12px below the toolbar, so the focus
+ * ring clears the buttons, and a grey pill like the menus' search fields,
+ * white with the focus ring while typing
  */
+.bases-search-row {
+	padding-top: var(--size-4-3);
+}
+
 .bases-search-row .search-input-container input[type="search"] {
 	height: var(--linen-bases-control);
 	border-radius: var(--linen-round);
@@ -4181,10 +4186,10 @@ body {
 
 /* ── Cards ──────────────────────────────────────────────────────────────── */
 
-/* The title: 14px semibold (Figma) */
+/* The title: 14px medium, so it leads without the weight of a heading */
 .bases-cards-property.mod-title .bases-cards-line {
 	font-size: 14px;
-	font-weight: var(--font-semibold);
+	font-weight: var(--font-medium);
 }
 
 /* ── List ───────────────────────────────────────────────────────────────── */
