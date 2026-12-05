@@ -3766,6 +3766,19 @@ body:not(.is-mobile) input.prompt-input:is(:hover, :focus, :focus-visible) {
 	border-bottom: none;
 }
 
+/*
+ * Text at the app's sizes: the results are 13px like the menus and the
+ * sidebars' rows, the search field a step up at 14px (Obsidian uses 15px
+ * for both)
+ */
+body:not(.is-mobile) .prompt .prompt-results .suggestion-item {
+	font-size: var(--font-ui-small);
+}
+
+body:not(.is-mobile) .prompt input.prompt-input {
+	font-size: 14px;
+}
+
 /* ── Menus and suggestions ──────────────────────────────────────────────── */
 
 body:not(.is-mobile) .menu {
