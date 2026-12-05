@@ -128,7 +128,12 @@ body {
 .workspace-leaf-content[data-type="bases"] .view-content > .bases-view[data-view-type="table"] {
 	--linen-bases-header-line: calc(var(--linen-bases-header-row) - var(--bases-table-row-border-width));
 
-	margin: var(--size-4-4) var(--linen-bases-inset) var(--linen-bases-inset);
+	/*
+	 * The foot clears the status bar's notch (10-frame.css), which rises
+	 * into the bottom of the card on the right; a gap above it, as at the
+	 * sides
+	 */
+	margin: var(--size-4-4) var(--linen-bases-inset) max(var(--linen-bases-inset), calc(var(--linen-status-row, 0px) + var(--linen-gap) + var(--size-4-3)));
 	border: 1px solid var(--linen-embed-border);
 	border-radius: var(--linen-bases-table-radius);
 	corner-shape: round;

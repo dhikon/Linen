@@ -4,8 +4,10 @@
  * Each callout in its own colour (Obsidian's per-type --callout-color): a
  * faint tint of it as the background, a soft border of it, its icon in the
  * colour itself, and the title and text in near-black (near-white in dark
- * mode) tinted towards it. On hover, a soft glow of the colour spreads out
- * around the border.
+ * mode) tinted towards it. Where a click does something (a callout in live
+ * preview opens for editing, a foldable one folds), a soft glow of the
+ * colour spreads out around the border on hover; a callout in reading view
+ * that does nothing stays still.
  *
  * Mixed against the page and text colours rather than made see-through, so
  * the tints read the same in light and dark mode.
@@ -27,7 +29,9 @@ body {
 	transition: box-shadow var(--linen-motion), border-color var(--linen-motion);
 }
 
-.callout:hover {
+/* The callout itself, not one nested in it, so only the one under the pointer glows */
+.markdown-source-view.mod-cm6 .cm-embed-block.cm-callout > .markdown-rendered > .callout:hover,
+.callout.is-collapsible:hover {
 	border-color: color-mix(in srgb, var(--linen-callout) 65%, var(--background-primary));
 	box-shadow:
 		0 0 0 3px color-mix(in srgb, var(--linen-callout) 20%, transparent),
@@ -77,6 +81,16 @@ body {
 	overflow: visible;
 }
 
+/*
+ * Obsidian contains the paint of every block widget with !important
+ * (.cm-content > [contenteditable="false"]), which cut the glow off at the
+ * callout's edges; only !important can lift it, for callouts alone
+ */
+.markdown-source-view.mod-cm6 .cm-content > .cm-embed-block.cm-callout {
+	/* stylelint-disable-next-line declaration-no-important -- beats Obsidian's !important containment */
+	contain: none !important;
+}
+
 .markdown-source-view.mod-cm6 .cm-embed-block.cm-callout:not(.cm-table-widget, .cm-lang-base):hover {
 	overflow: visible;
 	border-radius: var(--callout-radius);
@@ -111,7 +125,35 @@ body {
 	width: var(--linen-callout-tile);
 	height: var(--linen-callout-tile);
 	border: 1px solid color-mix(in srgb, var(--linen-callout) 25%, var(--background-primary));
-	border-radius: calc(var(--callout-radius) - var(--linen-callout-pad));
+
+	/* In a nested callout that would be nothing; it keeps the small buttons' corners */
+	border-radius: max(calc(var(--callout-radius) - var(--linen-callout-pad)), var(--linen-button-radius-small));
 	background-color: color-mix(in srgb, var(--linen-callout) 12%, var(--background-primary));
+	corner-shape: round;
+}
+
+/*
+ * A callout inside another sits the outer one's border and padding in from
+ * its bottom corners when it's last, so its corners are the outer one's
+ * less those, concentric with them
+ */
+/* stylelint-disable-next-line no-descending-specificity -- sets the radius only; the hover rule above sets the glow */
+.callout .callout {
+	--callout-radius: calc(var(--linen-card-radius) - var(--callout-border-width) - var(--linen-callout-pad));
+}
+
+/*
+ * The edit button (</>) at a live preview block's top right: Obsidian puts
+ * it 4px from the edges, inside the curve of the card's corner. It sits in
+ * from the corner by the card's radius less its own, so its corner is
+ * concentric with the card's, as a dialog's close button is (97-popups.css).
+ */
+.markdown-source-view.mod-cm6 .cm-embed-block > .embed-actions {
+	top: calc(var(--linen-card-radius) - var(--linen-button-radius-small));
+	inset-inline-end: calc(var(--linen-card-radius) - var(--linen-button-radius-small));
+}
+
+.markdown-source-view.mod-cm6 .cm-embed-block > .embed-actions .embed-action {
+	border-radius: var(--linen-button-radius-small);
 	corner-shape: round;
 }

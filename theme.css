@@ -505,6 +505,24 @@ body:not(.is-mobile) .workspace ::-webkit-scrollbar-track:horizontal {
 	margin-inline: var(--linen-card-radius);
 }
 
+/*
+ * A note's or pane's own scrollbar runs down the card's right edge, where
+ * the status bar's notch (10-frame.css) rises into the card's bottom
+ * corner: it stops above the notch and the corner turned onto it, or the
+ * thumb ran into the notch and was cut flat. Panes on the left of a split
+ * stop there too, which costs nothing. The selectors are written out in
+ * full: Chromium skips scrollbar rules whose selector uses :is().
+ */
+body:not(.is-mobile) .mod-root .cm-scroller::-webkit-scrollbar-track:vertical,
+body:not(.is-mobile) .mod-root .markdown-preview-view::-webkit-scrollbar-track:vertical,
+body:not(.is-mobile) .mod-root .workspace-leaf-content > .view-content::-webkit-scrollbar-track:vertical,
+body:not(.is-mobile) .mod-right-split .cm-scroller::-webkit-scrollbar-track:vertical,
+body:not(.is-mobile) .mod-right-split .markdown-preview-view::-webkit-scrollbar-track:vertical,
+body:not(.is-mobile) .mod-right-split .workspace-leaf-content > .view-content::-webkit-scrollbar-track:vertical {
+	/* Physical: Chromium ignores margin-block-end on a scrollbar track (the margin-block shorthand above works) */
+	margin-bottom: calc(var(--linen-status-row) + var(--linen-gap) + var(--linen-notch-radius));
+}
+
 /* ── src/10-frame.css ── */
 
 /*
@@ -1251,6 +1269,16 @@ body:not(.is-mobile) .mod-root {
 	 * 320px maximum: with a few tabs open they were mostly empty space
 	 */
 	--tab-max-width: var(--tab-width);
+
+	/*
+	 * Inactive tabs' titles in the muted grey: Obsidian's faint grey was
+	 * under 2:1 on the grey pills
+	 */
+	--tab-text-color: var(--text-muted);
+	--tab-text-color-focused: var(--text-muted);
+
+	/* The narrowest the open tab gets: a few letters and its close button */
+	--linen-tab-min-active: 88px;
 }
 
 /*
@@ -1321,6 +1349,25 @@ body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-
 	-webkit-app-region: no-drag;
 	margin-inline: calc(-1 * var(--linen-tab-curve));
 	padding-inline: var(--linen-tab-curve);
+}
+
+/*
+ * With more tabs than fit, Obsidian shrinks every tab towards nothing, the
+ * open one included (it went down to 5px, its curves running over the
+ * slivers beside it). The open tab stops at a width that keeps a few
+ * letters and its close button, so its title isn't the first to go; the
+ * others shrink in its place, and once a pill is too narrow to read it's
+ * left out of sight (the tab list still lists every tab).
+ */
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active {
+	/* Up to half the row, so in a very narrow pane it still fits beside the others' gaps */
+	min-width: min(var(--linen-tab-min-active), 50%);
+}
+
+@container tab-header (max-width: 28px) {
+	body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:not(.is-active) .workspace-tab-header-inner {
+		visibility: hidden;
+	}
 }
 
 /*
@@ -2172,8 +2219,9 @@ body {
 	--linen-quote-indent: var(--linen-quote-marker);
 
 	/*
-	 * The only !important in the theme. Obsidian sets these two as an inline
-	 * style on every quote line (e.g. text-indent: -16px), and nothing in a
+	 * One of the theme's two !importants (the other lifts the callouts'
+	 * containment, 90-callouts.css). Obsidian sets these two properties inline
+	 * on every quote line (e.g. text-indent: -16px), and nothing in a
 	 * stylesheet can override an inline style without it.
 	 */
 	/* stylelint-disable-next-line declaration-no-important -- beats Obsidian's inline style */
@@ -2200,6 +2248,17 @@ body {
  */
 .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote-1.HyperMD-callout {
 	--linen-quote-indent: 0.823em;
+}
+
+/*
+ * Obsidian makes that first > see-through, so the callout's lines had a >
+ * on every line but the first. It shows in the markers' grey, moved over
+ * by the space the wider indent adds, so it lines up with the >s below.
+ */
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote-1.HyperMD-callout > .cm-formatting-quote-1 > .cm-transparent {
+	position: relative;
+	inset-inline-start: calc(var(--linen-quote-indent) - var(--linen-quote-marker));
+	color: inherit;
 }
 
 /* A quote's first line: the top border and corners */
@@ -2715,6 +2774,15 @@ body {
 	max-width: var(--linen-image-width);
 }
 
+/*
+ * Obsidian turns the outline off on reading view's unsized images
+ * (.markdown-rendered img:not([width])), which outranks the rule above;
+ * the ring is restated at that weight so it shows in both views
+ */
+.markdown-rendered img:not([width]) {
+	outline: var(--linen-image-stroke) solid var(--linen-image-ring);
+}
+
 .markdown-rendered .image-embed,
 .markdown-source-view.mod-cm6 .cm-content .image-embed {
 	max-width: 100%;
@@ -2841,8 +2909,10 @@ body {
  * Each callout in its own colour (Obsidian's per-type --callout-color): a
  * faint tint of it as the background, a soft border of it, its icon in the
  * colour itself, and the title and text in near-black (near-white in dark
- * mode) tinted towards it. On hover, a soft glow of the colour spreads out
- * around the border.
+ * mode) tinted towards it. Where a click does something (a callout in live
+ * preview opens for editing, a foldable one folds), a soft glow of the
+ * colour spreads out around the border on hover; a callout in reading view
+ * that does nothing stays still.
  *
  * Mixed against the page and text colours rather than made see-through, so
  * the tints read the same in light and dark mode.
@@ -2864,7 +2934,9 @@ body {
 	transition: box-shadow var(--linen-motion), border-color var(--linen-motion);
 }
 
-.callout:hover {
+/* The callout itself, not one nested in it, so only the one under the pointer glows */
+.markdown-source-view.mod-cm6 .cm-embed-block.cm-callout > .markdown-rendered > .callout:hover,
+.callout.is-collapsible:hover {
 	border-color: color-mix(in srgb, var(--linen-callout) 65%, var(--background-primary));
 	box-shadow:
 		0 0 0 3px color-mix(in srgb, var(--linen-callout) 20%, transparent),
@@ -2914,6 +2986,16 @@ body {
 	overflow: visible;
 }
 
+/*
+ * Obsidian contains the paint of every block widget with !important
+ * (.cm-content > [contenteditable="false"]), which cut the glow off at the
+ * callout's edges; only !important can lift it, for callouts alone
+ */
+.markdown-source-view.mod-cm6 .cm-content > .cm-embed-block.cm-callout {
+	/* stylelint-disable-next-line declaration-no-important -- beats Obsidian's !important containment */
+	contain: none !important;
+}
+
 .markdown-source-view.mod-cm6 .cm-embed-block.cm-callout:not(.cm-table-widget, .cm-lang-base):hover {
 	overflow: visible;
 	border-radius: var(--callout-radius);
@@ -2948,8 +3030,35 @@ body {
 	width: var(--linen-callout-tile);
 	height: var(--linen-callout-tile);
 	border: 1px solid color-mix(in srgb, var(--linen-callout) 25%, var(--background-primary));
-	border-radius: calc(var(--callout-radius) - var(--linen-callout-pad));
+
+	/* In a nested callout that would be nothing; it keeps the small buttons' corners */
+	border-radius: max(calc(var(--callout-radius) - var(--linen-callout-pad)), var(--linen-button-radius-small));
 	background-color: color-mix(in srgb, var(--linen-callout) 12%, var(--background-primary));
+	corner-shape: round;
+}
+
+/*
+ * A callout inside another sits the outer one's border and padding in from
+ * its bottom corners when it's last, so its corners are the outer one's
+ * less those, concentric with them
+ */
+.callout .callout {
+	--callout-radius: calc(var(--linen-card-radius) - var(--callout-border-width) - var(--linen-callout-pad));
+}
+
+/*
+ * The edit button (</>) at a live preview block's top right: Obsidian puts
+ * it 4px from the edges, inside the curve of the card's corner. It sits in
+ * from the corner by the card's radius less its own, so its corner is
+ * concentric with the card's, as a dialog's close button is (97-popups.css).
+ */
+.markdown-source-view.mod-cm6 .cm-embed-block > .embed-actions {
+	top: calc(var(--linen-card-radius) - var(--linen-button-radius-small));
+	inset-inline-end: calc(var(--linen-card-radius) - var(--linen-button-radius-small));
+}
+
+.markdown-source-view.mod-cm6 .cm-embed-block > .embed-actions .embed-action {
+	border-radius: var(--linen-button-radius-small);
 	corner-shape: round;
 }
 
@@ -3632,6 +3741,11 @@ body .mod-community-modal .community-item.is-selected {
 	--dropdown-background-hover: #303030;
 }
 
+/* On macOS Obsidian clears the dropdowns' background in Settings (.mod-macos .mod-settings); they're grey pills like the buttons */
+body:not(.is-mobile) .modal.mod-settings {
+	--dropdown-background: var(--linen-tab);
+}
+
 .modal button:not(.clickable-icon) {
 	height: var(--linen-button);
 	padding-inline: var(--size-4-4);
@@ -3980,7 +4094,12 @@ body {
 .workspace-leaf-content[data-type="bases"] .view-content > .bases-view[data-view-type="table"] {
 	--linen-bases-header-line: calc(var(--linen-bases-header-row) - var(--bases-table-row-border-width));
 
-	margin: var(--size-4-4) var(--linen-bases-inset) var(--linen-bases-inset);
+	/*
+	 * The foot clears the status bar's notch (10-frame.css), which rises
+	 * into the bottom of the card on the right; a gap above it, as at the
+	 * sides
+	 */
+	margin: var(--size-4-4) var(--linen-bases-inset) max(var(--linen-bases-inset), calc(var(--linen-status-row, 0px) + var(--linen-gap) + var(--size-4-3)));
 	border: 1px solid var(--linen-embed-border);
 	border-radius: var(--linen-bases-table-radius);
 	corner-shape: round;

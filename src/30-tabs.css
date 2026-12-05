@@ -34,6 +34,16 @@ body:not(.is-mobile) .mod-root {
 	 * 320px maximum: with a few tabs open they were mostly empty space
 	 */
 	--tab-max-width: var(--tab-width);
+
+	/*
+	 * Inactive tabs' titles in the muted grey: Obsidian's faint grey was
+	 * under 2:1 on the grey pills
+	 */
+	--tab-text-color: var(--text-muted);
+	--tab-text-color-focused: var(--text-muted);
+
+	/* The narrowest the open tab gets: a few letters and its close button */
+	--linen-tab-min-active: 88px;
 }
 
 /*
@@ -107,6 +117,25 @@ body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-
 }
 
 /*
+ * With more tabs than fit, Obsidian shrinks every tab towards nothing, the
+ * open one included (it went down to 5px, its curves running over the
+ * slivers beside it). The open tab stops at a width that keeps a few
+ * letters and its close button, so its title isn't the first to go; the
+ * others shrink in its place, and once a pill is too narrow to read it's
+ * left out of sight (the tab list still lists every tab).
+ */
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active {
+	/* Up to half the row, so in a very narrow pane it still fits beside the others' gaps */
+	min-width: min(var(--linen-tab-min-active), 50%);
+}
+
+@container tab-header (max-width: 28px) {
+	body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:not(.is-active) .workspace-tab-header-inner {
+		visibility: hidden;
+	}
+}
+
+/*
  * Every tab: a pill-height inner box, with exactly one gap between its foot
  * and the card, so a pill's round end and the open tab's curve share a
  * centre
@@ -164,6 +193,7 @@ body:not(.is-mobile) .mod-root .workspace-tab-header-container {
 	z-index: 2;
 }
 
+/* stylelint-disable-next-line no-descending-specificity -- sets the hairline; the minimum width above is unrelated */
 body:not(.is-mobile) .mod-root .workspace-tab-header-container .workspace-tab-header.is-active {
 	border: var(--linen-hairline-width) solid var(--linen-hairline);
 	border-bottom: 0;

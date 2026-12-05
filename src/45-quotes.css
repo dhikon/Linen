@@ -86,8 +86,9 @@ body {
 	--linen-quote-indent: var(--linen-quote-marker);
 
 	/*
-	 * The only !important in the theme. Obsidian sets these two as an inline
-	 * style on every quote line (e.g. text-indent: -16px), and nothing in a
+	 * One of the theme's two !importants (the other lifts the callouts'
+	 * containment, 90-callouts.css). Obsidian sets these two properties inline
+	 * on every quote line (e.g. text-indent: -16px), and nothing in a
 	 * stylesheet can override an inline style without it.
 	 */
 	/* stylelint-disable-next-line declaration-no-important -- beats Obsidian's inline style */
@@ -114,6 +115,17 @@ body {
  */
 .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote-1.HyperMD-callout {
 	--linen-quote-indent: 0.823em;
+}
+
+/*
+ * Obsidian makes that first > see-through, so the callout's lines had a >
+ * on every line but the first. It shows in the markers' grey, moved over
+ * by the space the wider indent adds, so it lines up with the >s below.
+ */
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote-1.HyperMD-callout > .cm-formatting-quote-1 > .cm-transparent {
+	position: relative;
+	inset-inline-start: calc(var(--linen-quote-indent) - var(--linen-quote-marker));
+	color: inherit;
 }
 
 /* A quote's first line: the top border and corners */

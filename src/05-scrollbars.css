@@ -53,3 +53,21 @@ body:not(.is-mobile) .workspace ::-webkit-scrollbar-track:vertical {
 body:not(.is-mobile) .workspace ::-webkit-scrollbar-track:horizontal {
 	margin-inline: var(--linen-card-radius);
 }
+
+/*
+ * A note's or pane's own scrollbar runs down the card's right edge, where
+ * the status bar's notch (10-frame.css) rises into the card's bottom
+ * corner: it stops above the notch and the corner turned onto it, or the
+ * thumb ran into the notch and was cut flat. Panes on the left of a split
+ * stop there too, which costs nothing. The selectors are written out in
+ * full: Chromium skips scrollbar rules whose selector uses :is().
+ */
+body:not(.is-mobile) .mod-root .cm-scroller::-webkit-scrollbar-track:vertical,
+body:not(.is-mobile) .mod-root .markdown-preview-view::-webkit-scrollbar-track:vertical,
+body:not(.is-mobile) .mod-root .workspace-leaf-content > .view-content::-webkit-scrollbar-track:vertical,
+body:not(.is-mobile) .mod-right-split .cm-scroller::-webkit-scrollbar-track:vertical,
+body:not(.is-mobile) .mod-right-split .markdown-preview-view::-webkit-scrollbar-track:vertical,
+body:not(.is-mobile) .mod-right-split .workspace-leaf-content > .view-content::-webkit-scrollbar-track:vertical {
+	/* Physical: Chromium ignores margin-block-end on a scrollbar track (the margin-block shorthand above works) */
+	margin-bottom: calc(var(--linen-status-row) + var(--linen-gap) + var(--linen-notch-radius));
+}

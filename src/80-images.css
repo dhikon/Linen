@@ -56,6 +56,15 @@ body {
 	max-width: var(--linen-image-width);
 }
 
+/*
+ * Obsidian turns the outline off on reading view's unsized images
+ * (.markdown-rendered img:not([width])), which outranks the rule above;
+ * the ring is restated at that weight so it shows in both views
+ */
+.markdown-rendered img:not([width]) {
+	outline: var(--linen-image-stroke) solid var(--linen-image-ring);
+}
+
 .markdown-rendered .image-embed,
 .markdown-source-view.mod-cm6 .cm-content .image-embed {
 	max-width: 100%;

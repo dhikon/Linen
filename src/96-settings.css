@@ -251,6 +251,11 @@ body .mod-community-modal .community-item.is-selected {
 	--dropdown-background-hover: #303030;
 }
 
+/* On macOS Obsidian clears the dropdowns' background in Settings (.mod-macos .mod-settings); they're grey pills like the buttons */
+body:not(.is-mobile) .modal.mod-settings {
+	--dropdown-background: var(--linen-tab);
+}
+
 .modal button:not(.clickable-icon) {
 	height: var(--linen-button);
 	padding-inline: var(--size-4-4);
