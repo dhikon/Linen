@@ -2,7 +2,7 @@
 
 A calm, all-in-one theme for Obsidian. Soft surfaces, rounded cards, thoughtful notches, and a consistent feel in light and dark mode.
 
-![Linen theme overview: light and dark Obsidian workspaces](images/linen-overview.webp)
+[![A short tour of the Linen theme: quotes that grow as you type, callouts that glow on hover, concentric image and table borders, the status bar notch following the panes, the connected file tree, and Bases tables](images/linen-intro.webp)](images/linen-intro.mp4)
 
 Linen gives your vault a composed, tactile feel while keeping the writing front and center. Rounded panes and softly separated cards bring structure to the workspace; careful spacing and restrained color keep long sessions comfortable.
 
