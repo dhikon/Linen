@@ -4862,5 +4862,16 @@ body .bases-toolbar-menu .filter-row > .grip-handle {
 	/* Obsidian draws the corners with --bases-embed-radius (its --bases-embed-border-radius is unused) */
 	--bases-embed-radius: var(--linen-bases-table-radius);
 }
+/* Fix: Leftmost active tab when left sidebar is collapsed */
+body:not(.is-mobile) .workspace-split.mod-left-split.is-sidedock-collapsed ~ .workspace-split.mod-root .workspace-tabs.mod-top-left-space > .workspace-tab-header-container .workspace-tab-header.is-active:first-child::before {
+	display: none;
+}
 
+body:not(.is-mobile) .workspace-split.mod-left-split.is-sidedock-collapsed ~ .workspace-split.mod-root .workspace-tabs.mod-top-left-space:has(> .workspace-tab-header-container .workspace-tab-header.is-active:first-child) > .workspace-tab-container,
+body:not(.is-mobile) .workspace-split.mod-left-split.is-sidedock-collapsed ~ .workspace-split.mod-root .workspace-tabs.mod-top-left-space:has(> .workspace-tab-header-container .workspace-tab-header.is-active:first-child)::after {
+	border-start-start-radius: 0;
+}
 
+body:not(.is-mobile) .workspace-split.mod-left-split.is-sidedock-collapsed ~ .workspace-split.mod-root .workspace-tabs.mod-top-left-space > .workspace-tab-header-container {
+	padding-inline-start: var(--linen-gap);
+}
